@@ -1,0 +1,1 @@
+enum KuboLoggerLevel { debug, warning, error }

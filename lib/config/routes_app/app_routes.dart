@@ -1,0 +1,76 @@
+
+import 'package:flutter/cupertino.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import 'package:santoto/features/feature_events/presentation/pages/detail_event_page.dart';
+import 'package:santoto/features/feature_home/feature_home.dart';
+import '../../features/feature_onboarding/feature_onboarding.dart';
+
+import '../../core/core.dart';
+
+import '../config.dart';
+
+
+class AppRoutes {
+  static const String splash = '/';
+  static const String tour = '/tour';
+  static const String login = '/login';
+  static const String main = '/main';
+  static const String detailEvent = '/detail_event';
+}
+
+final GoRouter appRouter = GoRouter(
+  initialLocation: AppRoutes.splash,
+  redirect: (context,state){
+      state.matchedLocation;
+      final currentAuthState = context.read<AuthProvider>().authStates;
+      final isGoingTo = state.matchedLocation;
+      return RouterHandle.onNavigate(isGoingTo, currentAuthState);
+  },
+  routes: [
+    GoRoute(
+      path: AppRoutes.splash,
+      name: SplashPage.routeName,
+      builder: (context, state) => const SplashPage(),
+    ),
+    GoRoute(
+      path: AppRoutes.tour,
+      name: TourPage.routeName,
+      builder: (context, state) => const TourPage(),
+    ),
+    GoRoute(
+      path: AppRoutes.main,
+      name: MainPage.routeName,
+      builder: (context, state) => const MainPage(),
+    ),
+    GoRoute(
+      path: AppRoutes.login,
+      name: LoginPage.routeName,
+      pageBuilder: (context, state) => _transitionSlide(context,state, LoginPage()),
+    ),
+    GoRoute(
+      path: AppRoutes.detailEvent,
+      name: DetailEventPage.routeName,
+      pageBuilder: (context, state) => _transitionSlide(context,state, DetailEventPage()),
+    ),
+  ],
+);
+//   return
+CustomTransitionPage<void> _transitionSlide( BuildContext context, GoRouterState state,Widget child){
+  return CustomTransitionPage<void>(
+      key: state.pageKey,
+      transitionDuration: const Duration(milliseconds: 300),
+      child: child,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        const begin = Offset(1.0, 0.0); // Desde la derecha
+        const end = Offset.zero;
+        const curve = Curves.easeInOut;
+        final tween = Tween<Offset>(begin: begin, end: end)
+            .chain(CurveTween(curve: curve));
+        final offsetAnimation = animation.drive(tween);
+        return SlideTransition(
+          position: offsetAnimation,
+          child: child,
+        );
+      });
+}

@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:santoto/config/config.dart';
+
+class CustomRoundButton extends StatelessWidget {
+  final String image;
+  final Color? bgColor;
+  final Function action;
+  final String? title;
+  final double? padding;
+  final double withImage;
+  final double heightImage;
+  const CustomRoundButton({super.key, required this.image, this.bgColor, required this.action, this.title,
+    this.padding, this.withImage = 22.26, this.heightImage = 24.31});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          padding: EdgeInsets.all(padding ?? 15),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: bgColor ?? AppColors.bluePrimary
+          ),
+          child: Center(
+            child: SvgPicture.asset("assets/svg/$image",width: withImage,height: heightImage),
+          ),
+        ),
+        title != null ? SizedBox(width:64,
+            child: Text(
+              title!,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              style: TextStyles.poppins(size: 12,color: AppColors.gray.withValues(alpha: .5)),
+            )): Container()
+      ],
+    );
+  }
+}
