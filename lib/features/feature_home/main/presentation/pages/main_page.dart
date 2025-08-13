@@ -1,10 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:santoto/config/config.dart';
+import 'package:santoto/core/core.dart';
 import 'package:santoto/features/feature_events/presentation/pages/events_page.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
+import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
+
+import '../../../../../core/auth/auth_provider.dart';
+import '../../../../../dependency_injection.dart';
 
 class MainPage extends StatefulWidget {
   static const String routeName = 'main';
@@ -16,6 +22,13 @@ class MainPage extends StatefulWidget {
 
 class _MainPageState extends State<MainPage> with TickerProviderStateMixin  {
 
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_){
+    //  _validateExpireToken();
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -74,6 +87,13 @@ class _MainPageState extends State<MainPage> with TickerProviderStateMixin  {
     }else{
       if(indexNav >=2) return indexNav +=1;
       return indexNav;
+    }
+  }
+
+  _validateExpireToken()async {
+    String authToken = await SecureStorage().readAuthToken();
+    if(authToken == ""){
+      if(mounted)context.goNamed(LoginPage.routeName);
     }
   }
 }

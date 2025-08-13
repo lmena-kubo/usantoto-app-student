@@ -12,7 +12,7 @@ class RouterHandle {
     _logger.debug('authState: ${authState.runtimeType}');
 
     if(authState == AuthStates.expireToken){
-      return "/auth-options";
+      return "/login";
     }
 
     return null;

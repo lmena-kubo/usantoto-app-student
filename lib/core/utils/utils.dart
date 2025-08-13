@@ -1,4 +1,6 @@
 
+import 'dart:convert';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +13,57 @@ import '../../config/theme/theme.dart';
 class Utils {
 
   final secureStorage = SecureStorage();
+
+
+  List<String> parserStringList(String rawString){
+    if(rawString == "") return [];
+    List<dynamic> parsedList = jsonDecode(rawString);
+    List<String> listString = parsedList.map((e) => e.toString()).toList();
+    return listString;
+  }
+
+  String describeDate(DateTime date) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final target = DateTime(date.year, date.month, date.day);
+    final difference = target.difference(today).inDays;
+
+    if (difference == 0) return "Hoy";
+    if (difference == 1) return "Mañana";
+    if (difference == 2) return "2 días";
+    if (difference == 3) return "3 días";
+    if (difference == 4) return "4 días";
+    if (difference == 5) return "5 días";
+    if (difference == 6) return "6 días";
+
+    // Si cae el próximo fin de semana
+    if (difference <= 7 && (target.weekday == DateTime.saturday || target.weekday == DateTime.sunday)) {
+      return "Este FDS";
+    }
+
+    // Entre 7 y 13 días desde hoy
+    if (difference >= 7 && difference <= 13) {
+      return "Prox. semana";
+    }
+
+    if (difference > 13 && difference <= 30) {
+      return "Este mes";
+    }
+
+    if (difference < 0) {
+      return "Ya paso";
+    }
+
+    return "";
+  }
+
+
+  String upperFirstCase(String string){
+    if(string == "") return "";
+    String lowerCase = string.toLowerCase();
+    String result = lowerCase.replaceFirst(lowerCase[0], lowerCase[0].toUpperCase()) ;
+    return result;
+  }
 
   String dateFormatPattern(String date,String pattern){
     if(date == "") return '';

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="62" height="85" viewBox="0 0 62 85">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectángulo_17830" data-name="Rectángulo 17830" width="62" height="85" transform="translate(0 156)" fill="#fff" stroke="#707070" stroke-width="1"/>
+    </clipPath>
+    <filter id="Unión_3" x="-20.213" y="-18.437" width="86.583" height="122.875" filterUnits="userSpaceOnUse">
+      <feOffset dy="3" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-opacity="0.302"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Enmascarar_grupo_198" data-name="Enmascarar grupo 198" transform="translate(0 -156)" clip-path="url(#clip-path)">
+    <g transform="matrix(1, 0, 0, 1, 0, 156)" filter="url(#Unión_3)">
+      <path id="Unión_3-2" data-name="Unión 3" d="M67.557,0c-.364,0-.84,1.054-1.454,3.448-4.37,17.071-27.214,19.5-33.45,19.851C14.588,23.463,0,36.344,0,52.21c0,.055,0,.109,0,.164s0,.109,0,.164C0,68.409,14.6,81.294,32.67,81.45c6.261.351,29.067,2.8,33.433,19.851,4.425,17.281,1.13-33.02.216-46.147l.575.519S70.2,0,67.557,0Z" transform="translate(57.37 92.44) rotate(180)" fill="#0babf2"/>
+    </g>
+  </g>
+</svg>

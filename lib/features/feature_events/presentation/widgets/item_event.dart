@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:santoto/config/config.dart';
 import 'package:santoto/core/core.dart';
+import 'package:santoto/features/feature_events/domain/domain.dart';
 
 class ItemEvent extends StatelessWidget {
-  final Function onSelect;
-  const ItemEvent({super.key, required this.onSelect});
+  final Function(Event event) onSelect;
+  final Event event;
+  const ItemEvent({super.key, required this.onSelect, required this.event});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: ()=>onSelect(),
+      onTap: ()=>onSelect(event),
       child: Container(
         width: double.infinity,
         margin: EdgeInsets.only(bottom: 22),
@@ -26,40 +28,36 @@ class ItemEvent extends StatelessWidget {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(10),
-                    child: Image.network("",width: double.infinity,height: 191,fit: BoxFit.cover,
+                    child: Image.network(event.image,width: double.infinity,height: 191,fit: BoxFit.cover,
                       errorBuilder: (_,__,___){
                       return PlaceHolderImage(height:191,width: double.infinity,);
                     },),
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    "Consejo Académico Particular",
+                    Utils().upperFirstCase(event.name),
                     style: TextStyles.poppins(size: 16,color: AppColors.bluePrimary,
                         fontWeight: AppFonts.semiBold),
                   ),
                   Text(
-                    "Vicerrectoría Académica",
+                    Utils().upperFirstCase(event.organizer),
                     style: TextStyles.poppins(size: 16,color: AppColors.bluePrimary),
                   ),
-
                 ],
               ),
             ),
-            Align(
-              alignment: Alignment.topRight,
+            Positioned(
+              top: 0,
+              right: 0,
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 16,vertical: 8),
-                constraints: BoxConstraints(
-                  maxWidth: 80,
-                  minWidth: 70
-                ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
                   color: AppColors.green
                 ),
                 child: Center(
                   child: Text(
-                    "Hoy",
+                    Utils().describeDate(DateTime.parse(event.eventDateInit)),
                     style: TextStyles.poppins(size: 14,color: Colors.white,fontWeight: AppFonts.semiBold),
                   ),
                 ),

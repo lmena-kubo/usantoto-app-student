@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:santoto/config/config.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:santoto/core/core.dart';
 import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -19,6 +20,7 @@ class _TourPageState extends State<TourPage> {
 
   late TourProvider tourProvider;
   final CarouselSliderController _controller = CarouselSliderController();
+  final _prefs = SharePreference();
 
   @override
   Widget build(BuildContext context) {
@@ -97,11 +99,13 @@ class _TourPageState extends State<TourPage> {
     if(tourProvider.indexTour < 2){
       _controller.nextPage();
     }else if(tourProvider.indexTour == 2){
+      _prefs.showTour = false;
       _goLogin();
     }
   }
 
  _goLogin(){
+   _prefs.showTour = false;
     context.goNamed(LoginPage.routeName);
  }
 

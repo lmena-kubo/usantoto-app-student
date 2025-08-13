@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 /// Validadores comunes que pueden ser reutilizados en toda la aplicación
@@ -75,6 +76,22 @@ class CommonValidators {
     // Validar longitud máxima
     if (value.trim().length > 15) {
       return message ?? 'El documento es muy largo';
+    }
+
+    return null;
+  }
+
+  static String? validatesPassword(String value,{String? message,bool fromLogin = true}) {
+
+    if (value.trim().isEmpty) {
+      return 'Ingresa tu contraseña';
+    }
+
+    if(!fromLogin){
+      final regex = RegExp(r'^(?=.*[a-z])(?=.*[A-Z]).{8,}$');
+      if(!regex.hasMatch(value)){
+        return "password_requirements".tr();
+      }
     }
 
     return null;

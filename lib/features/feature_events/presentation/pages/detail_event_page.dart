@@ -1,13 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:santoto/config/config.dart';
 import 'package:santoto/core/core.dart';
-import 'package:santoto/core/widgets/header_simple_back.dart';
+import 'package:santoto/features/feature_events/domain/domain.dart';
 import 'package:santoto/features/feature_events/presentation/presentation.dart';
 
 class DetailEventPage extends StatefulWidget {
+  final Event event;
   static const String routeName = 'detail_event';
-  const DetailEventPage({super.key});
+  const DetailEventPage({super.key, required this.event});
 
   @override
   State<DetailEventPage> createState() => _DetailEventPageState();
@@ -18,7 +20,18 @@ class _DetailEventPageState extends State<DetailEventPage> {
   late EventProvider eventProvider;
 
   @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_){
+      eventProvider.detailEvent = null;
+      eventProvider.getDetailEventService(
+          showError: (error){}, idEvent: widget.event.id);
+    });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    eventProvider = Provider.of<EventProvider>(context);
     return Scaffold(
       backgroundColor: AppColors.backGround,
       body: SafeArea(child: _body()),
@@ -34,7 +47,7 @@ class _DetailEventPageState extends State<DetailEventPage> {
               child: Column(
                 children: [
                   HeaderSimpleBack(title: "live_each".tr(),
-                      subTitle: "santoto_event".tr(), nameModule: "Nombre evento"),
+                      subTitle: "santoto_event".tr(), nameModule: eventProvider.detailEvent?.name??""),
                   const SizedBox(height: 24),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
@@ -43,7 +56,7 @@ class _DetailEventPageState extends State<DetailEventPage> {
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(10),
-                          child: Image.network("",width: double.infinity,height: 191,fit: BoxFit.cover,
+                          child: Image.network(eventProvider.detailEvent?.image??"",width: double.infinity,height: 191,fit: BoxFit.cover,
                           errorBuilder: (_,__,___){
                             return PlaceHolderImage(width: double.infinity, height: 191);
                           },),
@@ -57,7 +70,7 @@ class _DetailEventPageState extends State<DetailEventPage> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              "02/03/2025",
+                              Utils().dateFormatPattern(eventProvider.detailEvent?.eventDateInit??"", "dd/MM/yyyy"),
                               style: TextStyles.poppins(size: 15,color: AppColors.bluePrimary),
                             ),
                           ],
@@ -71,7 +84,7 @@ class _DetailEventPageState extends State<DetailEventPage> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              "2:00 pm - 4:00 pm",
+                              "${eventProvider.detailEvent?.timeInit??""} - ${eventProvider.detailEvent?.timeFinish??""}",
                               style: TextStyles.poppins(size: 15,color: AppColors.bluePrimary),
                             ),
                           ],
@@ -85,7 +98,7 @@ class _DetailEventPageState extends State<DetailEventPage> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              "Edificio Jorge Barón",
+                              eventProvider.detailEvent?.address??"",
                               style: TextStyles.poppins(size: 15,color: AppColors.bluePrimary),
                             ),
                           ],
@@ -99,28 +112,16 @@ class _DetailEventPageState extends State<DetailEventPage> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              "Vicerrectoría académica",
+                              eventProvider.detailEvent?.organizer??"",
                               style: TextStyles.poppins(size: 15,color: AppColors.bluePrimary),
                             ),
                           ],
                         ),
                         const SizedBox(height: 8),
-                        Row(
-                          children: [
-                            Text(
-                              "${"directed_to".tr()}:",
-                              style: TextStyles.poppins(size: 15,color: AppColors.bluePrimary,fontWeight: AppFonts.semiBold),
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              "Estudiantes",
-                              style: TextStyles.poppins(size: 15,color: AppColors.bluePrimary),
-                            ),
-                          ],
-                        ),
+                        _buildIntendedTo(),
                         const SizedBox(height: 16),
                         Text(
-                          "Reunión del consejo académico Santotomasinos para todos los programas de la universidad, ven y disfruta un agradable momento en tu campus.",
+                          eventProvider.detailEvent?.description??"",
                           style: TextStyles.poppins(size: 15,color: AppColors.bluePrimary),
                         ),
                         const SizedBox(height: 24),
@@ -138,7 +139,32 @@ class _DetailEventPageState extends State<DetailEventPage> {
               ),
             ))
           ],
+        ),
+        Visibility(
+          visible: eventProvider.isLoading,
+          child: LoadingProgress(),
         )
+      ],
+    );
+  }
+
+  Widget _buildIntendedTo(){
+    if(eventProvider.detailEvent?.intendedTo == "") return Container();
+    return Row(
+      children: [
+        Text(
+          "${"directed_to".tr()}:",
+          style: TextStyles.poppins(size: 15,color: AppColors.bluePrimary,fontWeight: AppFonts.semiBold),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            Utils().parserStringList(eventProvider.detailEvent?.intendedTo??"").map((item)=> item.tr()).
+            join(', '),
+            style:TextStyles.poppins(size: 15,color: AppColors.bluePrimary),
+          )
+        ),
+
       ],
     );
   }

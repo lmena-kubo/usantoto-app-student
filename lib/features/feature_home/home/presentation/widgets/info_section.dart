@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:santoto/config/config.dart';
 import 'package:santoto/core/core.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
+import 'package:santoto/features/feature_stereo/presentation/pages/pages.dart';
 
 class InfoSection extends StatelessWidget {
   InfoSection({super.key});
@@ -69,11 +71,13 @@ class InfoSection extends StatelessWidget {
         Positioned(
           bottom: 0,
           right: 32,
-          child: CustomRoundButton(image: "ic_audio.svg", action: _goToAudio,bgColor: AppColors.blueThird,),
+          child: CustomRoundButton(image: "ic_audio.svg", action: ()=>_goToAudio(context),bgColor: AppColors.blueThird,),
         )
       ],
     );
   }
 
-  _goToAudio(){}
+  _goToAudio(BuildContext context){
+    context.pushNamed(StereoPage.routeName);
+  }
 }

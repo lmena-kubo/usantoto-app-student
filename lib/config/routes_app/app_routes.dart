@@ -2,8 +2,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:santoto/features/feature_events/domain/entities/entities.dart';
 import 'package:santoto/features/feature_events/presentation/pages/detail_event_page.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
+import 'package:santoto/features/feature_stereo/presentation/pages/pages.dart';
 import '../../features/feature_onboarding/feature_onboarding.dart';
 
 import '../../core/core.dart';
@@ -17,6 +19,7 @@ class AppRoutes {
   static const String login = '/login';
   static const String main = '/main';
   static const String detailEvent = '/detail_event';
+  static const String stereo = '/stereo';
 }
 
 final GoRouter appRouter = GoRouter(
@@ -49,9 +52,18 @@ final GoRouter appRouter = GoRouter(
       pageBuilder: (context, state) => _transitionSlide(context,state, LoginPage()),
     ),
     GoRoute(
-      path: AppRoutes.detailEvent,
-      name: DetailEventPage.routeName,
-      pageBuilder: (context, state) => _transitionSlide(context,state, DetailEventPage()),
+        path: AppRoutes.detailEvent,
+        name: DetailEventPage.routeName,
+        pageBuilder:(context, state){
+          final data = state.extra as Map<String, dynamic>;
+          Event event = data['event'];
+          return _transitionSlide(context,state, DetailEventPage(event:event));
+        }
+    ),
+    GoRoute(
+        path: AppRoutes.stereo,
+        name: StereoPage.routeName,
+        pageBuilder:(context, state)=>_transitionSlide(context,state, StereoPage())
     ),
   ],
 );

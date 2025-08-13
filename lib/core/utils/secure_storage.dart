@@ -14,6 +14,7 @@ class SecureStorage {
 
   static const _authTokenKey = 'authToken';
   static const _accessTokenKey = 'accessToken';
+  static const _dataUser = 'dataUser';
 
   Future<void> deleteAll() async {
     await _secureStorage.deleteAll();
@@ -26,6 +27,13 @@ class SecureStorage {
   }
   Future<void> deleteUserToken() async {
     await _secureStorage.delete(key: _authTokenKey);
+  }
+
+  Future<void> saveDataUser(String token) async {
+    await _secureStorage.write(key: _dataUser, value: token);
+  }
+  Future<String> readDataUser() async {
+    return await _secureStorage.read(key: _dataUser) ?? '';
   }
 
   Future<void> saveAccessToken(String token) async {

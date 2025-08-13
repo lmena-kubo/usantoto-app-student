@@ -20,12 +20,20 @@ class SharePreference {
     await _prefs.clear();
   }
 
-  String get dataUser {
-    return _prefs.getString('dataUser') ?? "";
+  String get pushToken {
+    return _prefs.getString('pushToken') ?? "";
   }
 
-  set dataUser(String value) {
-    _prefs.setString('dataUser', value);
+  set pushToken(String value) {
+    _prefs.setString('pushToken', value);
+  }
+
+  bool get showTour {
+    return _prefs.getBool('showTour') ?? true;
+  }
+
+  set showTour(bool value) {
+    _prefs.setBool('showTour', value);
   }
 
 }

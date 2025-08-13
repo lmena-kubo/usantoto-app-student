@@ -1,4 +1,4 @@
 
 class EnvironmentsConstants {
-  static const shortName = 'CDE';
+  static const shortName = 'UST';
 }

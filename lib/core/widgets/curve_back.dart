@@ -12,17 +12,18 @@ class CurveBack extends StatelessWidget {
       onTap: ()=>back(),
       child: SizedBox(
         width: 73,
-        height: 110,
+        height: 80,
         child: Stack(
           children: [
-            SvgPicture.asset("assets/svg/curve_right.svg",fit: BoxFit.fill),
-            Container(
-              alignment: Alignment.centerLeft,
-              padding: EdgeInsets.only(left: 10),
-              child: Icon(
-                Ionicons.chevron_forward_circle_outline,
-                size: 30,
-                color: Colors.white,
+            SvgPicture.asset("assets/svg/ic_back.svg",fit: BoxFit.fill),
+            Center(
+              child: Container(
+                padding: EdgeInsets.only(right: 10,bottom: 5),
+                child: Icon(
+                  Ionicons.chevron_back_circle_outline,
+                  size: 35,
+                  color: Colors.white,
+                ),
               ),
             )
           ],

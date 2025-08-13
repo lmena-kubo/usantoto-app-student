@@ -12,7 +12,6 @@ class EncryptionUtil{
 
     var iv16 = iv.base16;
     var encrypted = encrypter.encrypt(value,iv:iv);
-    var encrypted16 = encrypted.base16;
     var encrypted64 = encrypted.base64;
 
     return {

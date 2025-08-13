@@ -41,6 +41,12 @@
   "place": "Lugar",
   "organizer": "Organizador",
   "directed_to": "Dirigido a",
-  "assist": "Asistir"
-
+  "assist": "Asistir",
+  "password_requirements": "Mínimo 8 caracteres alfanuméricos, 1 mayúscula, 1 minúscula",
+  "not_results_found": "No se encontraron resultados",
+  "student": "Estudiante",
+  "teacher": "Docente",
+  "admin": "Administradores",
+  "podcast": "Podcast",
+  "programs": "Programas"
 }

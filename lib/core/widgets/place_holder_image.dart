@@ -14,7 +14,7 @@ class PlaceHolderImage extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: AppColors.gray.withValues(alpha: .2),
+        color: AppColors.bluePrimary.withValues(alpha: .2),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Center(

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:santoto/config/config.dart';
+import 'package:santoto/core/core.dart';
+import 'package:santoto/features/feature_home/main/main.dart';
 import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
 
 class SplashPage extends StatefulWidget {
@@ -15,10 +17,13 @@ class SplashPage extends StatefulWidget {
 
 class _SplashPageState extends State<SplashPage> {
 
+  final _secureStorage = SecureStorage();
+  final _prefs = SharePreference();
+
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
-      Future.delayed(const Duration(seconds: 3)).then((_){_navigate();});
+      Future.delayed(const Duration(seconds: 3)).then((_){_validateNavigate();});
     });
     super.initState();
   }
@@ -38,7 +43,21 @@ class _SplashPageState extends State<SplashPage> {
     );
   }
 
-  _navigate(){
-    context.goNamed(TourPage.routeName);
+
+  _navigate({required String authToken}){
+    if(authToken != ""){
+      context.goNamed(MainPage.routeName);
+    }else{
+      if(_prefs.showTour ){
+        context.goNamed(TourPage.routeName);
+      }else{
+        context.goNamed(LoginPage.routeName);
+      }
+    }
+  }
+
+  _validateNavigate() async {
+    String authToken = await _secureStorage.readAuthToken();
+    _navigate(authToken: authToken);
   }
 }

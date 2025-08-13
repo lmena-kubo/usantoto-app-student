@@ -74,8 +74,8 @@ class ApiService {
   }
 
   Future<Map<String, dynamic>> _getHeaders() async {
-    final String? authToken = await _secureStorage.readAuthToken();
-    final String? accessToken = await _secureStorage.readAccessToken();
+    final String authToken = await _secureStorage.readAuthToken();
+    final String accessToken = await _secureStorage.readAccessToken();
 
     _logger.debug('Headers:');
     _logger.debug('Auth Token: $authToken');

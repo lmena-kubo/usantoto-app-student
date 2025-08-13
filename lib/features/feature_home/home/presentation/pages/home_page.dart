@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:santoto/config/config.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
 
-
-
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -15,7 +13,6 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
 
   late HomeProvider homeProvider;
-
 
   @override
   Widget build(BuildContext context) {

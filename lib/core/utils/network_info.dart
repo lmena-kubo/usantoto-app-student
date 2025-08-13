@@ -14,6 +14,17 @@ class NetWorkInfoImpl implements NetWorkInfo {
   });
 
   @override
-  Future<bool> get isConnected => connectionChecker.hasConnection;
+  Future<bool> get isConnected async {
+    final customChecker = InternetConnectionChecker.createInstance(
+      addresses: [
+        AddressCheckOption(uri: Uri.parse('https://api.github.com/users/octocat')),
+        AddressCheckOption(
+          uri: Uri.parse('https://api.agify.io/?name=michael'),
+        ),
+      ],
+    );
+    bool isConnected = await customChecker.hasConnection;
+    return isConnected;
+  }
 
 }
