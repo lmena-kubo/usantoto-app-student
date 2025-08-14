@@ -31,7 +31,12 @@ class _LoginPageState extends State<LoginPage> {
     WidgetsBinding.instance.addPostFrameCallback((_){
       locator.get<AuthProvider>().changeState(AuthStates.outLogged);
       loginProvider.generateAccessTokenService(
-          showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true)
+          showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true),
+          after: (){
+            loginProvider.getRolesService(
+              showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true),
+            );
+          }
       );
     });
     super.initState();
@@ -73,7 +78,8 @@ class _LoginPageState extends State<LoginPage> {
                        ).tr(),
                        const SizedBox(height: 25),
                        CustomDropDown(
-                           items: ["Estudiante","Docente"],
+                           items: loginProvider.roles,
+                           applyTranslate: true,
                            onSelect: (value)=>loginProvider.typeProfileValue = value,
                            hintText: "profile_type".tr(),
                            icon: Icon(Ionicons.person,color: AppColors.blueThird,size: 20),
@@ -143,7 +149,8 @@ class _LoginPageState extends State<LoginPage> {
     ParamsLogin params = ParamsLogin(
         email: _emailController.text,
         password: _passwordController.text,
-        platform: "app"
+        platform: "app",
+        userRole: loginProvider.typeProfileValue??""
     );
     Map<String,dynamic> validateFields = loginProvider.validateFields(params);
     if(validateFields["success"]){

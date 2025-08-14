@@ -39,5 +39,16 @@ class LoginDataSourceImpl implements LoginDatasourceInterface {
     return json["message"];
   }
 
+  @override
+  Future<List<String>> getRoles() async {
+    final response = await ApiService.instance.get(
+        ApiRoutes.apiGetRoles
+    );
+
+    final json = response.data as Map<String, dynamic>;
+
+    return List<String>.from(json['data'].map((x) => x));
+  }
+
 
 }

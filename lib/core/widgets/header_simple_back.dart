@@ -28,7 +28,9 @@ class HeaderSimpleBack extends StatelessWidget {
               CurveBack(back: back??()=>context.pop()),
               Center(
                 child: Container(
-                  margin: EdgeInsets.only(left:60,top: 20),
+                  width: double.infinity,
+                  margin: EdgeInsets.only(left:32,top: 20),
+                  padding: EdgeInsets.symmetric(horizontal: 30),
                   child: Text(
                     nameModule,
                     textAlign: TextAlign.center,

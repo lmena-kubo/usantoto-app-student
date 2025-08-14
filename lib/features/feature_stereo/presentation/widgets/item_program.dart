@@ -5,9 +5,10 @@ import '../../../../config/config.dart';
 import '../../../../core/core.dart';
 
 class ItemProgram extends StatelessWidget {
-  final Function(Program program) onSelect;
-  final Program program;
-  const ItemProgram({super.key, required this.onSelect, required this.program});
+  final Function(SourceStereo program) onSelect;
+  final SourceStereo program;
+  final double marginRight;
+  const ItemProgram({super.key, required this.onSelect, required this.program,  this.marginRight = 8});
 
   @override
   Widget build(BuildContext context) {
@@ -15,25 +16,31 @@ class ItemProgram extends StatelessWidget {
       onTap: ()=>onSelect(program),
       child: Container(
         color: Colors.transparent,
-        margin: EdgeInsets.only(right: 16),
+        width: 140,
+        margin: EdgeInsets.only(right: marginRight),
         child: Column(
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: Image.network("",width: 135,height: 135,fit: BoxFit.cover,
-                  errorBuilder: (_,__,___)=>PlaceHolderImage(width: 135,height: 135)),
+              child: Image.network(program.image,width: 140,height: 135,fit: BoxFit.cover,
+                  errorBuilder: (_,__,___)=>PlaceHolderImage(width: 140,height: 135)),
             ),
             const SizedBox(height: 8),
             Text(
-              "Hablando de la U",
-              style: TextStyles.poppins(size: 14,color: AppColors.bluePrimary,
+              program.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyles.poppins(size: 14,color: AppColors.blueSecondary,
                   fontWeight: AppFonts.medium),
             ),
             Text(
-              "07/04/2025",
-              style: TextStyles.poppins(size: 14,color: AppColors.bluePrimary,
+              Utils().dateFormatPattern(program.createdAt, "dd/MM/yyyy"),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyles.poppins(size: 14,color: AppColors.blueSecondary,
                   fontWeight: AppFonts.semiBold),
             )
+
           ],
         ),
       ),

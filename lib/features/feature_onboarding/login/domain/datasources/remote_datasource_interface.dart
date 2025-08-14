@@ -8,4 +8,6 @@ abstract class LoginDatasourceInterface {
 
   Future<dynamic> login(ParamsLogin params);
 
+  Future<List<String>> getRoles();
+
 }

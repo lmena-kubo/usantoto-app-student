@@ -45,8 +45,16 @@
   "password_requirements": "Mínimo 8 caracteres alfanuméricos, 1 mayúscula, 1 minúscula",
   "not_results_found": "No se encontraron resultados",
   "student": "Estudiante",
+  "all": "Todos",
   "teacher": "Docente",
   "admin": "Administradores",
   "podcast": "Podcast",
-  "programs": "Programas"
+  "programs": "Programas",
+  "dive_into": "¡Sumergete en",
+  "santoto_stereo": "Santoto Stereo!",
+  "welcome_to": "¡Bienvenido a",
+  "stereo_santoto": "Santoto Stereo",
+  "select_type_profile": "Selecciona el tipo de perfil",
+  "select":"Selecciona",
+  "select_you_campus":"Selecciona tu campus"
 }

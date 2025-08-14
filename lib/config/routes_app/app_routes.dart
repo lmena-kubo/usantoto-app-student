@@ -6,6 +6,7 @@ import 'package:santoto/features/feature_events/domain/entities/entities.dart';
 import 'package:santoto/features/feature_events/presentation/pages/detail_event_page.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
 import 'package:santoto/features/feature_stereo/presentation/pages/pages.dart';
+import 'package:santoto/features/feature_stereo/presentation/pages/podcast_page.dart';
 import '../../features/feature_onboarding/feature_onboarding.dart';
 
 import '../../core/core.dart';
@@ -20,6 +21,8 @@ class AppRoutes {
   static const String main = '/main';
   static const String detailEvent = '/detail_event';
   static const String stereo = '/stereo';
+  static const String podcast = '/podcast';
+  static const String program = '/program';
 }
 
 final GoRouter appRouter = GoRouter(
@@ -64,6 +67,16 @@ final GoRouter appRouter = GoRouter(
         path: AppRoutes.stereo,
         name: StereoPage.routeName,
         pageBuilder:(context, state)=>_transitionSlide(context,state, StereoPage())
+    ),
+    GoRoute(
+        path: AppRoutes.podcast,
+        name: PodcastPage.routeName,
+        pageBuilder:(context, state)=>_transitionSlide(context,state, PodcastPage())
+    ),
+    GoRoute(
+        path: AppRoutes.program,
+        name: ProgramsPage.routeName,
+        pageBuilder:(context, state)=>_transitionSlide(context,state, ProgramsPage())
     ),
   ],
 );

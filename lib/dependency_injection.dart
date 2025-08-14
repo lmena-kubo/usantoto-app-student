@@ -4,7 +4,12 @@ import 'package:provider/provider.dart';
 import 'package:santoto/features/feature_events/data/data.dart';
 import 'package:santoto/features/feature_events/domain/domain.dart';
 import 'package:santoto/features/feature_events/presentation/presentation.dart';
+import 'package:santoto/features/feature_onboarding/login/domain/use_cases/use_case_get_roles.dart';
+import 'package:santoto/features/feature_stereo/data/data.dart';
+import 'package:santoto/features/feature_stereo/domain/domain.dart';
+import 'package:santoto/features/feature_stereo/domain/use_cases/use_case_get_campus_stream.dart';
 import 'package:santoto/features/feature_stereo/presentation/presentation.dart';
+import 'package:santoto/features/feature_stereo/presentation/providers/source_provider.dart';
 
 import 'core/core.dart';
 import 'features/feature_onboarding/feature_onboarding.dart';
@@ -18,6 +23,7 @@ Future dependencyInjection() async {
   _setUpRepositories();
   _setUpUseCasesOnboarding();
   _setUpUseCasesEvent();
+  _setUpUseCasesStereo();
   _setUpProviders();
 }
 
@@ -28,6 +34,10 @@ _setUpDataSources(){
 
   locator.registerLazySingleton<EventDatasourceInterface>(
         () => EventDataSourceImpl(),
+  );
+
+  locator.registerLazySingleton<StereoDatasourceInterface>(
+        () => StereoDataSourceImpl(),
   );
 }
 
@@ -44,6 +54,22 @@ _setUpRepositories() {
       netWorkInfo: locator(),
     ),
   );
+  locator.registerLazySingleton<StereoRepositoryInterface>(
+        () => StereoRepositoryImpl(
+      dataSource: locator(),
+      netWorkInfo: locator(),
+    ),
+  );
+}
+
+_setUpUseCasesStereo(){
+  locator.registerSingleton<UseCaseGetSources>(
+    UseCaseGetSources(repository: locator()),
+  );
+
+  locator.registerSingleton<UseCaseGetCampusStream>(
+    UseCaseGetCampusStream(repository: locator()),
+  );
 }
 
 _setUpUseCasesOnboarding(){
@@ -53,6 +79,10 @@ _setUpUseCasesOnboarding(){
 
   locator.registerSingleton<UseCaseLogin>(
     UseCaseLogin(repository: locator()),
+  );
+
+  locator.registerSingleton<UseCaseGetRoles>(
+    UseCaseGetRoles(repository: locator()),
   );
 }
 
@@ -71,7 +101,8 @@ _setUpUseCasesEvent(){
 _setUpProviders(){
 
   locator.registerSingleton<LoginProvider>(
-    LoginProvider(useCaseGenerateAccessToken: locator(),useCaseLogin: locator()
+    LoginProvider(useCaseGenerateAccessToken: locator(),useCaseLogin: locator(),
+      useCaseGetRoles: locator()
     ),
   );
 
@@ -85,7 +116,12 @@ _setUpProviders(){
   );
 
   locator.registerSingleton<StereoProvider>(
-    StereoProvider(),
+    StereoProvider(useCaseGetSources: locator(),
+    useCaseGetCampusStream: locator()),
+  );
+
+  locator.registerSingleton<SourceProvider>(
+    SourceProvider(useCaseGetSources: locator()),
   );
 
 }

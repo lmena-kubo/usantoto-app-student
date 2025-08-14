@@ -9,3 +9,4 @@ export 'curve_back.dart';
 export 'empty_widget.dart';
 export 'header_refresh.dart';
 export 'header_simple_back.dart';
+export 'header_back_image.dart';

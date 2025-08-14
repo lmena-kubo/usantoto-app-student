@@ -26,6 +26,13 @@ class LoginRepositoryImpl extends LoginRepositoryInterface {
     return dataSource.login(params);
   }
 
+  @override
+  Future<List<String>> getRoles() async {
+    bool hasInternet = await netWorkInfo.isConnected;
+    if (!hasInternet) throw "internet_error".tr();
+    return dataSource.getRoles();
+  }
+
 
 
 }
