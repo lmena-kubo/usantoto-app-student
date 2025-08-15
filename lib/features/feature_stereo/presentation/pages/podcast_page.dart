@@ -4,15 +4,18 @@ import 'package:ionicons/ionicons.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
 import 'package:santoto/config/config.dart';
+import 'package:santoto/features/feature_onboarding/login/domain/domain.dart';
 import 'package:santoto/features/feature_stereo/domain/entities/entities.dart';
 import 'package:santoto/features/feature_stereo/presentation/presentation.dart';
 import 'package:santoto/features/feature_stereo/presentation/providers/source_provider.dart';
 
 import '../../../../core/core.dart';
+import '../../../../core/utils/strings_constants.dart';
 
 class PodcastPage extends StatefulWidget {
+  final Campus? campus;
   static const String routeName = 'podcast_page';
-  const PodcastPage({super.key});
+  const PodcastPage({super.key, required this.campus});
 
   @override
   State<PodcastPage> createState() => _PodcastPageState();
@@ -138,10 +141,12 @@ class _PodcastPageState extends State<PodcastPage> {
 
   _onSearch(String value){
     if(value.length%3==0 || value.isEmpty){
-      sourceProvider.getSourcesStereoService(
+      sourceProvider.podcast.clear();
+      sourceProvider.getSourcesByCampusService(
+          campusId: widget.campus?.id??0,
           showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true),
           filter: value,
-          type: "podcast"
+          type: StringsConstants.podcast
       );
     }
   }
@@ -151,11 +156,12 @@ class _PodcastPageState extends State<PodcastPage> {
   void _onLoadingToRefresh() async {
     await Future.delayed(const Duration(milliseconds: 800));
     page++;
-    sourceProvider.getSourcesStereoService(
+    sourceProvider.getSourcesByCampusService(
+        campusId: widget.campus?.id??0,
         showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true),
         filter: _searchController.text,
         offset: page,
-        type: "podcast"
+        type: StringsConstants.podcast
     );
     _refreshController.loadComplete();
   }
@@ -169,9 +175,10 @@ class _PodcastPageState extends State<PodcastPage> {
   void _clearForRefresh() {
     page = 0;
     sourceProvider.podcast.clear();
-    sourceProvider.getSourcesStereoService(
+    sourceProvider.getSourcesByCampusService(
+         campusId: widget.campus?.id??0,
         showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true),
-        type: "podcast"
+        type: StringsConstants.podcast
     );
   }
 

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:provider/provider.dart';
 import 'package:santoto/config/config.dart';
+import 'package:santoto/core/utils/strings_constants.dart';
 import 'package:santoto/features/feature_stereo/domain/domain.dart';
 import 'package:santoto/features/feature_stereo/presentation/presentation.dart';
 import 'package:santoto/features/feature_stereo/presentation/widgets/item_program.dart';
@@ -107,7 +108,7 @@ class _StereoPageState extends State<StereoPage> with WidgetsBindingObserver  {
                   !stereoProvider.isLoading ? stereoProvider.programs.isEmpty && stereoProvider.podcasts.isEmpty ?
                   SizedBox(
                       width: double.infinity,
-                      height: MediaQuery.of(context).size.height *.5,
+                      height: MediaQuery.of(context).size.height *.3,
                       child: EmptyWidget(image: "ic_search_empty.svg", description: "not_results_found".tr()))
                       : Column(
                         children: [
@@ -183,7 +184,15 @@ class _StereoPageState extends State<StereoPage> with WidgetsBindingObserver  {
 
   _onSelectCampus(String? value){
     stereoProvider.onSelectCampus(value??"");
-    if(stereoProvider.onAirStereo) _playStream();
+    if(stereoProvider.campusStreamSelected!=null){
+      stereoProvider.podcasts.clear();
+      stereoProvider.programs.clear();
+      if(stereoProvider.onAirStereo) _playStream();
+      stereoProvider.getSourcesByCampusService(
+          showError: (error)=> Utils().showSnackBar(context, message: error,fromError: true),
+          campusId: stereoProvider.campusStreamSelected?.campus?.id??0
+      );
+    }
   }
 
   _manageStream(){
@@ -195,6 +204,7 @@ class _StereoPageState extends State<StereoPage> with WidgetsBindingObserver  {
   }
 
   _playStream(){
+    stereoProvider.onAirStereo = true;
     StreamingService.instance.play(
         urlStreaming: stereoProvider.campusStreamSelected?.url??"",
         customPlayPause: (_){
@@ -206,19 +216,37 @@ class _StereoPageState extends State<StereoPage> with WidgetsBindingObserver  {
   }
 
   _pauseStream(){
+    stereoProvider.onAirStereo = false;
     StreamingService.instance.pause();
   }
 
-  _onSelectPodcast(SourceStereo podcast){}
+  _onSelectPodcast(SourceStereo source){
+    _pauseStream();
+    context.pushNamed(DetailSourcePage.routeName,
+    extra: {"source":source,"campus":stereoProvider.campusStreamSelected?.campus,
+    "flagSource":StringsConstants.podcast}).then((_)=>_playStream());
+  }
 
-  _onSelectProgram(SourceStereo program){}
+  _onSelectProgram(SourceStereo source){
+    _pauseStream();
+    context.pushNamed(DetailSourcePage.routeName,
+        extra: {"source":source,"campus":stereoProvider.campusStreamSelected?.campus,
+          "flagSource":StringsConstants.program}).then((_)=>_playStream());
+  }
 
   _goToPodcast(){
-    context.pushNamed(PodcastPage.routeName);
+    _pauseStream();
+    context.pushNamed(PodcastPage.routeName,extra: {
+      "campus":stereoProvider.campusStreamSelected?.campus
+    }).then((_)=>_playStream());
   }
 
   _goToPrograms(){
-    context.pushNamed(PodcastPage.routeName);
+    _pauseStream();
+    _pauseStream();
+    context.pushNamed(ProgramsPage.routeName, extra: {
+          "campus":stereoProvider.campusStreamSelected?.campus
+        }).then((_)=>_playStream());
   }
 
   _buildNameSection({required String nameSection,required Function goToSection}){
@@ -262,20 +290,18 @@ class _StereoPageState extends State<StereoPage> with WidgetsBindingObserver  {
   }
 
   _initServices(){
-    stereoProvider.getSourcesStereoService(
+    stereoProvider.getStreamsCampusService(
         showError: (error)=> Utils().showSnackBar(context, message: error,fromError: true),
         after: (){
-          stereoProvider.getStreamsCampusService(
-              showError: (error)=> Utils().showSnackBar(context, message: error,fromError: true),
-              after: (){
-                print("selected campus ${stereoProvider.campusStreamSelected?.campus?.name}");
-                 if(stereoProvider.campusStreamSelected!=null){
-                   stereoProvider.onAirStereo = true;
-                   _manageStream();
-                 }
-              });
-        }
-    );
+          if(stereoProvider.campusStreamSelected != null){
+            stereoProvider.onAirStereo = true;
+            _manageStream();
+            stereoProvider.getSourcesByCampusService(
+                showError: (error)=> Utils().showSnackBar(context, message: error,fromError: true),
+                campusId: stereoProvider.campusStreamSelected?.campus?.id??0
+            );
+          }
+        });
   }
 
 

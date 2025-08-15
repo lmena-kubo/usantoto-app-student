@@ -31,6 +31,16 @@ class SourceStereoMapper {
     };
   }
 
+  static Map<String, dynamic> paramsSourceCampusById(ParamsGetSources params) {
+    return {
+      "filter": params.pagination.filter,
+      "type": params.type,
+      "offset": params.pagination.offset,
+      "limit": params.pagination.limit,
+      "campusId":params.campusId == 0 ? "" : params.campusId
+    };
+  }
+
   static List<SourceStereo> sourcesStereoJsonToEntityList(Map<String, dynamic> json) {
     return json['items'] != null
         ? List<SourceStereo>.from(

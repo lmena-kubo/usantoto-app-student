@@ -43,7 +43,6 @@ class ApiService {
           return handler.next(response);
         },
         onError: (DioException e, handler) {
-
           if (e.response?.statusCode == 401 && e.response?.data['code'] == 120) {
             locator.get<AuthProvider>().expireToken();
             throw UnauthorizedException(

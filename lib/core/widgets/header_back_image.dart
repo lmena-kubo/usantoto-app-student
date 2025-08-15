@@ -11,8 +11,9 @@ class HeaderBackImage extends StatelessWidget {
   final String title;
   final String subTitle;
   final Function? back;
+  final bool fromImageNetwork;
   const HeaderBackImage({super.key, required this.image,
-    this.heightImage = 200, required this.title, required this.subTitle, this.back});
+    this.heightImage = 200, required this.title, required this.subTitle, this.back, this.fromImageNetwork = false});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +21,8 @@ class HeaderBackImage extends StatelessWidget {
       children: [
         Container(
             color: Colors.transparent,
-            child: Image.asset("assets/png/$image",width: double.infinity,height: 368)),
+            child:fromImageNetwork ? Image.network(image,width: double.infinity,height: 368,fit: BoxFit.cover,) :
+            Image.asset("assets/png/$image",width: double.infinity,height: 368)),
 
         Container(
           width: double.infinity,

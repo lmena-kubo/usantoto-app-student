@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 import 'package:santoto/features/feature_events/domain/entities/entities.dart';
 import 'package:santoto/features/feature_events/presentation/pages/detail_event_page.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
+import 'package:santoto/features/feature_stereo/domain/domain.dart';
+import 'package:santoto/features/feature_stereo/presentation/pages/detail_source_page.dart';
 import 'package:santoto/features/feature_stereo/presentation/pages/pages.dart';
 import 'package:santoto/features/feature_stereo/presentation/pages/podcast_page.dart';
 import '../../features/feature_onboarding/feature_onboarding.dart';
@@ -23,6 +25,7 @@ class AppRoutes {
   static const String stereo = '/stereo';
   static const String podcast = '/podcast';
   static const String program = '/program';
+  static const String detailSourceStereo = '/detail_source';
 }
 
 final GoRouter appRouter = GoRouter(
@@ -71,12 +74,31 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
         path: AppRoutes.podcast,
         name: PodcastPage.routeName,
-        pageBuilder:(context, state)=>_transitionSlide(context,state, PodcastPage())
+        pageBuilder:(context, state){
+          final data = state.extra as Map<String, dynamic>;
+          Campus? campus = data['campus'];
+          return _transitionSlide(context,state, PodcastPage(campus:campus));
+        }
     ),
     GoRoute(
         path: AppRoutes.program,
         name: ProgramsPage.routeName,
-        pageBuilder:(context, state)=>_transitionSlide(context,state, ProgramsPage())
+        pageBuilder:(context, state){
+          final data = state.extra as Map<String, dynamic>;
+          Campus? campus = data['campus'];
+          return _transitionSlide(context,state, ProgramsPage(campus:campus));
+        }
+    ),
+    GoRoute(
+        path: AppRoutes.detailSourceStereo,
+        name: DetailSourcePage.routeName,
+        pageBuilder:(context, state){
+          final data = state.extra as Map<String, dynamic>;
+          SourceStereo source = data['source'];
+          String flagSource = data['flagSource'];
+          Campus campus = data['campus'];
+          return _transitionSlide(context,state, DetailSourcePage(source:source,campus: campus,flagSource: flagSource,));
+        }
     ),
   ],
 );

@@ -27,5 +27,19 @@ class StereoRepositoryImpl extends StereoRepositoryInterface {
     return dataSource.getStreamsCampus();
   }
 
+  @override
+  Future<SourceStereo> getDetailSource(int sourceId) async {
+    bool hasInternet = await netWorkInfo.isConnected;
+    if (!hasInternet) throw "internet_error".tr();
+    return dataSource.getDetailSource(sourceId);
+  }
+
+  @override
+  Future<Map<String, dynamic>> getSourceByCampus(ParamsGetSources params) async {
+    bool hasInternet = await netWorkInfo.isConnected;
+    if (!hasInternet) throw "internet_error".tr();
+    return dataSource.getSourceByCampus(params);
+  }
+
 
 }

@@ -8,6 +8,7 @@ import 'package:santoto/features/feature_onboarding/login/domain/use_cases/use_c
 import 'package:santoto/features/feature_stereo/data/data.dart';
 import 'package:santoto/features/feature_stereo/domain/domain.dart';
 import 'package:santoto/features/feature_stereo/domain/use_cases/use_case_get_campus_stream.dart';
+import 'package:santoto/features/feature_stereo/domain/use_cases/use_case_get_source_by_campus.dart';
 import 'package:santoto/features/feature_stereo/presentation/presentation.dart';
 import 'package:santoto/features/feature_stereo/presentation/providers/source_provider.dart';
 
@@ -70,6 +71,14 @@ _setUpUseCasesStereo(){
   locator.registerSingleton<UseCaseGetCampusStream>(
     UseCaseGetCampusStream(repository: locator()),
   );
+
+  locator.registerSingleton<UseCaseGetSourceDetail>(
+    UseCaseGetSourceDetail(repository: locator()),
+  );
+
+  locator.registerSingleton<UseCaseGetSourceByCampus>(
+    UseCaseGetSourceByCampus(repository: locator()),
+  );
 }
 
 _setUpUseCasesOnboarding(){
@@ -117,11 +126,14 @@ _setUpProviders(){
 
   locator.registerSingleton<StereoProvider>(
     StereoProvider(useCaseGetSources: locator(),
-    useCaseGetCampusStream: locator()),
+    useCaseGetCampusStream: locator(),
+    useCaseGetSourceByCampus: locator()),
   );
 
   locator.registerSingleton<SourceProvider>(
-    SourceProvider(useCaseGetSources: locator()),
+    SourceProvider(useCaseGetSources: locator(),
+    useCaseGetSourceDetail: locator(),
+    useCaseGetSourceByCampus: locator()),
   );
 
 }

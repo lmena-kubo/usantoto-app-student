@@ -13,13 +13,16 @@ import 'package:santoto/features/feature_system/data/data.dart';
 
 import '../../../../config/api/api_exeption.dart';
 import '../../domain/domain.dart';
+import '../../domain/use_cases/use_case_get_source_by_campus.dart' show UseCaseGetSourceByCampus;
 
 class StereoProvider with ChangeNotifier {
 
   UseCaseGetSources useCaseGetSources;
   UseCaseGetCampusStream useCaseGetCampusStream;
+  UseCaseGetSourceByCampus useCaseGetSourceByCampus;
 
-  StereoProvider({required this.useCaseGetSources, required this.useCaseGetCampusStream});
+  StereoProvider({required this.useCaseGetSources, required this.useCaseGetCampusStream,
+  required this.useCaseGetSourceByCampus});
 
   final secureStorage = SecureStorage();
   bool _isLoading = false;
@@ -112,6 +115,38 @@ class StereoProvider with ChangeNotifier {
     }
   }
 
+  Future<void> getSourcesByCampusService({
+    required Function(String message) showError,
+    String filter = "",String status = "",
+    int offset = 0,String recordDate = "",
+    String type = "",
+    required int campusId,
+    Function? after
+  }) async {
+    isLoading = true;
+    try{
+      totalRows = 0;
+      ParamsPagination pagination = ParamsPagination(offset: offset, filter: filter);
+      ParamsGetSources params = ParamsGetSources(pagination: pagination, recordDate: recordDate,
+          type: type, status: status,campusId: campusId);
+      Map<String, dynamic> dataRes = await useCaseGetSourceByCampus(params);
+      totalRows = dataRes["rows"];
+      List<SourceStereo> tempSources = dataRes["data"];
+      _filterSourceByType(sources: tempSources);
+      if(after!=null)after();
+    }on DioException catch (e) {
+      if (e.error is ApiException) {
+        final apiError = e.error as ApiException;
+        showError(apiError.message);
+      }
+    }catch(e){
+      debugPrint("error in app $e");
+      showError(e.toString());
+    }finally{
+      isLoading = false;
+    }
+  }
+
   Future<void> getStreamsCampusService({
     required Function(String message) showError,
     required Function after
@@ -156,7 +191,6 @@ class StereoProvider with ChangeNotifier {
       }
     }
     notifyListeners();
-
   }
 
   List<CampusStream> _getCampusActive({required List<CampusStream> campusStream}){

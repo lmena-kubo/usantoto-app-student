@@ -31,8 +31,32 @@ class StereoDataSourceImpl implements StereoDatasourceInterface {
     final json = response.data as Map<String, dynamic>;
 
     return CampusStreamMapper.campusStreamsJsonToEntityList(json);
-
   }
 
+  @override
+  Future<SourceStereo> getDetailSource(int sourceId) async {
+    final response = await ApiService.instance.get(
+        "${ApiRoutes.apiGetDetailSource}/$sourceId"
+    );
+
+    final json = response.data as Map<String, dynamic>;
+
+    return SourceStereoMapper.sourceStereoJsonToEntity(json["data"]);
+  }
+
+  @override
+  Future<Map<String, dynamic>> getSourceByCampus(ParamsGetSources params) async {
+    final response = await ApiService.instance.post(
+        ApiRoutes.apiGetSourceByCampus,
+        body: SourceStereoMapper.paramsSourceCampusById(params)
+    );
+
+    final json = response.data as Map<String, dynamic>;
+
+    return {
+      "rows": json["data"]["total"],
+      "data": SourceStereoMapper.sourcesStereoJsonToEntityList(json["data"])
+    };
+  }
 
 }

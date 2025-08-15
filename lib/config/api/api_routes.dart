@@ -13,6 +13,10 @@ class ApiRoutes {
   static final String apiGetRoles = '${baseUrl}values/get-roles';
   static final String apiGetRadioResources = '${baseUrl}radio/get-radio-resources';
   static final String apiGetStreamsCampus = '${baseUrl}radio/get-radio-streaming';
+  static final String apiGetDetailSource = '${baseUrl}radio/get-radio-detail';
+  static final String apiGetSourceByCampus = '${baseUrl}radio/get-campus-radio';
+
+
 
 
 

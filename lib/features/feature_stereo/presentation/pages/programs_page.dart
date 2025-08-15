@@ -3,16 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
+import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
 import 'package:santoto/features/feature_stereo/presentation/widgets/item_program.dart';
 
 import '../../../../config/config.dart';
 import '../../../../core/core.dart';
+import '../../../../core/utils/strings_constants.dart';
 import '../../domain/domain.dart';
 import '../providers/source_provider.dart';
 
 class ProgramsPage extends StatefulWidget {
-  static const String routeName = 'podcast_page';
-  const ProgramsPage({super.key});
+  final Campus? campus;
+  static const String routeName = 'programs_page';
+  const ProgramsPage({super.key, required this.campus});
 
   @override
   State<ProgramsPage> createState() => _ProgramsPageState();
@@ -71,7 +74,7 @@ class _ProgramsPageState extends State<ProgramsPage> {
                             bottomRight: Radius.circular(30),
                           ),
                           child:  HeaderSimpleBack(title: "dive_into".tr(),
-                              subTitle: "santoto_stereo".tr(), nameModule: "podcast".tr()),
+                              subTitle: "santoto_stereo".tr(), nameModule: "programs".tr()),
                         ),
                       ],
                     ),
@@ -138,10 +141,12 @@ class _ProgramsPageState extends State<ProgramsPage> {
 
   _onSearch(String value){
     if(value.length%3==0 || value.isEmpty){
-      sourceProvider.getSourcesStereoService(
+      sourceProvider.programs.clear();
+      sourceProvider.getSourcesByCampusService(
+          campusId: widget.campus?.id??0,
           showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true),
           filter: value,
-          type: "program"
+          type: StringsConstants.program
       );
     }
   }
@@ -151,11 +156,12 @@ class _ProgramsPageState extends State<ProgramsPage> {
   void _onLoadingToRefresh() async {
     await Future.delayed(const Duration(milliseconds: 800));
     page++;
-    sourceProvider.getSourcesStereoService(
+    sourceProvider.getSourcesByCampusService(
+        campusId: widget.campus?.id??0,
         showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true),
         filter: _searchController.text,
         offset: page,
-        type: "program"
+        type: StringsConstants.program
     );
     _refreshController.loadComplete();
   }
@@ -168,10 +174,11 @@ class _ProgramsPageState extends State<ProgramsPage> {
 
   void _clearForRefresh() {
     page = 0;
-    sourceProvider.podcast.clear();
-    sourceProvider.getSourcesStereoService(
+    sourceProvider.programs.clear();
+    sourceProvider.getSourcesByCampusService(
+        campusId: widget.campus?.id??0,
         showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true),
-        type: "program"
+        type: StringsConstants.program
     );
   }
 

@@ -115,4 +115,16 @@ class Utils {
     ).showSnackBar(SnackBar(content: Text(message), backgroundColor:!fromError ? AppColors.success : AppColors.error));
   }
 
+  String convertMinutesToDuration(int minutes) {
+    final totalSeconds = minutes * 60;
+    final hours = totalSeconds ~/ 3600;
+    final remainingSeconds = totalSeconds % 3600;
+    final mins = remainingSeconds ~/ 60;
+    final seconds = remainingSeconds % 60;
+
+    String twoDigits(int n) => n.toString().padLeft(2, '0');
+
+    return '${twoDigits(hours)}:${twoDigits(mins)}:${twoDigits(seconds)}';
+  }
+
 }
