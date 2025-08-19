@@ -1,0 +1,67 @@
+
+import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:santoto/features/feature_directory/data/data.dart';
+import 'package:santoto/features/feature_directory/domain/domain.dart';
+
+import '../../../../config/api/api_exeption.dart';
+import '../../../feature_system/data/data.dart';
+
+
+class DirectoryProvider with ChangeNotifier {
+
+  UseCaseGetDirectories useCaseGetDirectories;
+
+  DirectoryProvider({required this.useCaseGetDirectories});
+
+  bool _isLoading = false;
+  int totalRows = 0;
+  List<Directory> _directories = [];
+
+
+  List<Directory> get directories => _directories;
+
+  set directories(List<Directory> value) {
+    _directories = value;
+    notifyListeners();
+  }
+
+  bool get isLoading => _isLoading;
+
+  set isLoading(bool value) {
+    _isLoading = value;
+    notifyListeners();
+  }
+
+
+    Future<void> getDirectoriesService({
+    required Function(String message) showError,
+    String filter = "",String status = "",
+    int offset = 0,
+    Function? after
+  }) async {
+    isLoading = true;
+    try{
+      totalRows = 0;
+      ParamsPagination pagination = ParamsPagination(offset: offset, filter: filter);
+      ParamsDirectories params = ParamsDirectories(pagination: pagination,status: status);
+      Map<String, dynamic> dataRes = await useCaseGetDirectories(params);
+      totalRows = dataRes["rows"];
+      List<Directory> directories = dataRes["data"];
+      _directories.addAll(directories);
+      notifyListeners();
+      if(after!=null)after();
+    }on DioException catch (e) {
+      if (e.error is ApiException) {
+        final apiError = e.error as ApiException;
+        showError(apiError.message);
+      }
+    }catch(e){
+      debugPrint("error in app $e");
+      showError(e.toString());
+    }finally{
+      isLoading = false;
+    }
+  }
+
+}

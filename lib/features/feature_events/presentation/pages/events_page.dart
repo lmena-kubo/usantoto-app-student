@@ -78,24 +78,16 @@ class _EventsPageState extends State<EventsPage> {
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.only(left: 20,right: 20,top: 10),
-                  child: Row(
-                    children: [
-                      SvgPicture.asset("assets/svg/ic_filter.svg",width: 24,height: 24,),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: CustomTextField(
-                          hintText: "search".tr(),
-                          onChange: _onSearch,
-                          showUnderlineBorder: false,
-                          borderRadius: 20,
-                          cursorColor: AppColors.blueThird,
-                          textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-                          hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-                          controller: _searchController,
-                          suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
-                        ),
-                      ),
-                    ],
+                  child: CustomTextField(
+                    hintText: "search".tr(),
+                    onChange: _onSearch,
+                    showUnderlineBorder: false,
+                    borderRadius: 20,
+                    cursorColor: AppColors.blueThird,
+                    textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+                    hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+                    controller: _searchController,
+                    suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
                   ),
                 ),
               ),
@@ -166,7 +158,8 @@ class _EventsPageState extends State<EventsPage> {
     page++;
     eventProvider.getEventsService(
         showError: (message){},//=>Utils().showSnackBar(context, message: message,fromError: true),
-        offset: page
+        offset: page,
+        filter: _searchController.text
     );
     _refreshController.loadComplete();
   }

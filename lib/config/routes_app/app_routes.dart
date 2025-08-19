@@ -2,6 +2,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:santoto/features/feature_directory/presentation/pages/pages.dart';
 import 'package:santoto/features/feature_events/domain/entities/entities.dart';
 import 'package:santoto/features/feature_events/presentation/pages/detail_event_page.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
@@ -26,6 +27,7 @@ class AppRoutes {
   static const String podcast = '/podcast';
   static const String program = '/program';
   static const String detailSourceStereo = '/detail_source';
+  static const String directory = '/directory';
 }
 
 final GoRouter appRouter = GoRouter(
@@ -99,6 +101,11 @@ final GoRouter appRouter = GoRouter(
           Campus campus = data['campus'];
           return _transitionSlide(context,state, DetailSourcePage(source:source,campus: campus,flagSource: flagSource,));
         }
+    ),
+    GoRoute(
+        path: AppRoutes.directory,
+        name: DirectoryPage.routeName,
+        pageBuilder:(context, state)=>_transitionSlide(context,state, DirectoryPage())
     ),
   ],
 );

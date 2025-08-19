@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:santoto/config/config.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
 
@@ -15,7 +16,16 @@ class _HomePageState extends State<HomePage> {
   late HomeProvider homeProvider;
 
   @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_){
+      homeProvider.setUserData();
+    });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    homeProvider = Provider.of<HomeProvider>(context);
     return Scaffold(
       backgroundColor: AppColors.backGround,
       body: SafeArea(child: _body()),
@@ -30,7 +40,7 @@ class _HomePageState extends State<HomePage> {
             Expanded(child: SingleChildScrollView(
               child: Column(
                 children: [
-                  HeaderHome(title: "${"hello".tr()},",subTitle: "Juan Felipe",),
+                  HeaderHome(title: "${"hello".tr()},",subTitle:homeProvider.userData?.fullname??"",),
                   const SizedBox(height: 24),
                   HomeOptions(),
                   const SizedBox(height: 24),

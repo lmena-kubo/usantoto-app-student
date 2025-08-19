@@ -1,9 +1,13 @@
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:provider/provider.dart';
+import 'package:santoto/features/feature_directory/directory.dart';
+import 'package:santoto/features/feature_directory/domain/use_cases/use_case_get_directories.dart';
+import 'package:santoto/features/feature_directory/presentation/presentation.dart';
 import 'package:santoto/features/feature_events/data/data.dart';
 import 'package:santoto/features/feature_events/domain/domain.dart';
 import 'package:santoto/features/feature_events/presentation/presentation.dart';
+import 'package:santoto/features/feature_home/feature_home.dart';
 import 'package:santoto/features/feature_onboarding/login/domain/use_cases/use_case_get_roles.dart';
 import 'package:santoto/features/feature_stereo/data/data.dart';
 import 'package:santoto/features/feature_stereo/domain/domain.dart';
@@ -14,6 +18,7 @@ import 'package:santoto/features/feature_stereo/presentation/providers/source_pr
 
 import 'core/core.dart';
 import 'features/feature_onboarding/feature_onboarding.dart';
+import 'features/feature_onboarding/login/presentation/providers/login_provider.dart';
 
 GetIt locator = GetIt.instance;
 
@@ -25,6 +30,7 @@ Future dependencyInjection() async {
   _setUpUseCasesOnboarding();
   _setUpUseCasesEvent();
   _setUpUseCasesStereo();
+  _setUpUseCaseDirectory();
   _setUpProviders();
 }
 
@@ -39,6 +45,10 @@ _setUpDataSources(){
 
   locator.registerLazySingleton<StereoDatasourceInterface>(
         () => StereoDataSourceImpl(),
+  );
+
+  locator.registerLazySingleton<DirectoryDatasourceInterface>(
+        () => DirectoryDataSourceImpl(),
   );
 }
 
@@ -55,11 +65,24 @@ _setUpRepositories() {
       netWorkInfo: locator(),
     ),
   );
+
   locator.registerLazySingleton<StereoRepositoryInterface>(
         () => StereoRepositoryImpl(
       dataSource: locator(),
       netWorkInfo: locator(),
     ),
+  );
+  locator.registerLazySingleton<DirectoryRepositoryInterface>(
+        () => DirectoryRepositoryImpl(
+      dataSource: locator(),
+      netWorkInfo: locator(),
+    ),
+  );
+}
+
+_setUpUseCaseDirectory(){
+  locator.registerSingleton<UseCaseGetDirectories>(
+    UseCaseGetDirectories(repository: locator()),
   );
 }
 
@@ -136,6 +159,13 @@ _setUpProviders(){
     useCaseGetSourceByCampus: locator()),
   );
 
+  locator.registerSingleton<HomeProvider>(
+    HomeProvider(),
+  );
+
+  locator.registerSingleton<DirectoryProvider>(
+    DirectoryProvider(useCaseGetDirectories: locator()),
+  );
 }
 
 _setNetworkInfo(){

@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:santoto/config/config.dart';
+import 'package:santoto/features/feature_directory/presentation/pages/pages.dart';
 
 import '../../../../../core/core.dart';
 
@@ -30,7 +32,9 @@ class HomeOptions extends StatelessWidget {
     );
   }
 
-  _goToSchedule(BuildContext context){}
+  _goToSchedule(BuildContext context){
+    context.pushNamed(DirectoryPage.routeName);
+  }
 
   _goToCray(BuildContext context){}
 

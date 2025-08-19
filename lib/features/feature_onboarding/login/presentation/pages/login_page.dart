@@ -10,6 +10,7 @@ import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
 import 'package:santoto/features/feature_onboarding/login/presentation/widgets/header.dart';
 
 import '../../../../../dependency_injection.dart';
+import '../providers/login_provider.dart';
 
 class LoginPage extends StatefulWidget {
   static const String routeName = 'login';
@@ -158,6 +159,8 @@ class _LoginPageState extends State<LoginPage> {
           showError: (error)=> Utils().showSnackBar(context, message:error,fromError: true),
           after: (message){
             locator.get<AuthProvider>().changeState(AuthStates.logged);
+
+           // Utils().goToPushAndRemoveUntil(context, MainPage());
             context.goNamed(MainPage.routeName);
           },
           params: params);

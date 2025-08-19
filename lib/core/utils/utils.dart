@@ -127,4 +127,11 @@ class Utils {
     return '${twoDigits(hours)}:${twoDigits(mins)}:${twoDigits(seconds)}';
   }
 
+  goToPushAndRemoveUntil(BuildContext context,Widget page) {
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (context) => page),
+          (Route<dynamic> route) => false,
+    );
+  }
+
 }

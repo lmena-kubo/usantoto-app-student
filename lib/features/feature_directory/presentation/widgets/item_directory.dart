@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:santoto/config/config.dart';
+import 'package:santoto/core/core.dart';
+import 'package:santoto/features/feature_directory/directory.dart';
+
+class ItemDirectory extends StatelessWidget {
+  final Directory directory;
+  const ItemDirectory({super.key, required this.directory});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      margin: EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 18),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: Colors.white
+      ),
+      child: Row(
+        children: [
+          ClipRRect(
+              borderRadius: BorderRadius.circular(100),
+              child: Image.network(directory.image,width: 40,height: 40,fit: BoxFit.cover,
+              errorBuilder: (_,__,___){
+                return PlaceHolderImage(width: 40, height: 40);
+              },)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  directory.name,
+                  style: TextStyles.poppins(size: 12,color: AppColors.bluePrimary,
+                  fontWeight: AppFonts.semiBold),
+                ),
+                Text(
+                  directory.email,
+                  style: TextStyles.poppins(size: 12,color: AppColors.bluePrimary),
+                ),
+                Text(
+                  directory.phone,
+                  style: TextStyles.poppins(size: 12,color: AppColors.bluePrimary,
+                      fontWeight: AppFonts.medium),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Row(
+            children: [
+              GestureDetector(
+                onTap: ()=>_onSelectSMS(context),
+                child: SvgPicture.asset("assets/svg/ic_sms.svg",width: 21,height: 21)
+              ),
+              const SizedBox(width: 15),
+              GestureDetector(
+                  onTap: ()=>_onSelectWP(context),
+                  child: SvgPicture.asset("assets/svg/ic_wp.svg",width: 21,height: 21)
+              ),
+            ],
+          )
+        ],
+      ),
+    );
+  }
+  
+  _onSelectSMS(BuildContext context){}
+  
+  _onSelectWP(BuildContext context){}
+}
