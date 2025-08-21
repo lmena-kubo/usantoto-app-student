@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:santoto/config/config.dart';
+import 'package:santoto/core/core.dart';
+import 'package:santoto/features/feature_events/domain/domain.dart';
 
 
 class ItemEvent extends StatelessWidget {
-  const ItemEvent({super.key});
+  final Event event;
+  const ItemEvent({super.key, required this.event});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return Container(
+      margin: EdgeInsets.only(bottom: 8),
       width: double.infinity,
       child: Row(
         children: [
@@ -20,7 +24,7 @@ class ItemEvent extends StatelessWidget {
             ),
             child: Center(
               child: Text(
-                "20 may.",
+                Utils().dateFormatPattern(event.eventDateInit, "dd MMM"),
                 style: TextStyles.poppins(size: 12,color: Colors.white,fontWeight: AppFonts.medium),
               ),
             ),
@@ -37,11 +41,15 @@ class ItemEvent extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  "Consejo Académico Particular",
+                  event.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyles.poppins(size: 12,color: AppColors.gray,fontWeight: AppFonts.semiBold),
                 ),
                 Text(
-                  "Vicerrectoría Académica",
+                  event.description,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyles.poppins(size: 12,color: AppColors.gray,),
                 ),
               ],

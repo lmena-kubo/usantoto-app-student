@@ -15,6 +15,8 @@ class UserMapper {
         securityCode: json["securityCode"]??"",
         userRole: json["userRole"]??"",
         verificationCode: json["verificationCode"]??"",
+        identification: json["identification"]??"",
+        phoneNumber:  json["phoneNumber"]??"",
         campus: json["campus"] != null ? CampusMapper.campusJsonToEntity(json["campus"]) : null
     );
   }

@@ -13,6 +13,8 @@ class User {
   String securityCode;
   String deletedAt;
   Campus? campus;
+  String phoneNumber;
+  String identification;
 
   User({
     required this.id,
@@ -25,6 +27,8 @@ class User {
     required this.verificationCode,
     required this.securityCode,
     required this.deletedAt,
-    this.campus
+    this.campus,
+    required this.identification,
+    required this.phoneNumber
   });
 }

@@ -32,7 +32,8 @@ class EventMapper {
       "eventDateFinish": params.eventDateFinish,
       "offset": params.dataPagination.offset,
       "limit": params.dataPagination.limit,
-      "status": params.status
+      "status": params.status,
+      "fromHome":params.fromHome
     };
   }
 

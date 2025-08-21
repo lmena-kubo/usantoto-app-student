@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:santoto/config/config.dart';
+import 'package:santoto/core/core.dart';
+
+import '../../../../feature_news/domain/domain.dart';
 
 class TargetInfo extends StatelessWidget {
-  final String url;
-  final String desc;
-  const TargetInfo({super.key, required this.url, required this.desc});
+  final New notice;
+  const TargetInfo({super.key, required this.notice});
 
   @override
   Widget build(BuildContext context) {
@@ -21,12 +23,12 @@ class TargetInfo extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Image.network(url,width: 173,height: 74,fit: BoxFit.cover,
-            errorBuilder: (_,__,___)=>Container(width: 173,height: 74,color: AppColors.gray.withValues(alpha: .1),),),
+            child: Image.network(notice.image,width: 173,height: 74,fit: BoxFit.cover,
+            errorBuilder: (_,__,___)=>PlaceHolderImage(width: 172, height: 74),),
           ),
           const SizedBox(height: 7),
           Text(
-            desc,
+            notice.text,
             maxLines: 4,
             overflow: TextOverflow.ellipsis,
             style: TextStyles.poppins(size: 12,color: AppColors.blueSecondary,

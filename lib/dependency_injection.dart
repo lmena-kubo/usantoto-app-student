@@ -1,15 +1,11 @@
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:provider/provider.dart';
 import 'package:santoto/features/feature_directory/directory.dart';
-import 'package:santoto/features/feature_directory/domain/use_cases/use_case_get_directories.dart';
-import 'package:santoto/features/feature_directory/presentation/presentation.dart';
 import 'package:santoto/features/feature_events/data/data.dart';
 import 'package:santoto/features/feature_events/domain/domain.dart';
 import 'package:santoto/features/feature_events/presentation/presentation.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
 import 'package:santoto/features/feature_news/data/data.dart';
-import 'package:santoto/features/feature_news/domain/datasources/remote_datasource_interface.dart';
 import 'package:santoto/features/feature_news/domain/domain.dart';
 import 'package:santoto/features/feature_news/domain/use_cases/use_case_get_detail_new.dart';
 import 'package:santoto/features/feature_news/domain/use_cases/use_case_get_news.dart';
@@ -17,14 +13,13 @@ import 'package:santoto/features/feature_news/presentation/presentation.dart';
 import 'package:santoto/features/feature_onboarding/login/domain/use_cases/use_case_get_roles.dart';
 import 'package:santoto/features/feature_stereo/data/data.dart';
 import 'package:santoto/features/feature_stereo/domain/domain.dart';
-import 'package:santoto/features/feature_stereo/domain/use_cases/use_case_get_campus_stream.dart';
 import 'package:santoto/features/feature_stereo/domain/use_cases/use_case_get_source_by_campus.dart';
 import 'package:santoto/features/feature_stereo/presentation/presentation.dart';
 import 'package:santoto/features/feature_stereo/presentation/providers/source_provider.dart';
 
 import 'core/core.dart';
 import 'features/feature_onboarding/feature_onboarding.dart';
-import 'features/feature_onboarding/login/presentation/providers/login_provider.dart';
+
 
 GetIt locator = GetIt.instance;
 
@@ -34,6 +29,7 @@ Future dependencyInjection() async {
   _setUpDataSources();
   _setUpRepositories();
   _setUpUseCasesOnboarding();
+  _setUpUseCaseHome();
   _setUpUseCasesEvent();
   _setUpUseCasesStereo();
   _setUpUseCaseNews();
@@ -59,6 +55,9 @@ _setUpDataSources(){
   );
   locator.registerLazySingleton<NewsDatasourceInterface>(
         () => NewsDataSourceImpl(),
+  );
+  locator.registerLazySingleton<HomeDatasourceInterface>(
+        () => HomeDataSourceImpl(),
   );
 }
 
@@ -95,6 +94,22 @@ _setUpRepositories() {
       netWorkInfo: locator(),
     ),
   );
+
+  locator.registerLazySingleton<HomeRepositoryInterface>(
+        () => HomeRepositoryImpl(
+      dataSource: locator(),
+      netWorkInfo: locator(),
+    ),
+  );
+}
+
+_setUpUseCaseHome(){
+  locator.registerSingleton<UseCaseGetNewsHome>(
+    UseCaseGetNewsHome(repository: locator()),
+  );
+  locator.registerSingleton<UseCaseGetEventsHome>(
+    UseCaseGetEventsHome(repository: locator()),
+  );
 }
 
 _setUpUseCaseNews(){
@@ -110,6 +125,13 @@ _setUpUseCaseNews(){
 _setUpUseCaseDirectory(){
   locator.registerSingleton<UseCaseGetDirectories>(
     UseCaseGetDirectories(repository: locator()),
+  );
+  locator.registerSingleton<UseCaseGetDetailDirectory>(
+    UseCaseGetDetailDirectory(repository: locator()),
+  );
+
+  locator.registerSingleton<UseCaseGetDependencies>(
+    UseCaseGetDependencies(repository: locator()),
   );
 }
 
@@ -187,11 +209,14 @@ _setUpProviders(){
   );
 
   locator.registerSingleton<HomeProvider>(
-    HomeProvider(),
+    HomeProvider(useCaseGetNews: locator(),
+    useCaseGetEvents: locator()),
   );
 
   locator.registerSingleton<DirectoryProvider>(
-    DirectoryProvider(useCaseGetDirectories: locator()),
+    DirectoryProvider(useCaseGetDirectories: locator(),
+    useCaseGetDetailDirectory: locator(),
+        useCaseGetDependencies: locator()),
   );
   locator.registerSingleton<NewsProvider>(
     NewsProvider(useCaseGetNewDetail: locator(),

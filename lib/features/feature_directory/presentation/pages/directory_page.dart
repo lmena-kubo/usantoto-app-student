@@ -1,10 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
 import 'package:santoto/features/feature_directory/domain/domain.dart';
 import 'package:santoto/features/feature_directory/presentation/presentation.dart';
+import 'package:santoto/features/feature_directory/presentation/widgets/body_select_dependency.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
 
 import '../../../../config/theme/app_colors.dart';
@@ -58,18 +61,29 @@ class _DirectoryPageState extends State<DirectoryPage> {
           pullRefresh: _pullToRefresh,
           enablePullUp: directoryProvider.totalRows > directoryProvider.directories.length,
           pinned: true,
-          title: CustomTextField(
-            borderColor: AppColors.blueThird,
-            borderFocusColor: AppColors.blueThird,
-            hintText: "search".tr(),
-            onChange: _onSearch,
-            showUnderlineBorder: false,
-            borderRadius: 20,
-            cursorColor: AppColors.blueThird,
-            textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-            hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-            controller: _searchController,
-            suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
+          title: Row(
+            children: [
+              GestureDetector(
+                onTap: _openFilter,
+                child: SvgPicture.asset("assets/svg/ic_filter.svg",width: 25,height: 25,),
+              ),
+              const SizedBox(width: 15),
+              Expanded(
+                child: CustomTextField(
+                  borderColor: AppColors.blueThird,
+                  borderFocusColor: AppColors.blueThird,
+                  hintText: "search".tr(),
+                  onChange: _onSearch,
+                  showUnderlineBorder: false,
+                  borderRadius: 20,
+                  cursorColor: AppColors.blueThird,
+                  textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+                  hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+                  controller: _searchController,
+                  suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
+                ),
+              ),
+            ],
           ),
           boxAdapters: [
             SliverToBoxAdapter(
@@ -83,6 +97,7 @@ class _DirectoryPageState extends State<DirectoryPage> {
                       final directory = directoryProvider.directories[index];
                       return ItemDirectory(
                         directory: directory,
+                        onSelect: _onSelectDirectory,
                       );
                     }),
               ) : SizedBox(
@@ -98,6 +113,19 @@ class _DirectoryPageState extends State<DirectoryPage> {
       ],
     );
   }
+  
+  _openFilter(){
+    CDBottomSheetSimple.show(context,
+        body: SelectDependencyBody(
+            dependencyDSelected: directoryProvider.dependencySelect,
+            onSelect: (dependency)=>directoryProvider.dependencySelect = dependency),
+        title: "faculties".tr());
+  }
+
+  _onSelectDirectory(Directory directory){
+    context.pushNamed(DetailDirectoryPage.routeName,
+    extra: {"directory":directory});
+  }
 
   _onSearch(String value){
     if(value.length%3==0 || value.isEmpty){
@@ -108,10 +136,6 @@ class _DirectoryPageState extends State<DirectoryPage> {
           filter: _searchController.text
       );
     }
-  }
-
-  _onSelectDirectory(Directory podcast){
-
   }
 
   void _onLoadingToRefresh() async {

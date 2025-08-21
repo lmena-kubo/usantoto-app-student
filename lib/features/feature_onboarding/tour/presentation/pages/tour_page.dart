@@ -23,6 +23,14 @@ class _TourPageState extends State<TourPage> {
   final _prefs = SharePreference();
 
   @override
+  void initState() {
+   WidgetsBinding.instance.addPostFrameCallback((_){
+     FocusScope.of(context).unfocus();
+   });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     tourProvider = Provider.of<TourProvider>(context);
     return Scaffold(

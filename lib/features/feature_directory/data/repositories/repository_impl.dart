@@ -19,6 +19,20 @@ class DirectoryRepositoryImpl extends DirectoryRepositoryInterface {
     if (!hasInternet) throw "internet_error".tr();
     return dataSource.getDirectories(params);
   }
+
+  @override
+  Future<Directory> getDetailDirectory(int idDirectory) async {
+    bool hasInternet = await netWorkInfo.isConnected;
+    if (!hasInternet) throw "internet_error".tr();
+    return dataSource.getDetailDirectory(idDirectory);
+  }
+
+  @override
+  Future<Map<String, dynamic>> getDependencies() async {
+    bool hasInternet = await netWorkInfo.isConnected;
+    if (!hasInternet) throw "internet_error".tr();
+    return dataSource.getDependencies();
+  }
   
 
 }

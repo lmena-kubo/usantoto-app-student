@@ -42,7 +42,7 @@ class _LoadingProgressState extends State<LoadingProgress> with TickerProviderSt
     controller.duration = Duration(milliseconds: 2000);
     controller.repeat();
     return Lottie.asset(
-      'assets/lottie/loading.json',
+      'assets/lottie/loading3.json',
       width: 200,
       height: 200,
       controller: controller,

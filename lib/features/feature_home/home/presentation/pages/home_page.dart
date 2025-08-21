@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:santoto/config/config.dart';
+import 'package:santoto/core/core.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
 
 class HomePage extends StatefulWidget {
@@ -19,6 +20,13 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
       homeProvider.setUserData();
+      homeProvider.getNewsService(
+          showError: (error){},//=>Utils().showSnackBar(context, message: error,fromError: true),
+          after: (){
+            homeProvider.getEventsService(
+              showError: (error){}//=>Utils().showSnackBar(context, message: error,fromError: true),
+            );
+          });
     });
     super.initState();
   }
@@ -45,13 +53,19 @@ class _HomePageState extends State<HomePage> {
                   HomeOptions(),
                   const SizedBox(height: 24),
                   MyNotesSection(),
-                  InfoSection(),
-                  EventsSection(),
+                  InfoSection(news: homeProvider.news,),
+                  Visibility(
+                      visible: homeProvider.events.isNotEmpty,
+                      child: EventsSection(events: homeProvider.events,)),
                   const SizedBox(height: 50),
                 ],
               ),
             ))
           ],
+        ),
+        Visibility(
+          visible: homeProvider.isLoading,
+          child: LoadingProgress(),
         )
       ],
     );

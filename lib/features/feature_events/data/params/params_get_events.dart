@@ -5,11 +5,13 @@ class ParamsGetEvents {
   String eventDateInit;
   String eventDateFinish;
   String status;
+  bool fromHome;
 
   ParamsGetEvents({
     required this.dataPagination,
     required this.eventDateInit,
     required this.eventDateFinish,
-    required this.status
+    required this.status,
+    this.fromHome = false
   });
 }

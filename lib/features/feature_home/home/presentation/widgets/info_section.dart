@@ -8,19 +8,8 @@ import 'package:santoto/features/feature_news/new.dart';
 import 'package:santoto/features/feature_stereo/presentation/pages/pages.dart';
 
 class InfoSection extends StatelessWidget {
-  InfoSection({super.key});
-
-  List<String> urlImages = [
-    "https://www.shutterstock.com/image-vector/breaking-news-colorful-promotion-template-600nw-2522137259.jpg",
-    "https://newslit.org/wp-content/uploads/2023/12/BreakingNews_Thumbnail.png",
-    "https://cloudfront-us-east-1.images.arcpublishing.com/gray/GZXYVYBQSBAYNO5QVFA3QVRUOE.jpg"
-  ];
-
-  List<String> descs = [
-    "Santoto Tunja, aliado estratégico en ExploEmpleo Comfaboy 2025",
-    "Cosas que no sabías del Papa León XIV",
-    "Santoto Tunja, aliado estratégico en ExploEmpleo Comfaboy 2025"
-  ];
+  final List<New> news;
+  const InfoSection({super.key, required this.news,});
 
   @override
   Widget build(BuildContext context) {
@@ -65,10 +54,10 @@ class InfoSection extends StatelessWidget {
                 child: ListView.builder(
                     padding: EdgeInsets.only(left: 32),
                     scrollDirection: Axis.horizontal,
-                    itemCount: urlImages.length,
+                    itemCount: news.length,
                     shrinkWrap: true,
                     itemBuilder: (context,index){
-                      return TargetInfo(url: urlImages[index], desc: descs[index]);
+                      return TargetInfo(notice: news[index],);
                     }),
               ),
               const SizedBox(height: 24),

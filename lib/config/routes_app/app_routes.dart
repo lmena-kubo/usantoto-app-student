@@ -33,6 +33,7 @@ class AppRoutes {
   static const String news = '/news';
   static const String detailNew = '/detail_new';
   static const String contactPage = '/contact_page';
+  static const String directoryDetail = '/detail_directory';
 }
 
 final GoRouter appRouter = GoRouter(
@@ -131,6 +132,15 @@ final GoRouter appRouter = GoRouter(
           return _transitionSlide(context,state, ContactPage(directory:directory));
         }
     ),
+    GoRoute(
+        path: AppRoutes.directoryDetail,
+        name: DetailDirectoryPage.routeName,
+        pageBuilder:(context, state){
+          final data = state.extra as Map<String, dynamic>;
+          Directory directory = data['directory'];
+          return _transitionSlide(context,state, DetailDirectoryPage(directory:directory));
+        }
+    )
   ],
 );
 //   return

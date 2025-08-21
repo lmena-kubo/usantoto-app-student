@@ -49,13 +49,15 @@ class ShapeDataUser extends StatelessWidget {
         ),
         const SizedBox(width: 3),
         SizedBox(
-          width: 130,
+          width: 150,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
                 title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyles.poppins(size: 22,color: AppColors.yellow,fontWeight: AppFonts.semiBold),
               ),
               Text(

@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:santoto/core/utils/export_utils.dart';
 import 'package:santoto/features/feature_directory/data/data.dart';
 import 'package:santoto/features/feature_directory/domain/domain.dart';
+import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
 import 'package:santoto/features/feature_onboarding/login/domain/domain.dart';
 
 import '../../../../config/api/api_exeption.dart';
@@ -13,15 +14,42 @@ import '../../../feature_system/data/data.dart';
 class DirectoryProvider with ChangeNotifier {
 
   UseCaseGetDirectories useCaseGetDirectories;
+  UseCaseGetDetailDirectory useCaseGetDetailDirectory;
+  UseCaseGetDependencies useCaseGetDependencies;
 
-  DirectoryProvider({required this.useCaseGetDirectories});
+  DirectoryProvider({required this.useCaseGetDirectories,
+  required this.useCaseGetDetailDirectory,required this.useCaseGetDependencies});
 
   bool _isLoading = false;
   int totalRows = 0;
   List<Directory> _directories = [];
   bool _isCollapsed = false;
   User? _user;
+  Directory? _detailDirectory;
+  List<Dependency> _dependencies = [];
+  Dependency? _dependencySelect;
 
+
+  Dependency? get dependencySelect => _dependencySelect;
+
+  set dependencySelect(Dependency? value) {
+    _dependencySelect = value;
+    notifyListeners();
+  }
+
+  List<Dependency> get dependencies => _dependencies;
+
+  set dependencies(List<Dependency> value) {
+    _dependencies = value;
+    notifyListeners();
+  }
+
+  Directory? get detailDirectory => _detailDirectory;
+
+  set detailDirectory(Directory? value) {
+    _detailDirectory = value;
+    notifyListeners();
+  }
 
   User? get user => _user;
 
@@ -69,6 +97,46 @@ class DirectoryProvider with ChangeNotifier {
       _directories.addAll(directories);
       notifyListeners();
       if(after!=null)after();
+    }on DioException catch (e) {
+      if (e.error is ApiException) {
+        final apiError = e.error as ApiException;
+        showError(apiError.message);
+      }
+    }catch(e){
+      debugPrint("error in app $e");
+      showError(e.toString());
+    }finally{
+      isLoading = false;
+    }
+  }
+
+  Future<void> getDetailDirectoryService({
+    required Function(String message) showError,
+    required int idDirectory,
+  }) async {
+    isLoading = true;
+    try{
+      detailDirectory = await useCaseGetDetailDirectory(idDirectory);
+    }on DioException catch (e) {
+      if (e.error is ApiException) {
+        final apiError = e.error as ApiException;
+        showError(apiError.message);
+      }
+    }catch(e){
+      debugPrint("error in app $e");
+      showError(e.toString());
+    }finally{
+      isLoading = false;
+    }
+  }
+
+  Future<void> getDependenciesService({
+    required Function(String message) showError,
+  }) async {
+    isLoading = true;
+    try{
+      Map<String,dynamic> dataRes = await useCaseGetDependencies(NoParams());
+      dependencies = dataRes["data"];
     }on DioException catch (e) {
       if (e.error is ApiException) {
         final apiError = e.error as ApiException;

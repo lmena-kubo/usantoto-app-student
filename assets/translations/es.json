@@ -72,5 +72,10 @@
   "message": "Mensaje",
   "write_request": "Escribe tu solicitud, duda o sugerencia",
   "cancel": "Cancelar",
-  "send": "Enviar"
+  "send": "Enviar",
+  "contact2": "Contacto",
+  "link": "Link",
+  "type_help": "Tipo de ayuda",
+  "consult_directory": "Consultar directorio",
+  "faculties": "Facultades"
 }

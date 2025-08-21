@@ -84,6 +84,8 @@ class _ContactPageState extends State<ContactPage> {
 
                   _titleInput(iconData: Ionicons.id_card, title: "identification_number".tr()),
                   CustomTextField(
+                    enabled: false,
+                    fillColor: AppColors.gray3,
                     hintText: "identification_number".tr(),
                     textInputType: TextInputType.number,
                     showUnderlineBorder: false,
@@ -95,6 +97,8 @@ class _ContactPageState extends State<ContactPage> {
                   _titleInput(iconData: Ionicons.call, title: "phone".tr()),
                   CustomTextField(
                     hintText: "phone".tr(),
+                    enabled: false,
+                    fillColor: AppColors.gray3,
                     textInputType: TextInputType.number,
                     showUnderlineBorder: false,
                     formatters: [FilteringTextInputFormatter.digitsOnly,LengthLimitingTextInputFormatter(10)],
@@ -193,9 +197,8 @@ class _ContactPageState extends State<ContactPage> {
 
   _initData(){
     nameController.text = directoryProvider.user?.fullname??"";
-   // identityController.text = directoryProvider.user?.??"";
+    identityController.text = directoryProvider.user?.identification??"";
     emailController.text =  directoryProvider.user?.email??"";
-    //phoneController.text = directoryProvider.user?.p,
-
+    phoneController.text = directoryProvider.user?.phoneNumber??"";
   }
 }

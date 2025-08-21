@@ -34,7 +34,7 @@ class CustomRoundButton extends StatelessWidget {
                 title!,
                 textAlign: TextAlign.center,
                 maxLines: 2,
-                style: TextStyles.poppins(size: 12,color: AppColors.gray.withValues(alpha: .5)),
+                style: TextStyles.poppins(size: 12,color: AppColors.bluePrimary.withValues(alpha: .8)),
               )): Container()
         ],
       ),

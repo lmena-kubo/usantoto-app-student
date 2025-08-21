@@ -1,4 +1,5 @@
 
+import 'package:santoto/features/feature_directory/directory.dart';
 import 'package:santoto/features/feature_onboarding/login/domain/entities/entities.dart';
 
 class Directory {
@@ -13,6 +14,7 @@ class Directory {
   String createdAt;
   Campus? campus;
   List<HelpType> helpTypes;
+  Faculty? faculty;
   bool enableWhatsapp;
   bool enableAppointment;
   String wppPhone;
@@ -30,7 +32,8 @@ class Directory {
     this.helpTypes = const [],
     required this.enableWhatsapp,
     required this.enableAppointment,
-    required this.wppPhone
+    required this.wppPhone,
+    this.faculty
   });
 
 }
