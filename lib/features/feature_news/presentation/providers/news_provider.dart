@@ -23,7 +23,6 @@ class NewsProvider with ChangeNotifier {
   bool _isCollapsed = false;
   int totalRows = 0;
   List<New> _news = [];
-  New? newSelected;
   New? _newDetail;
 
 
@@ -95,11 +94,12 @@ class NewsProvider with ChangeNotifier {
   }
 
   Future<void> getNewDetail({
-    required Function(String message) showError
+    required Function(String message) showError,
+    required int idNew
   }) async {
     isLoading = true;
     try{
-      newDetail = await useCaseGetNewDetail(newSelected?.id??0);
+      newDetail = await useCaseGetNewDetail(idNew);
     }on DioException catch (e) {
       if (e.error is ApiException) {
         final apiError = e.error as ApiException;

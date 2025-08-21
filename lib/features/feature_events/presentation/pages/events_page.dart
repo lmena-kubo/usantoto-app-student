@@ -10,7 +10,9 @@ import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
 import '../../../../config/config.dart';
 
 class EventsPage extends StatefulWidget {
-  const EventsPage({super.key});
+  static const String routeName = 'events_page';
+  final bool enableBack;
+  const EventsPage({super.key, this.enableBack = false});
 
   @override
   State<EventsPage> createState() => _EventsPageState();
@@ -24,10 +26,10 @@ class _EventsPageState extends State<EventsPage> {
   final _refreshController = RefreshController(initialRefresh: false);
   int page = 0;
 
-
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
+      eventProvider.events.clear();
       eventProvider.getEventsService(
           showError: (error){}//=>Utils().showSnackBar(context, message: error,fromError: true)
       );
@@ -48,6 +50,7 @@ class _EventsPageState extends State<EventsPage> {
     return Stack(
       children: [
         CustomSliverAppbar(
+            expandHeight: widget.enableBack ? 270:260,
             controllerRefresh: _refreshController,
             onLoading: _onLoadingToRefresh,
             pullRefresh: _pullToRefresh,
@@ -109,7 +112,8 @@ class _EventsPageState extends State<EventsPage> {
   }
 
   Widget _buildHeader(){
-    return  Stack(
+    return widget.enableBack ?   HeaderSimpleBack(title: "live_each".tr(),
+        subTitle: "santoto_event".tr(), nameModule: "events".tr(),) : Stack(
       children: [
         Container(
           width: double.infinity,

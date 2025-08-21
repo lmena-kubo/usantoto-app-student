@@ -25,16 +25,24 @@ class DirectoryProvider with ChangeNotifier {
   required this.useCaseGetDataContact,required this.useCaseCreateRequest});
 
   bool _isLoading = false;
+  bool _isLoadingModal = false;
   int totalRows = 0;
   List<Directory> _directories = [];
   bool _isCollapsed = false;
   User? _user;
   Directory? _detailDirectory;
   List<Dependency> _dependencies = [];
-  Dependency? _dependencySelect;
+  Dependency _dependencySelect = Dependency(id: 0, name: "all".tr());
   Contact? _dataContactUser;
   Request? _request;
 
+
+  bool get isLoadingModal => _isLoadingModal;
+
+  set isLoadingModal(bool value) {
+    _isLoadingModal = value;
+    notifyListeners();
+  }
 
   Request? get request => _request;
 
@@ -50,9 +58,9 @@ class DirectoryProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Dependency? get dependencySelect => _dependencySelect;
+  Dependency get dependencySelect => _dependencySelect;
 
-  set dependencySelect(Dependency? value) {
+  set dependencySelect(Dependency value) {
     _dependencySelect = value;
     notifyListeners();
   }
@@ -103,14 +111,15 @@ class DirectoryProvider with ChangeNotifier {
     Future<void> getDirectoriesService({
     required Function(String message) showError,
     String filter = "",String status = "",
-    int offset = 0,
+    int offset = 0, int idDependency = 0,
     Function? after
   }) async {
     isLoading = true;
     try{
       totalRows = 0;
       ParamsPagination pagination = ParamsPagination(offset: offset, filter: filter);
-      ParamsDirectories params = ParamsDirectories(pagination: pagination,status: status);
+      ParamsDirectories params = ParamsDirectories(pagination: pagination,status: status,
+          dependencyId: idDependency);
       Map<String, dynamic> dataRes = await useCaseGetDirectories(params);
       totalRows = dataRes["rows"];
       List<Directory> directories = dataRes["data"];
@@ -153,10 +162,14 @@ class DirectoryProvider with ChangeNotifier {
   Future<void> getDependenciesService({
     required Function(String message) showError,
   }) async {
-    isLoading = true;
+    isLoadingModal = true;
     try{
       Map<String,dynamic> dataRes = await useCaseGetDependencies(NoParams());
-      dependencies = dataRes["data"];
+      List<Dependency> tempDependencies = dataRes["data"];
+      Dependency allItem = Dependency(id: 0, name: "all".tr());
+
+      dependencies.add(allItem);
+      dependencies.addAll(tempDependencies);
     }on DioException catch (e) {
       if (e.error is ApiException) {
         final apiError = e.error as ApiException;
@@ -166,7 +179,7 @@ class DirectoryProvider with ChangeNotifier {
       debugPrint("error in app $e");
       showError(e.toString());
     }finally{
-      isLoading = false;
+      isLoadingModal = false;
     }
   }
 

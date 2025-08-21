@@ -63,7 +63,7 @@ class Utils {
       return "Ya paso";
     }
 
-    return "";
+    return dateFormatPattern(date.toString(), "dd MMM yy");
   }
 
 

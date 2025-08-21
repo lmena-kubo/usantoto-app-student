@@ -207,11 +207,10 @@ class StereoProvider with ChangeNotifier {
   }
 
   _autoSelectMyCampusStream(){
-    int indexFound = _streamCampus.indexWhere((campus)=>campus.id == _userData?.campus?.id);
+    int indexFound = _streamCampus.indexWhere((campus)=>campus.campus?.id == _userData?.campus?.id);
     if(indexFound >= 0){
       campusStreamSelected = _streamCampus[indexFound];
     }
-
   }
 
   onSelectCampus(String nameCampus){

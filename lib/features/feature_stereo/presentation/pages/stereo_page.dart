@@ -298,6 +298,8 @@ class _StereoPageState extends State<StereoPage> with WidgetsBindingObserver  {
                 showError: (error)=> Utils().showSnackBar(context, message: error,fromError: true),
                 campusId: stereoProvider.campusStreamSelected?.campus?.id??0
             );
+          }else{
+            stereoProvider.isLoading = false;
           }
         });
   }

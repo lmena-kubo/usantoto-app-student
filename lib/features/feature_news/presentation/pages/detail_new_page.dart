@@ -11,7 +11,8 @@ import 'package:share_plus/share_plus.dart';
 
 class DetailNewPage extends StatefulWidget {
   static const String routeName = 'detail_new_page';
-  const DetailNewPage({super.key});
+  final New notice;
+  const DetailNewPage({super.key, required this.notice});
 
   @override
   State<DetailNewPage> createState() => _DetailNewPageState();
@@ -27,6 +28,7 @@ class _DetailNewPageState extends State<DetailNewPage> {
     WidgetsBinding.instance.addPostFrameCallback((_){
       newsProvider.newDetail = null;
       newsProvider.getNewDetail(
+          idNew: widget.notice.id,
           showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true)
       );
     });

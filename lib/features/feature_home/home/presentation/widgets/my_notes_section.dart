@@ -11,7 +11,7 @@ class MyNotesSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppColors.bluePrimary,
+      color: AppColors.blueFour,
       padding: EdgeInsets.symmetric(horizontal: 32,vertical: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

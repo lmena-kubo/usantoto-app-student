@@ -130,8 +130,9 @@ class _NewsPageState extends State<NewsPage> {
   }
 
   _selectNew(New notice){
-    newsProvider.newSelected = notice;
-    context.pushNamed(DetailNewPage.routeName);
+    context.pushNamed(DetailNewPage.routeName,extra: {
+      "new":notice
+    });
   }
 
   void _onLoadingToRefresh() async {

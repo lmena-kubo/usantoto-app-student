@@ -8,6 +8,7 @@ class AppColors {
   static const Color bluePrimary = Color(0xFF072A5C);
   static const Color blueSecondary = Color(0xFF004D9C);
   static const Color blueThird = Color(0xFF0BABF2);
+  static const Color blueFour = Color(0xFF0B3F95);
   static const Color success = Color(0xFF4CAF50);
   static const Color error = Color(0xFFBA1A1A);
   static const Color yellow = Color(0xFFFEE738);

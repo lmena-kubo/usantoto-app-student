@@ -29,7 +29,23 @@ class HomeProvider with ChangeNotifier{
   List<New> _news = [];
   List<Event> _events = [];
   bool _isLoading = false;
+  int _currentPageNews= 0;
+  int _currentPageOptions = 0;
 
+
+  int get currentPageOptions => _currentPageOptions;
+
+  set currentPageOptions(int value) {
+    _currentPageOptions = value;
+    notifyListeners();
+  }
+
+  int get currentPageNews => _currentPageNews;
+
+  set currentPageNews(int value) {
+    _currentPageNews = value;
+    notifyListeners();
+  }
 
   List<Event> get events => _events;
 

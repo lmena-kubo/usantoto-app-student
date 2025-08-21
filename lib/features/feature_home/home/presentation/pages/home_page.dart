@@ -21,10 +21,10 @@ class _HomePageState extends State<HomePage> {
     WidgetsBinding.instance.addPostFrameCallback((_){
       homeProvider.setUserData();
       homeProvider.getNewsService(
-          showError: (error){},//=>Utils().showSnackBar(context, message: error,fromError: true),
+          showError: (error){},
           after: (){
             homeProvider.getEventsService(
-              showError: (error){}//=>Utils().showSnackBar(context, message: error,fromError: true),
+              showError: (error){}
             );
           });
     });

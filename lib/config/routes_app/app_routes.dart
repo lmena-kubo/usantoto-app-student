@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:santoto/features/feature_directory/directory.dart';
 import 'package:santoto/features/feature_directory/presentation/pages/pages.dart';
 import 'package:santoto/features/feature_events/domain/entities/entities.dart';
+import 'package:santoto/features/feature_events/event.dart';
 import 'package:santoto/features/feature_events/presentation/pages/detail_event_page.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
 import 'package:santoto/features/feature_news/new.dart';
@@ -25,6 +26,7 @@ class AppRoutes {
   static const String login = '/login';
   static const String main = '/main';
   static const String detailEvent = '/detail_event';
+  static const String events = '/events';
   static const String stereo = '/stereo';
   static const String podcast = '/podcast';
   static const String program = '/program';
@@ -64,6 +66,16 @@ final GoRouter appRouter = GoRouter(
       path: AppRoutes.login,
       name: LoginPage.routeName,
       pageBuilder: (context, state) => _transitionSlide(context,state, LoginPage()),
+    ),
+
+    GoRoute(
+      path: AppRoutes.events,
+      name: EventsPage.routeName,
+      pageBuilder:(context, state){
+        final data = state.extra as Map<String, dynamic>;
+        bool enableBack = data['enableBack']??false;
+        return _transitionSlide(context,state, EventsPage(enableBack: enableBack));
+      }
     ),
     GoRoute(
         path: AppRoutes.detailEvent,
@@ -121,7 +133,11 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
         path: AppRoutes.detailNew,
         name: DetailNewPage.routeName,
-        pageBuilder:(context, state)=>_transitionSlide(context,state, DetailNewPage())
+        pageBuilder:(context, state){
+        final data = state.extra as Map<String, dynamic>;
+        New notice = data['new'];
+          return _transitionSlide(context,state, DetailNewPage(notice: notice));
+        }
     ),
     GoRoute(
         path: AppRoutes.contactPage,

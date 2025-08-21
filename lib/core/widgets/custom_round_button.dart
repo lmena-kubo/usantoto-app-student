@@ -17,26 +17,29 @@ class CustomRoundButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: ()=>action(),
-      child: Column(
-        children: [
-          Container(
-            padding: EdgeInsets.all(padding ?? 15),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: bgColor ?? AppColors.bluePrimary
+      child: Container(
+        margin: EdgeInsets.only(right: 10),
+        child: Column(
+          children: [
+            Container(
+              padding: EdgeInsets.all(padding ?? 15),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: bgColor ?? AppColors.blueFour
+              ),
+              child: Center(
+                child: SvgPicture.asset("assets/svg/$image",width: withImage,height: heightImage),
+              ),
             ),
-            child: Center(
-              child: SvgPicture.asset("assets/svg/$image",width: withImage,height: heightImage),
-            ),
-          ),
-          title != null ? SizedBox(width:64,
-              child: Text(
-                title!,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                style: TextStyles.poppins(size: 12,color: AppColors.bluePrimary.withValues(alpha: .8)),
-              )): Container()
-        ],
+            title != null ? SizedBox(width:70,
+                child: Text(
+                  title!,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: TextStyles.poppins(size: 12,color: AppColors.bluePrimary.withValues(alpha: .8)),
+                )): Container()
+          ],
+        ),
       ),
     );
   }

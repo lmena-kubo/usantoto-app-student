@@ -68,6 +68,7 @@ dependencies:
   fade_shimmer: ^2.4.0
   share_plus: ^11.1.0
 
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

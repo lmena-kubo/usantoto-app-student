@@ -51,7 +51,8 @@ class DirectoryMapper {
       "filter": params.pagination.filter,
       "offset": params.pagination.offset,
       "limit": params.pagination.limit,
-      "status": params.status
+      "status": params.status,
+      "dependencyId":params.dependencyId == 0 ? "" : params.dependencyId
     };
   }
 

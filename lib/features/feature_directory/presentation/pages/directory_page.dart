@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:provider/provider.dart';
@@ -8,7 +8,6 @@ import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
 import 'package:santoto/features/feature_directory/domain/domain.dart';
 import 'package:santoto/features/feature_directory/presentation/presentation.dart';
 import 'package:santoto/features/feature_directory/presentation/widgets/body_select_dependency.dart';
-import 'package:santoto/features/feature_home/feature_home.dart';
 
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/text_styles.dart';
@@ -33,6 +32,7 @@ class _DirectoryPageState extends State<DirectoryPage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
+      directoryProvider.dependencySelect  =  Dependency(id: 0, name: "all".tr());
       directoryProvider.setUserData();
       _clearForRefresh();
     });
@@ -48,8 +48,20 @@ class _DirectoryPageState extends State<DirectoryPage> {
     );
   }
 
-  /*
-  Row(
+  Widget _body(){
+    return Stack(
+      children: [
+        CustomSliverAppbar(
+          expandHeight: 270,
+          header: HeaderSimpleBack(title: "${"welcome".tr()},", subTitle: directoryProvider.user?.fullname??"",
+              nameModule: "directory".tr(),imageModule: 'ic_directory.svg',),
+          calculateCollapsed: (isCollapse)=> directoryProvider.isCollapsed = isCollapse,
+          controllerRefresh: _refreshController,
+          onLoading: _onLoadingToRefresh,
+          pullRefresh: _pullToRefresh,
+          enablePullUp: directoryProvider.totalRows > directoryProvider.directories.length,
+          pinned: true,
+          title: Row(
             children: [
               GestureDetector(
                 onTap: _openFilter,
@@ -72,33 +84,6 @@ class _DirectoryPageState extends State<DirectoryPage> {
                 ),
               ),
             ],
-          ),
-   */
-  Widget _body(){
-    return Stack(
-      children: [
-        CustomSliverAppbar(
-          expandHeight: 270,
-          header: HeaderSimpleBack(title: "${"welcome".tr()},", subTitle: directoryProvider.user?.fullname??"",
-              nameModule: "directory".tr(),imageModule: 'ic_directory.svg',),
-          calculateCollapsed: (isCollapse)=> directoryProvider.isCollapsed = isCollapse,
-          controllerRefresh: _refreshController,
-          onLoading: _onLoadingToRefresh,
-          pullRefresh: _pullToRefresh,
-          enablePullUp: directoryProvider.totalRows > directoryProvider.directories.length,
-          pinned: true,
-          title: CustomTextField(
-            borderColor: AppColors.blueThird,
-            borderFocusColor: AppColors.blueThird,
-            hintText: "search".tr(),
-            onChange: _onSearch,
-            showUnderlineBorder: false,
-            borderRadius: 20,
-            cursorColor: AppColors.blueThird,
-            textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-            hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-            controller: _searchController,
-            suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
           ),
           boxAdapters: [
             SliverToBoxAdapter(
@@ -133,8 +118,16 @@ class _DirectoryPageState extends State<DirectoryPage> {
     CDBottomSheetSimple.show(context,
         body: SelectDependencyBody(
             dependencyDSelected: directoryProvider.dependencySelect,
-            onSelect: (dependency)=>directoryProvider.dependencySelect = dependency),
-        title: "faculties".tr());
+            onSelect: (dependency){
+              directoryProvider.dependencySelect = dependency;
+              directoryProvider.directories.clear();
+              directoryProvider.getDirectoriesService(
+                  showError:(error)=> Utils().showSnackBar(context, message: error,fromError: true),
+                  filter: _searchController.text,
+                  idDependency: dependency.id
+              );
+            }),
+        title: "select_faculty".tr());
   }
 
   _onSelectDirectory(Directory directory){
@@ -148,7 +141,8 @@ class _DirectoryPageState extends State<DirectoryPage> {
       directoryProvider.getDirectoriesService(
           showError:(error)=> Utils().showSnackBar(context, message: error,fromError: true),
           offset: page,
-          filter: _searchController.text
+          filter: _searchController.text,
+          idDependency: directoryProvider.dependencySelect.id
       );
     }
   }
@@ -159,7 +153,8 @@ class _DirectoryPageState extends State<DirectoryPage> {
     directoryProvider.getDirectoriesService(
       showError:(error)=> Utils().showSnackBar(context, message: error,fromError: true),
       offset: page,
-      filter: _searchController.text
+      filter: _searchController.text,
+      idDependency: directoryProvider.dependencySelect.id
     );
     _refreshController.loadComplete();
   }
@@ -175,6 +170,7 @@ class _DirectoryPageState extends State<DirectoryPage> {
     directoryProvider.directories.clear();
     directoryProvider.getDirectoriesService(
         showError:(error)=> Utils().showSnackBar(context, message: error,fromError: true),
+        idDependency: directoryProvider.dependencySelect.id
     );
   }
 

@@ -40,7 +40,7 @@ class _SelectDependencyBodyState extends State<SelectDependencyBody> {
     directoryProvider = context.watch<DirectoryProvider>();
     return ConstrainedBox(
       constraints: BoxConstraints(
-          maxHeight: MediaQuery.of(context).size.height * .55
+          maxHeight: MediaQuery.of(context).size.height * .4
       ),
       child: Stack(
         children: [
@@ -49,12 +49,11 @@ class _SelectDependencyBodyState extends State<SelectDependencyBody> {
               Expanded(
                 child: SmartRefresher(
                   controller: _refreshController,
-                  //onLoading: _onLoadingToRefresh,
                   onRefresh: _pullToRefresh,
                   enablePullDown: true,
                   enablePullUp: false,//directoryProvider.totalRows > directoryProvider.dependencies.length,
                   header: HeaderRefresh(),
-                  child: directoryProvider.dependencies.isEmpty && !directoryProvider.isLoading ?
+                  child: directoryProvider.dependencies.isEmpty && !directoryProvider.isLoadingModal ?
                   EmptyWidget(image: "ic_search_empty.svg", description: "not_results_found".tr()) :
                   ListView.builder(
                       itemCount: directoryProvider.dependencies.length,
@@ -73,7 +72,7 @@ class _SelectDependencyBodyState extends State<SelectDependencyBody> {
             ],
           ),
           Visibility(
-            visible: directoryProvider.isLoading,
+            visible: directoryProvider.isLoadingModal,
             child: Center(
               child: CircularProgressIndicator(
                 color: AppColors.bluePrimary,
