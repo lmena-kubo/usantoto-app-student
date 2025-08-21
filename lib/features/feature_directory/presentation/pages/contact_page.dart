@@ -21,17 +21,20 @@ class _ContactPageState extends State<ContactPage> {
 
   late DirectoryProvider directoryProvider;
 
-  final nameController = TextEditingController();
-  final identityController = TextEditingController();
-  final emailController = TextEditingController();
-  final phoneController = TextEditingController();
-  final subjectController = TextEditingController();
-  final messageController = TextEditingController();
+  final _nameController = TextEditingController();
+  final _identityController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _subjectController = TextEditingController();
+  final _messageController = TextEditingController();
 
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
-      _initData();
+      directoryProvider.getDataContactService(
+          showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true),
+          after: _initData
+      );
     });
     super.initState();
   }
@@ -65,7 +68,7 @@ class _ContactPageState extends State<ContactPage> {
                   CustomTextField(
                       hintText: "names_lastnames".tr(),
                       enabled: false,
-                      controller: nameController,
+                      controller: _nameController,
                       borderRadius: 20,
                       fillColor: AppColors.gray3,
                   ),
@@ -75,7 +78,7 @@ class _ContactPageState extends State<ContactPage> {
                   CustomTextField(
                     hintText: "email_electronic".tr(),
                     enabled: false,
-                    controller: emailController,
+                    controller: _emailController,
                     borderRadius: 20,
                     fillColor: AppColors.gray3,
                   ),
@@ -90,7 +93,7 @@ class _ContactPageState extends State<ContactPage> {
                     textInputType: TextInputType.number,
                     showUnderlineBorder: false,
                     formatters: [FilteringTextInputFormatter.digitsOnly],
-                    controller: identityController,
+                    controller: _identityController,
                     borderRadius: 20,
                   ),
                   const SizedBox(height: 16),
@@ -102,7 +105,7 @@ class _ContactPageState extends State<ContactPage> {
                     textInputType: TextInputType.number,
                     showUnderlineBorder: false,
                     formatters: [FilteringTextInputFormatter.digitsOnly,LengthLimitingTextInputFormatter(10)],
-                    controller: phoneController,
+                    controller: _phoneController,
                     borderRadius: 20,
                   ),
 
@@ -112,7 +115,7 @@ class _ContactPageState extends State<ContactPage> {
                   CustomTextField(
                     hintText: "subject".tr(),
                     showUnderlineBorder: false,
-                    controller: subjectController,
+                    controller: _subjectController,
                     borderRadius: 20,
                   ),
 
@@ -124,7 +127,7 @@ class _ContactPageState extends State<ContactPage> {
                     maxLines: 7,
                     minLines: 5,
                     showUnderlineBorder: false,
-                    controller: messageController,
+                    controller: _messageController,
                     borderRadius: 20,
                   ),
                   const SizedBox(height: 100),
@@ -168,7 +171,27 @@ class _ContactPageState extends State<ContactPage> {
   _cancel(){
     context.pop();
   }
-  _send(){}
+  _send(){
+    ParamsCrateContact params = ParamsCrateContact(
+        subject: _subjectController.text,
+        message: _messageController.text,
+        dependencyId: widget.directory.id
+    );
+
+    Map<String,dynamic> validateFields = directoryProvider.validateFieldsRequest(params);
+    if(validateFields["success"]){
+      directoryProvider.createRequestService(
+          showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true),
+          after: (){
+            Utils().showSnackBar(context, message: "success_request".tr());
+            Future.delayed(const Duration(seconds: 1)).then((_){
+              if(mounted)context.pop();
+            });
+          }, params: params);
+    }else{
+      Utils().showSnackBar(context, message: validateFields["message"],fromError: true);
+    }
+  }
 
   Widget _titleInput({required IconData iconData, required String title}){
     return Column(
@@ -196,9 +219,9 @@ class _ContactPageState extends State<ContactPage> {
   }
 
   _initData(){
-    nameController.text = directoryProvider.user?.fullname??"";
-    identityController.text = directoryProvider.user?.identification??"";
-    emailController.text =  directoryProvider.user?.email??"";
-    phoneController.text = directoryProvider.user?.phoneNumber??"";
+    _nameController.text = directoryProvider.dataContactUser?.fullname??"";
+    _identityController.text = directoryProvider.dataContactUser?.identification??"";
+    _emailController.text =  directoryProvider.dataContactUser?.email??"";
+    _phoneController.text = directoryProvider.dataContactUser?.phoneNumber??"";
   }
 }

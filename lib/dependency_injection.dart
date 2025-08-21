@@ -133,6 +133,14 @@ _setUpUseCaseDirectory(){
   locator.registerSingleton<UseCaseGetDependencies>(
     UseCaseGetDependencies(repository: locator()),
   );
+
+  locator.registerSingleton<UseCaseGetDataContact>(
+    UseCaseGetDataContact(repository: locator()),
+  );
+
+  locator.registerSingleton<UseCaseCreateRequest>(
+    UseCaseCreateRequest(repository: locator()),
+  );
 }
 
 _setUpUseCasesStereo(){
@@ -216,8 +224,11 @@ _setUpProviders(){
   locator.registerSingleton<DirectoryProvider>(
     DirectoryProvider(useCaseGetDirectories: locator(),
     useCaseGetDetailDirectory: locator(),
-        useCaseGetDependencies: locator()),
+        useCaseGetDependencies: locator(),
+    useCaseGetDataContact: locator(),
+    useCaseCreateRequest: locator()),
   );
+
   locator.registerSingleton<NewsProvider>(
     NewsProvider(useCaseGetNewDetail: locator(),
         useCaseGetNews: locator()),

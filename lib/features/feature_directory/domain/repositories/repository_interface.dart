@@ -1,7 +1,5 @@
 
-import 'package:santoto/features/feature_directory/domain/entities/directory.dart';
-
-import '../../data/data.dart';
+import '../../directory.dart';
 
 abstract class DirectoryRepositoryInterface {
 
@@ -10,5 +8,9 @@ abstract class DirectoryRepositoryInterface {
   Future<Directory> getDetailDirectory(int idDirectory);
 
   Future<Map<String,dynamic>> getDependencies();
+
+  Future<Contact> getDataUserContact();
+
+  Future<Request> createContactUser(ParamsCrateContact params);
 
 }

@@ -77,5 +77,8 @@
   "link": "Link",
   "type_help": "Tipo de ayuda",
   "consult_directory": "Consultar directorio",
-  "faculties": "Facultades"
+  "faculties": "Facultades",
+  "enter_subject": "Por favor, ingresa el asunto",
+  "enter_message": "Por favor, ingresa el mensaje",
+  "success_request": "La solicitud ha sido creada"
 }

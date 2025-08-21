@@ -48,20 +48,8 @@ class _DirectoryPageState extends State<DirectoryPage> {
     );
   }
 
-  Widget _body(){
-    return Stack(
-      children: [
-        CustomSliverAppbar(
-          expandHeight: 270,
-          header: HeaderSimpleBack(title: "${"welcome".tr()},", subTitle: directoryProvider.user?.fullname??"",
-              nameModule: "directory".tr(),imageModule: 'ic_directory.svg',),
-          calculateCollapsed: (isCollapse)=> directoryProvider.isCollapsed = isCollapse,
-          controllerRefresh: _refreshController,
-          onLoading: _onLoadingToRefresh,
-          pullRefresh: _pullToRefresh,
-          enablePullUp: directoryProvider.totalRows > directoryProvider.directories.length,
-          pinned: true,
-          title: Row(
+  /*
+  Row(
             children: [
               GestureDetector(
                 onTap: _openFilter,
@@ -84,6 +72,33 @@ class _DirectoryPageState extends State<DirectoryPage> {
                 ),
               ),
             ],
+          ),
+   */
+  Widget _body(){
+    return Stack(
+      children: [
+        CustomSliverAppbar(
+          expandHeight: 270,
+          header: HeaderSimpleBack(title: "${"welcome".tr()},", subTitle: directoryProvider.user?.fullname??"",
+              nameModule: "directory".tr(),imageModule: 'ic_directory.svg',),
+          calculateCollapsed: (isCollapse)=> directoryProvider.isCollapsed = isCollapse,
+          controllerRefresh: _refreshController,
+          onLoading: _onLoadingToRefresh,
+          pullRefresh: _pullToRefresh,
+          enablePullUp: directoryProvider.totalRows > directoryProvider.directories.length,
+          pinned: true,
+          title: CustomTextField(
+            borderColor: AppColors.blueThird,
+            borderFocusColor: AppColors.blueThird,
+            hintText: "search".tr(),
+            onChange: _onSearch,
+            showUnderlineBorder: false,
+            borderRadius: 20,
+            cursorColor: AppColors.blueThird,
+            textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+            hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+            controller: _searchController,
+            suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
           ),
           boxAdapters: [
             SliverToBoxAdapter(

@@ -1,5 +1,6 @@
 
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:santoto/core/utils/export_utils.dart';
 import 'package:santoto/features/feature_directory/data/data.dart';
@@ -16,9 +17,12 @@ class DirectoryProvider with ChangeNotifier {
   UseCaseGetDirectories useCaseGetDirectories;
   UseCaseGetDetailDirectory useCaseGetDetailDirectory;
   UseCaseGetDependencies useCaseGetDependencies;
+  UseCaseGetDataContact useCaseGetDataContact;
+  UseCaseCreateRequest useCaseCreateRequest;
 
   DirectoryProvider({required this.useCaseGetDirectories,
-  required this.useCaseGetDetailDirectory,required this.useCaseGetDependencies});
+  required this.useCaseGetDetailDirectory,required this.useCaseGetDependencies,
+  required this.useCaseGetDataContact,required this.useCaseCreateRequest});
 
   bool _isLoading = false;
   int totalRows = 0;
@@ -28,7 +32,23 @@ class DirectoryProvider with ChangeNotifier {
   Directory? _detailDirectory;
   List<Dependency> _dependencies = [];
   Dependency? _dependencySelect;
+  Contact? _dataContactUser;
+  Request? _request;
 
+
+  Request? get request => _request;
+
+  set request(Request? value) {
+    _request = value;
+    notifyListeners();
+  }
+
+  Contact? get dataContactUser => _dataContactUser;
+
+  set dataContactUser(Contact? value) {
+    _dataContactUser = value;
+    notifyListeners();
+  }
 
   Dependency? get dependencySelect => _dependencySelect;
 
@@ -150,8 +170,62 @@ class DirectoryProvider with ChangeNotifier {
     }
   }
 
+  Future<void> getDataContactService({
+    required Function(String message) showError,
+    required Function after
+  }) async {
+    isLoading = true;
+    try{
+      dataContactUser = await useCaseGetDataContact(NoParams());
+      after();
+    }on DioException catch (e) {
+      if (e.error is ApiException) {
+        final apiError = e.error as ApiException;
+        showError(apiError.message);
+      }
+    }catch(e){
+      debugPrint("error in app $e");
+      showError(e.toString());
+    }finally{
+      isLoading = false;
+    }
+  }
+
+  Future<void> createRequestService({
+    required Function(String message) showError,
+    required Function() after,
+    required ParamsCrateContact params
+  }) async {
+    isLoading = true;
+    try{
+      request = await useCaseCreateRequest(params);
+      after();
+    }on DioException catch (e) {
+      if (e.error is ApiException) {
+        final apiError = e.error as ApiException;
+        showError(apiError.message);
+      }
+    }catch(e){
+      debugPrint("error in app $e");
+      showError(e.toString());
+    }finally{
+      isLoading = false;
+    }
+  }
+
   setUserData() async {
     user = await Utils().getDataUser();
+  }
+
+  Map<String,dynamic> validateFieldsRequest(ParamsCrateContact params){
+
+    if(params.subject == ""){
+      return {"success":false,"message":"enter_subject".tr()};
+    }else if(params.message == ""){
+      return {"success":false,"message":"enter_message".tr()};
+    }
+
+    return {"success":true};
   }
 
 }

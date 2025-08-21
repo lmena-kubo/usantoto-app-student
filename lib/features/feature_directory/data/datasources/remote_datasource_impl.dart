@@ -48,5 +48,28 @@ class DirectoryDataSourceImpl implements DirectoryDatasourceInterface {
     };
   }
 
+  @override
+  Future<Contact> getDataUserContact() async {
+    final response = await ApiService.instance.get(
+        ApiRoutes.apiGetDataContactUser
+    );
+
+    final json = response.data as Map<String, dynamic>;
+
+    return ContactMapper.contactJsonToEntity(json["data"]);
+  }
+
+  @override
+  Future<Request> createContactUser(ParamsCrateContact params) async {
+    final response = await ApiService.instance.post(
+        ApiRoutes.apiCreateContact,
+        body: RequestMapper.paramsCreateRequest(params)
+    );
+
+    final json = response.data as Map<String, dynamic>;
+
+    return RequestMapper.requestJsonToEntity(json["data"]);
+  }
+
 
 }

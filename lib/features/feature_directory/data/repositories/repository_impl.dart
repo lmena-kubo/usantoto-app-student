@@ -1,6 +1,7 @@
 
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:santoto/features/feature_directory/data/params/params_create_contact.dart';
 import 'package:santoto/features/feature_directory/data/params/params_directories.dart';
 
 import '../../../../core/utils/network_info.dart';
@@ -32,6 +33,20 @@ class DirectoryRepositoryImpl extends DirectoryRepositoryInterface {
     bool hasInternet = await netWorkInfo.isConnected;
     if (!hasInternet) throw "internet_error".tr();
     return dataSource.getDependencies();
+  }
+
+  @override
+  Future<Contact> getDataUserContact() async {
+    bool hasInternet = await netWorkInfo.isConnected;
+    if (!hasInternet) throw "internet_error".tr();
+    return dataSource.getDataUserContact();
+  }
+
+  @override
+  Future<Request> createContactUser(ParamsCrateContact params) async {
+    bool hasInternet = await netWorkInfo.isConnected;
+    if (!hasInternet) throw "internet_error".tr();
+    return dataSource.createContactUser(params);
   }
   
 

@@ -11,4 +11,9 @@ abstract class DirectoryDatasourceInterface {
 
   Future<Map<String,dynamic>> getDependencies();
 
+  Future<Contact> getDataUserContact();
+
+  Future<Request> createContactUser(ParamsCrateContact params);
+
+
 }
