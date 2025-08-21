@@ -34,7 +34,7 @@ class _DetailEventPageState extends State<DetailEventPage> {
     eventProvider = Provider.of<EventProvider>(context);
     return Scaffold(
       backgroundColor: AppColors.backGround,
-      body: SafeArea(child: _body()),
+      body: SafeArea(top: false, child: _body()),
     );
   }
 
@@ -128,7 +128,8 @@ class _DetailEventPageState extends State<DetailEventPage> {
                         Center(
                           child: SizedBox(
                             width: 150,
-                            child: CustomButton(action: _assist, title: "assist".tr(),paddingVertical: 5,),
+                            child: CustomButton(action: _assist, title: eventProvider.detailEvent?.button == "" ? "assist".tr()
+                              : Utils().upperFirstCase(eventProvider.detailEvent?.button??""),paddingVertical: 5,),
                           ),
                         ),
                         const SizedBox(height: 30),
@@ -164,10 +165,11 @@ class _DetailEventPageState extends State<DetailEventPage> {
             style:TextStyles.poppins(size: 15,color: AppColors.bluePrimary),
           )
         ),
-
       ],
     );
   }
 
-  _assist(){}
+  _assist(){
+    Utils().goToPageWeb(eventProvider.detailEvent?.url??"", context);
+  }
 }

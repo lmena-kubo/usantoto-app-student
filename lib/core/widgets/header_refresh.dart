@@ -9,9 +9,12 @@ class HeaderRefresh extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WaterDropHeader(waterDropColor: AppColors.bluePrimary, complete: Container(), failed: Container(), refresh: SizedBox(
-      width: 25.0,
-      height: 25.0,
+    return WaterDropHeader(
+        waterDropColor: AppColors.bluePrimary,
+        complete: Container(), failed: Container(),
+        refresh: SizedBox(
+        width: 25.0,
+        height: 25.0,
       child:  CircularProgressIndicator(strokeWidth: 2.0,color: light != null ? Colors.white : AppColors.bluePrimary,),
     ));
   }

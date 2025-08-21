@@ -22,7 +22,8 @@ class StreamingService {
     String album = "Santoto Stereo",
     String image =  "img_logo_splash.png",
     required Function(AssetsAudioPlayerPlus player) customPlayPause,
-    required Function(String error) showError
+    required Function(String error) showError,
+    required Function whenComplete
   }
   ) async {
     try {
@@ -37,7 +38,7 @@ class StreamingService {
           notificationSettings: NotificationSettings(
               customPlayPauseAction: (player) => customPlayPause(player)
           )
-      );
+      ).whenComplete(() => whenComplete(),).onError((error,_)=>showError(error.toString()));
     } catch (error) {
       _logger.debug(error.toString());
       showError(error.toString());

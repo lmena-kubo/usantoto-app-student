@@ -8,7 +8,6 @@ import 'package:santoto/config/config.dart';
 import 'package:santoto/core/utils/strings_constants.dart';
 import 'package:santoto/features/feature_stereo/domain/domain.dart';
 import 'package:santoto/features/feature_stereo/presentation/presentation.dart';
-import 'package:santoto/features/feature_stereo/presentation/widgets/item_program.dart';
 
 import '../../../../core/core.dart';
 
@@ -70,7 +69,7 @@ class _StereoPageState extends State<StereoPage> with WidgetsBindingObserver  {
     stereoProvider = Provider.of<StereoProvider>(context);
     return Scaffold(
       backgroundColor: AppColors.backGround,
-      body: SafeArea(child: _body()),
+      body: SafeArea(top: false, child: _body()),
     );
   }
 
@@ -103,7 +102,6 @@ class _StereoPageState extends State<StereoPage> with WidgetsBindingObserver  {
                       ],
                     ),
                   ),
-
                   const SizedBox(height: 20),
                   !stereoProvider.isLoading ? stereoProvider.programs.isEmpty && stereoProvider.podcasts.isEmpty ?
                   SizedBox(
@@ -204,14 +202,14 @@ class _StereoPageState extends State<StereoPage> with WidgetsBindingObserver  {
   }
 
   _playStream(){
-    stereoProvider.onAirStereo = true;
     StreamingService.instance.play(
         urlStreaming: stereoProvider.campusStreamSelected?.url??"",
         customPlayPause: (_){
           stereoProvider.onAirStereo = !stereoProvider.onAirStereo;
           _manageStream();
         },
-        showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true)
+        showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true),
+      whenComplete: ()=> stereoProvider.onAirStereo = true
     );
   }
 

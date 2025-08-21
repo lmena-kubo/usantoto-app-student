@@ -167,7 +167,7 @@ class StereoProvider with ChangeNotifier {
       debugPrint("error in app $e");
       showError(e.toString());
     }finally{
-      isLoading = false;
+     // isLoading = false;
     }
   }
 

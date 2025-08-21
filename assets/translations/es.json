@@ -56,5 +56,21 @@
   "stereo_santoto": "Santoto Stereo",
   "select_type_profile": "Selecciona el tipo de perfil",
   "select":"Selecciona",
-  "select_you_campus":"Selecciona tu campus"
+  "select_you_campus":"Selecciona tu campus",
+  "news": "Noticias",
+  "last_new": "Última noticia",
+  "not_lose": "No te pierdas",
+  "none_new": "ninguna novedad",
+  "find_out_more": "Enterate de más ingresando a:",
+  "contact": "Contactar",
+  "names_lastnames": "Nombres y apellidos",
+  "identification_number": "Número de identificación",
+  "email_electronic": "Correo electrónico",
+  "phone": "Teléfono",
+  "subject": "Asunto",
+  "request": "Solicitud",
+  "message": "Mensaje",
+  "write_request": "Escribe tu solicitud, duda o sugerencia",
+  "cancel": "Cancelar",
+  "send": "Enviar"
 }

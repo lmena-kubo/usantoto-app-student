@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:santoto/config/config.dart';
 import 'package:santoto/core/core.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
+import 'package:santoto/features/feature_news/new.dart';
 import 'package:santoto/features/feature_stereo/presentation/pages/pages.dart';
 
 class InfoSection extends StatelessWidget {
@@ -37,11 +38,17 @@ class InfoSection extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 32),
                 child: Row(
                   children: [
-                    Text(
-                      "info_new_tomas",
-                      style: TextStyles.poppins(size: 14,color: AppColors.bluePrimary,fontWeight: AppFonts.semiBold,
-                          decoration: TextDecoration.underline,decorationColor: AppColors.bluePrimary),
-                    ).tr(),
+                    GestureDetector(
+                      onTap:()=>context.pushNamed(NewsPage.routeName),
+                      child: Container(
+                        color: Colors.transparent,
+                        child: Text(
+                          "info_new_tomas",
+                          style: TextStyles.poppins(size: 14,color: AppColors.bluePrimary,fontWeight: AppFonts.semiBold,
+                              decoration: TextDecoration.underline,decorationColor: AppColors.bluePrimary),
+                        ).tr(),
+                      ),
+                    ),
                     const SizedBox(width: 8),
                     Icon(
                       Icons.arrow_forward_ios,

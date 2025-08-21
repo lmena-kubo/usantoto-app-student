@@ -6,6 +6,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:santoto/core/utils/secure_storage.dart';
+import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
+import 'package:santoto/features/feature_onboarding/login/domain/domain.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../config/theme/theme.dart';
@@ -13,6 +15,13 @@ import '../../config/theme/theme.dart';
 class Utils {
 
   final secureStorage = SecureStorage();
+
+  Future<User?> getDataUser() async {
+    String dataUser = await secureStorage.readDataUser();
+    if(dataUser == "") return null;
+    final json = jsonDecode(dataUser);
+    return UserMapper.userJsonToEntity(json);
+  }
 
 
   List<String> parserStringList(String rawString){
@@ -84,6 +93,19 @@ class Utils {
       await launchUrl(Uri.parse(url));
     } else {
       showSnackBar(context, message: 'not_open_url'.tr(),fromError: true);
+    }
+  }
+
+
+  openWhatsapp({required String text,required String number}) async {
+    var url = "whatsapp://send?text=${Uri.encodeFull(text)}&phone=57$number";//phone=57$number& se le quita pho si debe escoger a quien emviarlo
+    if (await canLaunchUrl(Uri.parse(url))) {
+      await launchUrl(Uri.parse(url) );
+    } else {
+      final urlWeb = 'https://wa.me/?text=${Uri.encodeComponent(text)}&phone=57$number';
+      if (await canLaunchUrl(Uri.parse(urlWeb))) {
+        await launchUrl(Uri.parse(urlWeb) );
+      }
     }
   }
 

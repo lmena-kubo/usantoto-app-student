@@ -32,6 +32,7 @@ class CustomTextField extends StatelessWidget {
   final Color? borderFocusColor;
   final Color? cursorColor;
   final bool showUnderlineBorder;
+  final Color? fillColor;
   const CustomTextField({super.key,
     required this.hintText,
     required this.controller,
@@ -57,7 +58,7 @@ class CustomTextField extends StatelessWidget {
     this.hintStyle,
     this.textStyle,
     this.autoFocus = false, this.suffixIcon, this.borderRadius = 8, this.borderColor,
-    this.showUnderlineBorder = true, this.borderErrorColor, this.borderFocusColor, this.cursorColor,
+    this.showUnderlineBorder = true, this.borderErrorColor, this.borderFocusColor, this.cursorColor, this.fillColor,
   });
 
   @override
@@ -76,7 +77,7 @@ class CustomTextField extends StatelessWidget {
       maxLength: maxLength,
       inputFormatters: formatters,
       autofocus: autoFocus,
-      style:textStyle ?? TextStyles.poppins(size: 14,color: Colors.black),
+      style:textStyle ?? TextStyles.poppins(size: 14,color:enabled ? Colors.black : AppColors.gray),
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: hintStyle ?? TextStyles.poppins(size: 14,color: AppColors.gray.withValues(alpha: .4)),
@@ -95,14 +96,14 @@ class CustomTextField extends StatelessWidget {
         contentPadding: contentPadding,
         filled: true,
         enabled: enabled,
-        fillColor: Colors.white,
+        fillColor: fillColor??Colors.white,
         errorText: errorText,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(borderRadius),
           borderSide: BorderSide(color: borderColor ?? Colors.white),
         ),
         enabledBorder: showUnderlineBorder ? UnderlineInputBorder(
-          borderSide: BorderSide(color: controller.text.isNotEmpty ? AppColors.bluePrimary : AppColors.gray.withValues(alpha: .4),width: 1),
+          borderSide: BorderSide(color: controller.text.isNotEmpty ? AppColors.bluePrimary : AppColors.gray3,width: 1),
         ) : OutlineInputBorder(
           borderRadius: BorderRadius.circular(borderRadius),
           borderSide: BorderSide(color: borderColor ?? Colors.white),
@@ -110,6 +111,10 @@ class CustomTextField extends StatelessWidget {
         focusedBorder: showUnderlineBorder ? UnderlineInputBorder(
           borderSide: BorderSide(color: AppColors.bluePrimary, width: 1),
         ) : OutlineInputBorder(
+          borderRadius: BorderRadius.circular(borderRadius),
+          borderSide: BorderSide(color: borderFocusColor ?? Colors.white),
+        ),
+        disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(borderRadius),
           borderSide: BorderSide(color: borderFocusColor ?? Colors.white),
         ),

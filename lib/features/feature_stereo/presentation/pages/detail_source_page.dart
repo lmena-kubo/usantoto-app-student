@@ -39,7 +39,7 @@ class _DetailSourcePageState extends State<DetailSourcePage> {
     sourceProvider = Provider.of<SourceProvider>(context);
     return Scaffold(
       backgroundColor: AppColors.backGround,
-      body: SafeArea(child: _body()),
+      body: SafeArea(top: false, child: _body()),
     );
   }
 
@@ -67,7 +67,6 @@ class _DetailSourcePageState extends State<DetailSourcePage> {
                       ),
                       const SizedBox(height: 16),
                       ItemActionsSource(sourceStereo: sourceProvider.detailSource),
-                      const SizedBox(height: 16),
                       ListView.builder(
                           itemCount: sourceProvider.sourcesDetail.length,
                           shrinkWrap: true,

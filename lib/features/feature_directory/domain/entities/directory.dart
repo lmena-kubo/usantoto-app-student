@@ -15,6 +15,7 @@ class Directory {
   List<HelpType> helpTypes;
   bool enableWhatsapp;
   bool enableAppointment;
+  String wppPhone;
 
   Directory({
     required this.id,
@@ -28,7 +29,8 @@ class Directory {
     this.campus,
     this.helpTypes = const [],
     required this.enableWhatsapp,
-    required this.enableAppointment
+    required this.enableAppointment,
+    required this.wppPhone
   });
 
 }

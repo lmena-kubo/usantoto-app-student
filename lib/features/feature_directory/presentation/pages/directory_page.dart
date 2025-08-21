@@ -22,7 +22,7 @@ class DirectoryPage extends StatefulWidget {
 class _DirectoryPageState extends State<DirectoryPage> {
 
   late DirectoryProvider directoryProvider;
-  late HomeProvider homeProvider;
+
   final _refreshController = RefreshController(initialRefresh: false);
   final _searchController = TextEditingController();
   int page = 0;
@@ -30,6 +30,7 @@ class _DirectoryPageState extends State<DirectoryPage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
+      directoryProvider.setUserData();
       _clearForRefresh();
     });
     super.initState();
@@ -38,90 +39,58 @@ class _DirectoryPageState extends State<DirectoryPage> {
   @override
   Widget build(BuildContext context) {
     directoryProvider = Provider.of<DirectoryProvider>(context);
-    homeProvider = Provider.of<HomeProvider>(context);
     return Scaffold(
+      body: SafeArea(top: directoryProvider.isCollapsed, child: _body()),
       backgroundColor: AppColors.backGround,
-      body: SafeArea(child: _body()),
     );
   }
 
   Widget _body(){
     return Stack(
       children: [
-        SmartRefresher(
-          controller: _refreshController,
+        CustomSliverAppbar(
+          expandHeight: 270,
+          header: HeaderSimpleBack(title: "${"welcome".tr()},", subTitle: directoryProvider.user?.fullname??"",
+              nameModule: "directory".tr(),imageModule: 'ic_directory.svg',),
+          calculateCollapsed: (isCollapse)=> directoryProvider.isCollapsed = isCollapse,
+          controllerRefresh: _refreshController,
           onLoading: _onLoadingToRefresh,
-          onRefresh: _pullToRefresh,
-          enablePullDown: true,
+          pullRefresh: _pullToRefresh,
           enablePullUp: directoryProvider.totalRows > directoryProvider.directories.length,
-          header: HeaderRefresh(),
-          child: CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                  automaticallyImplyLeading: false,
-                  floating: false,
-                  expandedHeight: 240,
-                  backgroundColor: Colors.transparent,
-                  flexibleSpace: FlexibleSpaceBar(
-                    centerTitle: true,
-                    title: Container(),
-                    background: Stack(
-                      children: [
-                        ClipRRect(
-                          borderRadius: const BorderRadius.only(
-                            bottomLeft: Radius.circular(30),
-                            bottomRight: Radius.circular(30),
-                          ),
-                          child:  HeaderSimpleBack(
-                              title: "${"welcome".tr()},",
-                              subTitle: homeProvider.userData?.fullname??"",
-                              nameModule: "directory".tr()),
-                        ),
-                      ],
-                    ),
-                  )
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 20,right: 20,top: 10),
-                  child: Column(
-                    children: [
-                      CustomTextField(
-                        hintText: "search".tr(),
-                        onChange: _onSearch,
-                        showUnderlineBorder: false,
-                        borderRadius: 20,
-                        cursorColor: AppColors.blueThird,
-                        textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-                        hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-                        controller: _searchController,
-                        suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
-                      ),
-                      const SizedBox(height: 15)
-                    ],
-                  ),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: !directoryProvider.isLoading ? directoryProvider.directories.isNotEmpty ? Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20),
-                  child: ListView.builder(
-                      itemCount: directoryProvider.directories.length,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context,index){
-                        final directory = directoryProvider.directories[index];
-                        return ItemDirectory(
-                          directory: directory,
-                        );
-                  }),
-                ) : SizedBox(
-                    height: MediaQuery.of(context).size.height * 0.5,
-                    child: EmptyWidget(image: "ic_search_empty.svg", description: "not_results_found".tr())):
-                Container(),
-              ),
-            ],
+          pinned: true,
+          title: CustomTextField(
+            borderColor: AppColors.blueThird,
+            borderFocusColor: AppColors.blueThird,
+            hintText: "search".tr(),
+            onChange: _onSearch,
+            showUnderlineBorder: false,
+            borderRadius: 20,
+            cursorColor: AppColors.blueThird,
+            textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+            hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+            controller: _searchController,
+            suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
           ),
+          boxAdapters: [
+            SliverToBoxAdapter(
+              child: !directoryProvider.isLoading ? directoryProvider.directories.isNotEmpty ? Container(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: ListView.builder(
+                    itemCount: directoryProvider.directories.length,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemBuilder: (context,index){
+                      final directory = directoryProvider.directories[index];
+                      return ItemDirectory(
+                        directory: directory,
+                      );
+                    }),
+              ) : SizedBox(
+                  height: MediaQuery.of(context).size.height * 0.5,
+                  child: EmptyWidget(image: "ic_search_empty.svg", description: "not_results_found".tr())):
+              Container(),
+            ),
+          ],
         ),
         Visibility(
             visible: directoryProvider.isLoading,

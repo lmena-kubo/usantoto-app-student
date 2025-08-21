@@ -48,7 +48,7 @@ class _LoginPageState extends State<LoginPage> {
     loginProvider = Provider.of<LoginProvider>(context);
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(child: _body()),
+      body: SafeArea(top: false,child: _body(),),
     );
   }
 

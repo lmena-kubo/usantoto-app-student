@@ -42,95 +42,66 @@ class _ProgramsPageState extends State<ProgramsPage> {
     sourceProvider = Provider.of<SourceProvider>(context);
     return Scaffold(
       backgroundColor: AppColors.backGround,
-      body: SafeArea(child: _body()),
+      body: SafeArea(top: false, child: _body()),
     );
   }
 
   Widget _body(){
     return Stack(
       children: [
-        SmartRefresher(
-          controller: _refreshController,
+        CustomSliverAppbar(
+          expandHeight: 270,
+          header: HeaderSimpleBack(title: "dive_into".tr(), subTitle: "santoto_stereo".tr(), nameModule: "podcast".tr()),
+          calculateCollapsed: (isCollapse)=> sourceProvider.isCollapse = isCollapse,
+          controllerRefresh: _refreshController,
           onLoading: _onLoadingToRefresh,
-          onRefresh: _pullToRefresh,
           enablePullDown: true,
+          pullRefresh: _pullToRefresh,
           enablePullUp: sourceProvider.totalRows > sourceProvider.programs.length,
-          header: HeaderRefresh(),
-          child: CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                  automaticallyImplyLeading: false,
-                  floating: false,
-                  expandedHeight: 240,
-                  backgroundColor: Colors.transparent,
-                  flexibleSpace: FlexibleSpaceBar(
-                    centerTitle: true,
-                    title: Container(),
-                    background: Stack(
-                      children: [
-                        ClipRRect(
-                          borderRadius: const BorderRadius.only(
-                            bottomLeft: Radius.circular(30),
-                            bottomRight: Radius.circular(30),
-                          ),
-                          child:  HeaderSimpleBack(title: "dive_into".tr(),
-                              subTitle: "santoto_stereo".tr(), nameModule: "programs".tr()),
-                        ),
-                      ],
-                    ),
-                  )
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 20,right: 20,top: 10),
-                  child: Column(
-                    children: [
-                      CustomTextField(
-                        hintText: "search".tr(),
-                        onChange: _onSearch,
-                        showUnderlineBorder: false,
-                        borderRadius: 20,
-                        cursorColor: AppColors.blueThird,
-                        textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-                        hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-                        controller: _searchController,
-                        suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
-                      ),
-                      const SizedBox(height: 15)
-                    ],
-                  ),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: !sourceProvider.isLoading ? sourceProvider.programs.isNotEmpty ? Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20),
-                  child: GridView.builder(
-                    itemCount: sourceProvider.programs.length,
-                    shrinkWrap: true,
-                    padding: EdgeInsets.only(bottom: 30),
-                    physics: NeverScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                      childAspectRatio: 0.9,
-                    ),
-                    itemBuilder: (context, index) {
-                      final program = sourceProvider.programs[index];
-                      return ItemProgram(
-                        marginRight: 0,
-                        onSelect: _onSelectPodcast,
-                        program: program,
-                      );
-                    },
-                  ),
-                ) : SizedBox(
-                    height: MediaQuery.of(context).size.height * 0.5,
-                    child: EmptyWidget(image: "ic_search_empty.svg", description: "not_results_found".tr())):
-                Container(),
-              ),
-            ],
+          pinned: true,
+          title:  CustomTextField(
+            borderColor: AppColors.blueThird,
+            borderFocusColor: AppColors.blueThird,
+            hintText: "search".tr(),
+            onChange: _onSearch,
+            showUnderlineBorder: false,
+            borderRadius: 20,
+            cursorColor: AppColors.blueThird,
+            textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+            hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+            controller: _searchController,
+            suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
           ),
+          boxAdapters: [
+            SliverToBoxAdapter(
+              child: !sourceProvider.isLoading ? sourceProvider.programs.isNotEmpty ? Container(
+                padding: EdgeInsets.symmetric(horizontal: 20,vertical: 20),
+                child: GridView.builder(
+                  itemCount: sourceProvider.programs.length,
+                  shrinkWrap: true,
+                  padding: EdgeInsets.only(bottom: 30),
+                  physics: NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    childAspectRatio: 0.9,
+                  ),
+                  itemBuilder: (context, index) {
+                    final program = sourceProvider.programs[index];
+                    return ItemProgram(
+                      marginRight: 0,
+                      onSelect: _onSelectPodcast,
+                      program: program,
+                    );
+                  },
+                ),
+              ) : SizedBox(
+                  height: MediaQuery.of(context).size.height * 0.5,
+                  child: EmptyWidget(image: "ic_search_empty.svg", description: "not_results_found".tr())):
+              Container(),
+            ),
+          ],
         ),
         Visibility(
             visible: sourceProvider.isLoading,
@@ -173,6 +144,7 @@ class _ProgramsPageState extends State<ProgramsPage> {
   }
 
   void _clearForRefresh() {
+    _searchController.text ="";
     page = 0;
     sourceProvider.programs.clear();
     sourceProvider.getSourcesByCampusService(

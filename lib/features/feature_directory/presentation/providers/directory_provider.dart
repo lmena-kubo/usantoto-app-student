@@ -1,8 +1,10 @@
 
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:santoto/core/utils/export_utils.dart';
 import 'package:santoto/features/feature_directory/data/data.dart';
 import 'package:santoto/features/feature_directory/domain/domain.dart';
+import 'package:santoto/features/feature_onboarding/login/domain/domain.dart';
 
 import '../../../../config/api/api_exeption.dart';
 import '../../../feature_system/data/data.dart';
@@ -17,7 +19,23 @@ class DirectoryProvider with ChangeNotifier {
   bool _isLoading = false;
   int totalRows = 0;
   List<Directory> _directories = [];
+  bool _isCollapsed = false;
+  User? _user;
 
+
+  User? get user => _user;
+
+  set user(User? value) {
+    _user = value;
+    notifyListeners();
+  }
+
+  bool get isCollapsed => _isCollapsed;
+
+  set isCollapsed(bool value) {
+    _isCollapsed = value;
+    notifyListeners();
+  }
 
   List<Directory> get directories => _directories;
 
@@ -62,6 +80,10 @@ class DirectoryProvider with ChangeNotifier {
     }finally{
       isLoading = false;
     }
+  }
+
+  setUserData() async {
+    user = await Utils().getDataUser();
   }
 
 }

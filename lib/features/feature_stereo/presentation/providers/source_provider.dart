@@ -23,7 +23,15 @@ class SourceProvider with ChangeNotifier {
   int totalRows = 0;
   SourceStereo? _detailSource;
   List<SourceStereo> _sourcesDetail = [];
+  bool _isCollapse = false;
 
+
+  bool get isCollapse => _isCollapse;
+
+  set isCollapse(bool value) {
+    _isCollapse = value;
+    notifyListeners();
+  }
 
   List<SourceStereo> get sourcesDetail => _sourcesDetail;
 

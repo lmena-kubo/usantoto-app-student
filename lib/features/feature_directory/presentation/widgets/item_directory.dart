@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:santoto/config/config.dart';
 import 'package:santoto/core/core.dart';
 import 'package:santoto/features/feature_directory/directory.dart';
@@ -32,7 +33,7 @@ class ItemDirectory extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  directory.name,
+                  Utils().upperFirstCase(directory.name),
                   style: TextStyles.poppins(size: 12,color: AppColors.bluePrimary,
                   fontWeight: AppFonts.semiBold),
                 ),
@@ -56,10 +57,10 @@ class ItemDirectory extends StatelessWidget {
                 child: SvgPicture.asset("assets/svg/ic_sms.svg",width: 21,height: 21)
               ),
               const SizedBox(width: 15),
-              GestureDetector(
+              directory.enableWhatsapp && directory.wppPhone !="" ? GestureDetector(
                   onTap: ()=>_onSelectWP(context),
                   child: SvgPicture.asset("assets/svg/ic_wp.svg",width: 21,height: 21)
-              ),
+              ): Container(),
             ],
           )
         ],
@@ -67,7 +68,12 @@ class ItemDirectory extends StatelessWidget {
     );
   }
   
-  _onSelectSMS(BuildContext context){}
+  _onSelectSMS(BuildContext context){
+    context.pushNamed(ContactPage.routeName,
+    extra: {"directory":directory});
+  }
   
-  _onSelectWP(BuildContext context){}
+  _onSelectWP(BuildContext context){
+    Utils().openWhatsapp(text: "", number: directory.wppPhone);
+  }
 }

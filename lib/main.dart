@@ -6,6 +6,7 @@ import 'package:santoto/features/feature_directory/presentation/presentation.dar
 import 'package:santoto/features/feature_events/presentation/presentation.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
 import 'package:santoto/features/feature_home/main/main.dart';
+import 'package:santoto/features/feature_news/new.dart';
 import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
 import 'package:santoto/features/feature_stereo/presentation/presentation.dart';
 import 'package:santoto/features/feature_stereo/presentation/providers/source_provider.dart';
@@ -71,6 +72,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => locator.get<StereoProvider>()),
         ChangeNotifierProvider(create: (_) => locator.get<SourceProvider>()),
         ChangeNotifierProvider(create: (_) => locator.get<DirectoryProvider>()),
+        ChangeNotifierProvider(create: (_) => locator.get<NewsProvider>()),
         ChangeNotifierProvider(create: (_) => MainProvider()),
       ],
       child: MaterialApp.router(

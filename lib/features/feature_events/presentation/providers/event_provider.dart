@@ -23,7 +23,15 @@ class EventProvider with ChangeNotifier {
   List<Event> _events = [];
   Event? _detailEvent;
   int totalRows = 0;
+  bool _enableTopSafeArea = false;
 
+
+  bool get enableTopSafeArea => _enableTopSafeArea;
+
+  set enableTopSafeArea(bool value) {
+    _enableTopSafeArea = value;
+    notifyListeners();
+  }
 
   List<Event> get events => _events;
 

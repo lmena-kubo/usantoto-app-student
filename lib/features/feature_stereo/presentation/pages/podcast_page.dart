@@ -42,68 +42,40 @@ class _PodcastPageState extends State<PodcastPage> {
     sourceProvider = Provider.of<SourceProvider>(context);
     return Scaffold(
       backgroundColor: AppColors.backGround,
-      body: SafeArea(child: _body()),
+      body: SafeArea(top: sourceProvider.isCollapse,child: _body(),)
     );
   }
 
   Widget _body(){
     return Stack(
       children: [
-        SmartRefresher(
-          controller: _refreshController,
-          onLoading: _onLoadingToRefresh,
-          onRefresh: _pullToRefresh,
-          enablePullDown: true,
-          enablePullUp: sourceProvider.totalRows > sourceProvider.podcast.length,
-          header: HeaderRefresh(),
-          child: CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                  automaticallyImplyLeading: false,
-                  floating: false,
-                  expandedHeight: 240,
-                  backgroundColor: Colors.transparent,
-                  flexibleSpace: FlexibleSpaceBar(
-                    centerTitle: true,
-                    title: Container(),
-                    background: Stack(
-                      children: [
-                        ClipRRect(
-                          borderRadius: const BorderRadius.only(
-                            bottomLeft: Radius.circular(30),
-                            bottomRight: Radius.circular(30),
-                          ),
-                          child:  HeaderSimpleBack(title: "dive_into".tr(),
-                              subTitle: "santoto_stereo".tr(), nameModule: "podcast".tr()),
-                        ),
-                      ],
-                    ),
-                  )
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 20,right: 20,top: 10),
-                  child: Column(
-                    children: [
-                      CustomTextField(
-                        hintText: "search".tr(),
-                        onChange: _onSearch,
-                        showUnderlineBorder: false,
-                        borderRadius: 20,
-                        cursorColor: AppColors.blueThird,
-                        textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-                        hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-                        controller: _searchController,
-                        suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
-                      ),
-                      const SizedBox(height: 15)
-                    ],
-                  ),
-                ),
-              ),
+        CustomSliverAppbar(
+            expandHeight: 270,
+            header: HeaderSimpleBack(title: "dive_into".tr(), subTitle: "santoto_stereo".tr(), nameModule: "podcast".tr()),
+            calculateCollapsed: (isCollapse)=> sourceProvider.isCollapse = isCollapse,
+            controllerRefresh: _refreshController,
+            onLoading: _onLoadingToRefresh,
+            enablePullDown: true,
+            pullRefresh: _pullToRefresh,
+            enablePullUp: sourceProvider.totalRows > sourceProvider.podcast.length,
+            pinned: true,
+            title:  CustomTextField(
+              borderColor: AppColors.blueThird,
+              borderFocusColor: AppColors.blueThird,
+              hintText: "search".tr(),
+              onChange: _onSearch,
+              showUnderlineBorder: false,
+              borderRadius: 20,
+              cursorColor: AppColors.blueThird,
+              textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+              hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+              controller: _searchController,
+              suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
+            ),
+            boxAdapters: [
               SliverToBoxAdapter(
                 child: !sourceProvider.isLoading ? sourceProvider.podcast.isNotEmpty ? Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  padding: EdgeInsets.symmetric(horizontal: 20,vertical: 20),
                   child: GridView.builder(
                     itemCount: sourceProvider.podcast.length,
                     shrinkWrap: true,
@@ -130,7 +102,6 @@ class _PodcastPageState extends State<PodcastPage> {
                 Container(),
               ),
             ],
-          ),
         ),
         Visibility(
             visible: sourceProvider.isLoading,
@@ -138,6 +109,7 @@ class _PodcastPageState extends State<PodcastPage> {
       ],
     );
   }
+
 
   _onSearch(String value){
     if(value.length%3==0 || value.isEmpty){
@@ -173,10 +145,11 @@ class _PodcastPageState extends State<PodcastPage> {
   }
 
   void _clearForRefresh() {
+    _searchController.text = "";
     page = 0;
     sourceProvider.podcast.clear();
     sourceProvider.getSourcesByCampusService(
-         campusId: widget.campus?.id??0,
+        campusId: widget.campus?.id??0,
         showError: (error)=>Utils().showSnackBar(context, message: error,fromError: true),
         type: StringsConstants.podcast
     );

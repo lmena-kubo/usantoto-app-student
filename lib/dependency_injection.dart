@@ -8,6 +8,12 @@ import 'package:santoto/features/feature_events/data/data.dart';
 import 'package:santoto/features/feature_events/domain/domain.dart';
 import 'package:santoto/features/feature_events/presentation/presentation.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
+import 'package:santoto/features/feature_news/data/data.dart';
+import 'package:santoto/features/feature_news/domain/datasources/remote_datasource_interface.dart';
+import 'package:santoto/features/feature_news/domain/domain.dart';
+import 'package:santoto/features/feature_news/domain/use_cases/use_case_get_detail_new.dart';
+import 'package:santoto/features/feature_news/domain/use_cases/use_case_get_news.dart';
+import 'package:santoto/features/feature_news/presentation/presentation.dart';
 import 'package:santoto/features/feature_onboarding/login/domain/use_cases/use_case_get_roles.dart';
 import 'package:santoto/features/feature_stereo/data/data.dart';
 import 'package:santoto/features/feature_stereo/domain/domain.dart';
@@ -30,6 +36,7 @@ Future dependencyInjection() async {
   _setUpUseCasesOnboarding();
   _setUpUseCasesEvent();
   _setUpUseCasesStereo();
+  _setUpUseCaseNews();
   _setUpUseCaseDirectory();
   _setUpProviders();
 }
@@ -49,6 +56,9 @@ _setUpDataSources(){
 
   locator.registerLazySingleton<DirectoryDatasourceInterface>(
         () => DirectoryDataSourceImpl(),
+  );
+  locator.registerLazySingleton<NewsDatasourceInterface>(
+        () => NewsDataSourceImpl(),
   );
 }
 
@@ -77,6 +87,23 @@ _setUpRepositories() {
       dataSource: locator(),
       netWorkInfo: locator(),
     ),
+  );
+
+  locator.registerLazySingleton<NewsRepositoryInterface>(
+        () => NewsRepositoryImpl(
+      dataSource: locator(),
+      netWorkInfo: locator(),
+    ),
+  );
+}
+
+_setUpUseCaseNews(){
+  locator.registerSingleton<UseCaseGetNews>(
+    UseCaseGetNews(repository: locator()),
+  );
+
+  locator.registerSingleton<UseCaseGetNewDetail>(
+    UseCaseGetNewDetail(repository: locator()),
   );
 }
 
@@ -165,6 +192,11 @@ _setUpProviders(){
 
   locator.registerSingleton<DirectoryProvider>(
     DirectoryProvider(useCaseGetDirectories: locator()),
+  );
+  locator.registerSingleton<NewsProvider>(
+    NewsProvider(useCaseGetNewDetail: locator(),
+        useCaseGetNews: locator()),
+
   );
 }
 

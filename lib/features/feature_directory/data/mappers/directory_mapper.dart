@@ -19,6 +19,7 @@ class DirectoryMapper {
       phone: json["phone"]??"",
       helpTypes: helpsTypeJsonToEntityList(json),
       url: json["url"]??"",
+      wppPhone: json["wppPhone"]??"",
       campus: json["campus"] != null ? CampusMapper.campusJsonToEntity(json["campus"]): null,
     );
   }

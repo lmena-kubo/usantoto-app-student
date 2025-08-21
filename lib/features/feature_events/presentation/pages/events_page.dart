@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:provider/provider.dart';
@@ -25,6 +24,7 @@ class _EventsPageState extends State<EventsPage> {
   final _refreshController = RefreshController(initialRefresh: false);
   int page = 0;
 
+
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_){
@@ -39,7 +39,7 @@ class _EventsPageState extends State<EventsPage> {
   Widget build(BuildContext context) {
     eventProvider = Provider.of<EventProvider>(context);
     return Scaffold(
-      body: SafeArea(child: _body()),
+      body: SafeArea(top:eventProvider.enableTopSafeArea,  child: _body()),
       backgroundColor: AppColors.backGround,
     );
   }
@@ -47,52 +47,31 @@ class _EventsPageState extends State<EventsPage> {
   Widget _body(){
     return Stack(
       children: [
-      SmartRefresher(
-        controller: _refreshController,
-        onLoading: _onLoadingToRefresh,
-        onRefresh: _pullToRefresh,
-        enablePullDown: true,
-        enablePullUp: eventProvider.totalRows > eventProvider.events.length,
-        header: HeaderRefresh(),
-        child: CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                floating: false,
-                expandedHeight: 240,
-                backgroundColor: Colors.transparent,
-                flexibleSpace: FlexibleSpaceBar(
-                  centerTitle: true,
-                  background: Stack(
-                    children: [
-                      ClipRRect(
-                        borderRadius: const BorderRadius.only(
-                          bottomLeft: Radius.circular(30),
-                          bottomRight: Radius.circular(30),
-                        ),
-                        child:  _buildHeader(),
-                      ),
-                    ],
-                  ),
-                )
-              ),
+        CustomSliverAppbar(
+            controllerRefresh: _refreshController,
+            onLoading: _onLoadingToRefresh,
+            pullRefresh: _pullToRefresh,
+            enablePullDown: true,
+            enablePullUp: eventProvider.totalRows > eventProvider.events.length,
+            pinned: true,
+            title: CustomTextField(
+              hintText: "search".tr(),
+              borderColor: AppColors.blueThird,
+              borderFocusColor: AppColors.blueThird,
+              onChange: _onSearch,
+              showUnderlineBorder: false,
+              borderRadius: 20,
+              cursorColor: AppColors.blueThird,
+              textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+              hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+              controller: _searchController,
+              suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
+            ),
+            header: _buildHeader(),
+            calculateCollapsed: (isCollapse)=>eventProvider.enableTopSafeArea = isCollapse,
+            boxAdapters: [
               SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 20,right: 20,top: 10),
-                  child: CustomTextField(
-                    hintText: "search".tr(),
-                    onChange: _onSearch,
-                    showUnderlineBorder: false,
-                    borderRadius: 20,
-                    cursorColor: AppColors.blueThird,
-                    textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-                    hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-                    controller: _searchController,
-                    suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
-                  ),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: eventProvider.events.isNotEmpty ? ListView.builder(
+                child: !eventProvider.isLoading ? eventProvider.events.isNotEmpty ? ListView.builder(
                     itemCount: eventProvider.events.length,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -104,11 +83,9 @@ class _EventsPageState extends State<EventsPage> {
                       );
                     }) : SizedBox(
                     height: MediaQuery.of(context).size.height * 0.4,
-                    child: EmptyWidget(image: "ic_search_empty.svg", description: "not_results_found".tr())),
+                    child: EmptyWidget(image: "ic_search_empty.svg", description: "not_results_found".tr())):Container(),
               ),
-            ],
-          ),
-        ),
+            ]),
         Visibility(
             visible: eventProvider.isLoading,
             child: LoadingProgress())
@@ -172,6 +149,7 @@ class _EventsPageState extends State<EventsPage> {
 
   void _clearForRefresh() {
     page = 0;
+    _searchController.text ="";
     eventProvider.events.clear();
     eventProvider.getEventsService(
       showError: (message){}//=>Utils().showSnackBar(context, message: message,fromError: true),

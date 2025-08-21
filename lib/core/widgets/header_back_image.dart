@@ -26,7 +26,7 @@ class HeaderBackImage extends StatelessWidget {
 
         Container(
           width: double.infinity,
-          height: 140,
+          height: 150,
           padding: EdgeInsets.only(bottom: 5),
           child: Stack(
             children: [
@@ -35,7 +35,7 @@ class HeaderBackImage extends StatelessWidget {
                   fit: BoxFit.fill),
               Container(
                   alignment: Alignment.centerLeft,
-                  margin: EdgeInsets.only(left: 32,right: 20,top: 30),
+                  margin: EdgeInsets.only(left: 32,right: 20,top: 50),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

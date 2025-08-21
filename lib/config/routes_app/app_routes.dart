@@ -2,10 +2,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:santoto/features/feature_directory/directory.dart';
 import 'package:santoto/features/feature_directory/presentation/pages/pages.dart';
 import 'package:santoto/features/feature_events/domain/entities/entities.dart';
 import 'package:santoto/features/feature_events/presentation/pages/detail_event_page.dart';
 import 'package:santoto/features/feature_home/feature_home.dart';
+import 'package:santoto/features/feature_news/new.dart';
 import 'package:santoto/features/feature_stereo/domain/domain.dart';
 import 'package:santoto/features/feature_stereo/presentation/pages/detail_source_page.dart';
 import 'package:santoto/features/feature_stereo/presentation/pages/pages.dart';
@@ -28,6 +30,9 @@ class AppRoutes {
   static const String program = '/program';
   static const String detailSourceStereo = '/detail_source';
   static const String directory = '/directory';
+  static const String news = '/news';
+  static const String detailNew = '/detail_new';
+  static const String contactPage = '/contact_page';
 }
 
 final GoRouter appRouter = GoRouter(
@@ -106,6 +111,25 @@ final GoRouter appRouter = GoRouter(
         path: AppRoutes.directory,
         name: DirectoryPage.routeName,
         pageBuilder:(context, state)=>_transitionSlide(context,state, DirectoryPage())
+    ),
+    GoRoute(
+        path: AppRoutes.news,
+        name: NewsPage.routeName,
+        pageBuilder:(context, state)=>_transitionSlide(context,state, NewsPage())
+    ),
+    GoRoute(
+        path: AppRoutes.detailNew,
+        name: DetailNewPage.routeName,
+        pageBuilder:(context, state)=>_transitionSlide(context,state, DetailNewPage())
+    ),
+    GoRoute(
+        path: AppRoutes.contactPage,
+        name: ContactPage.routeName,
+        pageBuilder:(context, state){
+          final data = state.extra as Map<String, dynamic>;
+          Directory directory = data['directory'];
+          return _transitionSlide(context,state, ContactPage(directory:directory));
+        }
     ),
   ],
 );

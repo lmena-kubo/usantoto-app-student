@@ -1,0 +1,1 @@
+export 'params_get_news.dart';

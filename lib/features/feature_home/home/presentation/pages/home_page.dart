@@ -28,7 +28,7 @@ class _HomePageState extends State<HomePage> {
     homeProvider = Provider.of<HomeProvider>(context);
     return Scaffold(
       backgroundColor: AppColors.backGround,
-      body: SafeArea(child: _body()),
+      body: SafeArea(top:false,child: _body()),
     );
   }
 
@@ -37,10 +37,10 @@ class _HomePageState extends State<HomePage> {
       children: [
         Column(
           children: [
+            HeaderHome(title: "${"hello".tr()},",subTitle:homeProvider.userData?.fullname??"",),
             Expanded(child: SingleChildScrollView(
               child: Column(
                 children: [
-                  HeaderHome(title: "${"hello".tr()},",subTitle:homeProvider.userData?.fullname??"",),
                   const SizedBox(height: 24),
                   HomeOptions(),
                   const SizedBox(height: 24),

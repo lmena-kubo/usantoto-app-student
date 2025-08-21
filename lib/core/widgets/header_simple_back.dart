@@ -9,7 +9,10 @@ class HeaderSimpleBack extends StatelessWidget {
   final String subTitle;
   final String nameModule;
   final Function? back;
-  const HeaderSimpleBack({super.key, required this.title, required this.subTitle, required this.nameModule, this.back});
+  final String imageModule;
+  final Widget? trailingWidget;
+  const HeaderSimpleBack({super.key, required this.title, required this.subTitle, required this.nameModule, this.back, 
+     this.imageModule = "", this.trailingWidget});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +20,8 @@ class HeaderSimpleBack extends StatelessWidget {
       children: [
         Container(
           width: double.infinity,
-          padding: EdgeInsets.only(right: 32,top: 135,bottom: 23),
+          height: 240,
+          padding: EdgeInsets.only(right:0,top: 136,bottom: 13),
           decoration: BoxDecoration(
               color: AppColors.bluePrimary,
               borderRadius: BorderRadius.only(bottomRight: Radius.circular(32),
@@ -29,21 +33,49 @@ class HeaderSimpleBack extends StatelessWidget {
               Center(
                 child: Container(
                   width: double.infinity,
-                  margin: EdgeInsets.only(left:32,top: 20),
+                  margin: EdgeInsets.only(left:32,top: 10),
                   padding: EdgeInsets.symmetric(horizontal: 30),
-                  child: Text(
-                    nameModule,
-                    textAlign: TextAlign.center,
-                    style: TextStyles.poppins(size: 20,color: Colors.white,fontWeight: AppFonts.semiBold),
+                  child: imageModule != "" ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                          padding: EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: AppColors.blueThird,
+                            shape: BoxShape.circle
+                          ),
+                          child: SvgPicture.asset("assets/svg/$imageModule",width: 26,height: 26,)
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        nameModule,
+                        style: TextStyles.poppins(size: 20,color: Colors.white,fontWeight: AppFonts.semiBold),
+                      )
+                    ],
+                  ) : Container(
+                    color: Colors.transparent,
+                    margin: EdgeInsets.only(right: 32),
+                    child: Text(
+                      nameModule,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: TextStyles.poppins(size: 20,color: Colors.white,fontWeight: AppFonts.semiBold),
+                    ),
                   ),
                 ),
               ),
+              trailingWidget != null ? Positioned(
+                right: 15,
+                top: 5,
+                child: trailingWidget!,
+              ): Container()
             ],
           ),
         ),
         Container(
           width: double.infinity,
-          height: 140,
+          height: 150,
           padding: EdgeInsets.only(bottom: 5),
           child: Stack(
             children: [
@@ -52,7 +84,7 @@ class HeaderSimpleBack extends StatelessWidget {
                   fit: BoxFit.fill),
               Container(
                 alignment: Alignment.centerLeft,
-                margin: EdgeInsets.only(left: 32,right: 20,top: 30),
+                margin: EdgeInsets.only(left: 32,right: 20,top: 50),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
