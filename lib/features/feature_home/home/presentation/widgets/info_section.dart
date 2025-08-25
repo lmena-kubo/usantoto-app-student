@@ -89,9 +89,9 @@ class _InfoSectionState extends State<InfoSection> {
                     }),
               ),
               SizedBox(height: 16),
-              Center(
+              widget.news.isNotEmpty ? Center(
                 child: AnimatedSmoothIndicator(
-                  activeIndex: homeProvider.currentPageNews,
+                  activeIndex: homeProvider.currentPageNews.clamp(0, widget.news.length - 1),//homeProvider.currentPageNews,
                   count: widget.news.length,
                   effect: ExpandingDotsEffect(
                     dotHeight: 8,
@@ -101,7 +101,7 @@ class _InfoSectionState extends State<InfoSection> {
                     dotColor: Colors.grey,
                   ),
                 ),
-              ),
+              ) : Container(),
               const SizedBox(height: 8),
             ],
           ),
@@ -115,11 +115,31 @@ class _InfoSectionState extends State<InfoSection> {
     );
   }
 
+
   _onScroll() {
     double scrollOffset = _scrollController.offset;
     double itemWidth = 205;
     double paddingLeft = 32.0;
+
+    if (itemWidth <= 0) return;
+
+    double rawPage = ((scrollOffset - paddingLeft + itemWidth / 2) / itemWidth)
+        .clamp(0, widget.news.length - 1);
+
+    int page = rawPage.round();
+
+    if (page != homeProvider.currentPageNews) {
+      homeProvider.currentPageNews = page;
+    }
+  }
+
+
+  _onScroll2() {
+    double scrollOffset = _scrollController.offset;
+    double itemWidth = 205;
+    double paddingLeft = 32.0;
     int page = ((scrollOffset - paddingLeft + itemWidth / 2).clamp(0, double.infinity) / itemWidth).round();
+
 
     if (page != homeProvider.currentPageNews) {
         homeProvider.currentPageNews = page;

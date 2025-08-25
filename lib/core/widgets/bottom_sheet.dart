@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../config/theme/theme.dart';
 
 
-class CDBottomSheetSimple {
+class BottomSheetSimple {
 
   static Future<void> show(BuildContext context,{required Widget body,required String title}) {
     return showModalBottomSheet<void>(

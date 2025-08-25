@@ -21,7 +21,6 @@ class SelectDependencyBody extends StatefulWidget {
 
 class _SelectDependencyBodyState extends State<SelectDependencyBody> {
 
-  final _searchController = TextEditingController();
   final _refreshController = RefreshController(initialRefresh: false);
   int page = 0;
 

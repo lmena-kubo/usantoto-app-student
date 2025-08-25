@@ -87,7 +87,7 @@ class _NewsPageState extends State<NewsPage> {
                       ],
                     )),
                     GridView.builder(
-                      itemCount: newsProvider.news.length-1,
+                      itemCount:_searchController.text == "" ?  newsProvider.news.length-1 :  newsProvider.news.length,
                       shrinkWrap: true,
                       padding: EdgeInsets.only(bottom: 30),
                       physics: NeverScrollableScrollPhysics(),
@@ -98,7 +98,7 @@ class _NewsPageState extends State<NewsPage> {
                         childAspectRatio: 0.95,
                       ),
                       itemBuilder: (context, index) {
-                        final notice = newsProvider.news[index+1];
+                        final notice = newsProvider.news[_searchController.text == "" ? index+1 : index];
                         return ItemNew(notice: notice,onSelect: _selectNew,);
                       },
                     ),

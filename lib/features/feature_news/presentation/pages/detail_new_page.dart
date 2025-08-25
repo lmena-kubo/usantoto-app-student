@@ -51,7 +51,7 @@ class _DetailNewPageState extends State<DetailNewPage> {
           children: [
             HeaderSimpleBack(title: "!${"not_lose".tr()},",
               subTitle: "${"none_new".tr()}!",
-              nameModule: newsProvider.newDetail?.subject??"",
+              nameModule: "info_tomasino".tr(),
               trailingWidget: newsProvider.newDetail?.url != "" ? IconButton(onPressed: _shareNotice,
                   icon: Icon(
                     Ionicons.share_social,
@@ -64,6 +64,15 @@ class _DetailNewPageState extends State<DetailNewPage> {
               child: Column(
                 children: [
                   const SizedBox(height: 8),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Text(
+                      newsProvider.newDetail?.subject??'',
+                      textAlign: TextAlign.center,
+                      style: TextStyles.poppins(size: 20,color: AppColors.bluePrimary,fontWeight: AppFonts.semiBold),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
                   Image.network(
                     newsProvider.newDetail?.image??"",
                     width: double.infinity,

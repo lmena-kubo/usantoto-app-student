@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:santoto/config/config.dart';
-import 'package:santoto/config/theme/app_colors.dart';
 import 'package:santoto/core/core.dart';
 import 'package:santoto/features/feature_news/domain/entities/new.dart';
 

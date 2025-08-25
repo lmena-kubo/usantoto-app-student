@@ -61,9 +61,9 @@ class _HomeOptionsState extends State<HomeOptions> {
               CustomRoundButton(image: "ic_cube.svg", action: ()=>_goToVirtualTrack(context),
                 title: "virtual_tracks".tr(),),
               CustomRoundButton(image: "ic_persons.svg", action: ()=>_goToMyCampus(context),
-                title: "my_campus".tr(),),
-              CustomRoundButton(image: "ic_persons.svg", action: ()=>_goToMyCampus(context),
-                title: "my_campus".tr(),)
+                title: "other_services".tr(),),
+              CustomRoundButton(image: "ic_calls.svg", action: ()=>_goToMyCampus(context),
+                title: "calls".tr(),)
             ],
           ),
         ),

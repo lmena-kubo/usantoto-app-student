@@ -17,6 +17,7 @@ class CustomSliverAppbar extends StatelessWidget {
   final VoidCallback? pullRefresh;
   final bool enablePullDown;
   final bool enablePullUp;
+  final double? collapsedHeight;
   final Function(bool isCollapse) calculateCollapsed;
 
   const CustomSliverAppbar({super.key,
@@ -24,7 +25,7 @@ class CustomSliverAppbar extends StatelessWidget {
     this.title,
     required this.header, required this.calculateCollapsed, required this.boxAdapters, this.bdColor,
     this.pinned = false, required this.controllerRefresh, this.onLoading,  this.pullRefresh,
-    this.enablePullDown = true,  required this.enablePullUp});
+    this.enablePullDown = true,  required this.enablePullUp, this.collapsedHeight});
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +42,7 @@ class CustomSliverAppbar extends StatelessWidget {
           SliverAppBar(
               automaticallyImplyLeading: false,
               pinned: pinned,
+              collapsedHeight: collapsedHeight ?? 56,
               expandedHeight: expandHeight,
               scrolledUnderElevation: 0,
               backgroundColor:bdColor ?? AppColors.backGround,

@@ -61,29 +61,32 @@ class _DirectoryPageState extends State<DirectoryPage> {
           pullRefresh: _pullToRefresh,
           enablePullUp: directoryProvider.totalRows > directoryProvider.directories.length,
           pinned: true,
-          title: Row(
-            children: [
-              GestureDetector(
-                onTap: _openFilter,
-                child: SvgPicture.asset("assets/svg/ic_filter.svg",width: 25,height: 25,),
-              ),
-              const SizedBox(width: 15),
-              Expanded(
-                child: CustomTextField(
-                  borderColor: AppColors.blueThird,
-                  borderFocusColor: AppColors.blueThird,
-                  hintText: "search".tr(),
-                  onChange: _onSearch,
-                  showUnderlineBorder: false,
-                  borderRadius: 20,
-                  cursorColor: AppColors.blueThird,
-                  textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-                  hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-                  controller: _searchController,
-                  suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
+          title: Container(
+            padding: EdgeInsets.only(top: 5,bottom: 5),
+            child: Row(
+              children: [
+                GestureDetector(
+                  onTap: _openFilter,
+                  child: SvgPicture.asset("assets/svg/ic_filter.svg",width: 25,height: 25,),
                 ),
-              ),
-            ],
+                const SizedBox(width: 15),
+                Expanded(
+                  child: CustomTextField(
+                    borderColor: AppColors.blueThird,
+                    borderFocusColor: AppColors.blueThird,
+                    hintText: "search".tr(),
+                    onChange: _onSearch,
+                    showUnderlineBorder: false,
+                    borderRadius: 20,
+                    cursorColor: AppColors.blueThird,
+                    textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+                    hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+                    controller: _searchController,
+                    suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
+                  ),
+                ),
+              ],
+            ),
           ),
           boxAdapters: [
             SliverToBoxAdapter(
@@ -115,7 +118,7 @@ class _DirectoryPageState extends State<DirectoryPage> {
   }
   
   _openFilter(){
-    CDBottomSheetSimple.show(context,
+    BottomSheetSimple.show(context,
         body: SelectDependencyBody(
             dependencyDSelected: directoryProvider.dependencySelect,
             onSelect: (dependency){

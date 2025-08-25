@@ -42,6 +42,8 @@ class ItemDirectory extends StatelessWidget {
                   ),
                   Text(
                     directory.email,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyles.poppins(size: 12,color: AppColors.bluePrimary),
                   ),
                   Text(

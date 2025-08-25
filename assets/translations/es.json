@@ -82,5 +82,12 @@
   "enter_message": "Por favor, ingresa el mensaje",
   "success_request": "La solicitud ha sido creada",
   "events": "Eventos",
-  "select_faculty": "Selecciona la facultad"
+  "select_faculty": "Selecciona la facultad",
+  "info_tomasino": "Informate tomasino",
+  "calls": "Convocatorias",
+  "other_services": "Otros servicios",
+  "start_date": "Fecha inicio",
+  "finish_date": "Fecha fin"
+
+
 }

@@ -24,7 +24,24 @@ class EventProvider with ChangeNotifier {
   Event? _detailEvent;
   int totalRows = 0;
   bool _enableTopSafeArea = false;
+  bool _showFilterEvents = false;
+  DateTime? _beginDateSelected;
+  DateTime? _endDateSelected;
 
+
+  DateTime? get beginDateSelected => _beginDateSelected;
+
+  set beginDateSelected(DateTime? value) {
+    _beginDateSelected = value;
+    notifyListeners();
+  }
+
+  bool get showFilterEvents => _showFilterEvents;
+
+  set showFilterEvents(bool value) {
+    _showFilterEvents = value;
+    notifyListeners();
+  }
 
   bool get enableTopSafeArea => _enableTopSafeArea;
 
@@ -104,5 +121,12 @@ class EventProvider with ChangeNotifier {
     }finally{
       isLoading = false;
     }
+  }
+
+  DateTime? get endDateSelected => _endDateSelected;
+
+  set endDateSelected(DateTime? value) {
+    _endDateSelected = value;
+    notifyListeners();
   }
 }
