@@ -87,14 +87,22 @@ class _DetailDirectoryPageState extends State<DetailDirectoryPage> {
                           actionValue: ()=>Utils().goToPageWeb(directoryProvider.detailDirectory?.url??"", context),
                           image: "ic_link.svg",
                         ),
-                        const SizedBox(height: 14),
-                        ItemInfoWithIcon(
-                          title: "type_help".tr(),
-                          value: Utils().upperFirstCase(directoryProvider.detailDirectory?.helpTypes.map((item)=> item.name).
-                            join(', ')??"",),
-                          actionValue: ()=>Utils().goToPageWeb(directoryProvider.detailDirectory?.url??"", context),
-                          image: "ic_link.svg",
+                        Visibility(
+                          visible: directoryProvider.detailDirectory?.helpTypes.isNotEmpty??false,
+                          child: Column(
+                            children: [
+                              const SizedBox(height: 14),
+                              ItemInfoWithIcon(
+                                title: "type_help".tr(),
+                                value: Utils().upperFirstCase(directoryProvider.detailDirectory?.helpTypes.map((item)=> item.name).
+                                join(', ')??"",),
+                                actionValue: ()=>Utils().goToPageWeb(directoryProvider.detailDirectory?.url??"", context),
+                                image: "ic_link.svg",
+                              ),
+                            ],
+                          ),
                         ),
+
                         const SizedBox(height: 22),
                         CustomButton(
                             action: _consultDirectory,
