@@ -4,10 +4,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:santoto/features/feature_events/data/data.dart';
 import 'package:santoto/features/feature_events/domain/domain.dart';
-import 'package:santoto/features/feature_example/data/data.dart';
-import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
-import 'package:santoto/features/feature_stereo/domain/domain.dart';
-
 import '../../../../config/api/api_exeption.dart';
 import '../../../feature_system/data/data.dart';
 
