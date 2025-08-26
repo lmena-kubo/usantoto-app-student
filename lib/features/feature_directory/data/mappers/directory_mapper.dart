@@ -52,7 +52,7 @@ class DirectoryMapper {
       "offset": params.pagination.offset,
       "limit": params.pagination.limit,
       "status": params.status,
-      "dependencyId":params.dependencyId == 0 ? "" : params.dependencyId
+      "facultyId":params.facultyId == 0 ? "" : params.facultyId
     };
   }
 

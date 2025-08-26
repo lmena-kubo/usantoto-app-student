@@ -17,7 +17,7 @@ class ApiRoutes {
   static final String apiGetSourceByCampus = '${baseUrl}radio/get-campus-radio';
   static final String apiGetDirectories = '${baseUrl}directory/get-dependencies';
   static final String apiGetDetailDirectory = '${baseUrl}directory/get-dependency';
-  static final String apiGetDependencies = '${baseUrl}directory/get-dependencies';
+  static final String apiGetDependencies = '${baseUrl}directory/get-faculties';
   static final String apiGetDataContactUser = '${baseUrl}contact/get-user';
   static final String apiCreateContact = '${baseUrl}contact/create-contact';
 

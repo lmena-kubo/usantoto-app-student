@@ -176,16 +176,14 @@ class _EventsPageState extends State<EventsPage> {
     }
   }
 
-
   _selectDateBegging(){
     BottomSheetSimple.show(context,
         body: ItemCalendar(onSelect:(dates)=>_onSelectDate(dates),
-            firstDate: eventProvider.beginDateSelected,
+            //firstDate: eventProvider.beginDateSelected,
             endDate: eventProvider.endDateSelected,
             datesSelected: eventProvider.beginDateSelected != null ? [eventProvider.beginDateSelected!] : []
         ), title: "start_date".tr());
   }
-
 
   _selectDateEnd(){
     BottomSheetSimple.show(context,
@@ -195,7 +193,6 @@ class _EventsPageState extends State<EventsPage> {
             datesSelected: eventProvider.endDateSelected != null ? [eventProvider.endDateSelected!] : []
         ), title: "finish_date".tr());
   }
-
 
   _onSelectDate(List<DateTime> dates,{bool fromBeginDate = true}){
     if(fromBeginDate){
@@ -209,9 +206,9 @@ class _EventsPageState extends State<EventsPage> {
         showError: (message){},
         filter: _searchController.text,
         eventDateFinish: eventProvider.endDateSelected != null ?
-        Utils().dateFormatPattern(eventProvider.endDateSelected.toString(), 'dd/MM/yyyy'):"",
+        Utils().dateFormatPattern(eventProvider.endDateSelected.toString(), 'yyyy-MM-dd'):"",
         eventDateInit:  eventProvider.beginDateSelected != null ?
-        Utils().dateFormatPattern(eventProvider.beginDateSelected.toString(), 'dd/MM/yyyy'):"",
+        Utils().dateFormatPattern(eventProvider.beginDateSelected.toString(), 'yyyy-MM-dd'):"",
     );
 
   }
@@ -228,7 +225,7 @@ class _EventsPageState extends State<EventsPage> {
 
   _openFilter(){
     eventProvider.showFilterEvents = !eventProvider.showFilterEvents;
-    if(!eventProvider.showFilterEvents){
+    if(!eventProvider.showFilterEvents && (eventProvider.endDateSelected != null || eventProvider.beginDateSelected !=null)){
       eventProvider.endDateSelected = null;
       eventProvider.beginDateSelected = null;
       eventProvider.events.clear();

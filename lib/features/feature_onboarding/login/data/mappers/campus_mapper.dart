@@ -13,4 +13,11 @@ class CampusMapper {
     );
   }
 
+  static List<Campus> listCampusJsonToEntityList(Map<String, dynamic> json) {
+    return json['campus'] != null
+        ? List<Campus>.from(
+        json['campus'].map((x) => campusJsonToEntity(x)))
+        : [];
+  }
+
 }

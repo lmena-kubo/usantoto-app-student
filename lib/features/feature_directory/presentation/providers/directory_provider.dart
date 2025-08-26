@@ -119,7 +119,7 @@ class DirectoryProvider with ChangeNotifier {
       totalRows = 0;
       ParamsPagination pagination = ParamsPagination(offset: offset, filter: filter);
       ParamsDirectories params = ParamsDirectories(pagination: pagination,status: status,
-          dependencyId: idDependency);
+          facultyId: idDependency);
       Map<String, dynamic> dataRes = await useCaseGetDirectories(params);
       totalRows = dataRes["rows"];
       List<Directory> directories = dataRes["data"];

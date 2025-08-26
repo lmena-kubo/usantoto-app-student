@@ -17,7 +17,7 @@ class Event {
   String url;
   String status;
   String createdAt;
-  Campus? campus;
+  List<Campus> campus;
 
   Event({required this.id,
   required this.image,
@@ -34,5 +34,5 @@ class Event {
   required this.url,
   required this.status,
   required this.createdAt,
-  this.campus});
+  this.campus = const []});
 }

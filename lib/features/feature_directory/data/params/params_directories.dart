@@ -4,11 +4,11 @@ import 'package:santoto/features/feature_system/data/data.dart';
 class ParamsDirectories {
   ParamsPagination pagination;
   String status;
-  int dependencyId;
+  int facultyId;
 
   ParamsDirectories({
     required this.pagination,
     required this.status,
-    this.dependencyId = 0
+    this.facultyId = 0
   });
 }

@@ -171,6 +171,8 @@ class _DirectoryPageState extends State<DirectoryPage> {
   void _clearForRefresh() {
     page = 0;
     directoryProvider.directories.clear();
+    directoryProvider.dependencySelect =  Dependency(id: 0, name: "all".tr());
+    _searchController.text = "";
     directoryProvider.getDirectoriesService(
         showError:(error)=> Utils().showSnackBar(context, message: error,fromError: true),
         idDependency: directoryProvider.dependencySelect.id

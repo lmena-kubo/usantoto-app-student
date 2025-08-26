@@ -21,7 +21,7 @@ class EventMapper {
       timeFinish: json["timeFinish"]??"",
       timeInit: json["timeInit"]??"",
       url: json["url"]??"",
-      campus: json["campus"] != null ? CampusMapper.campusJsonToEntity(json["campus"]): null,
+      campus: CampusMapper.listCampusJsonToEntityList(json),
     );
   }
 
