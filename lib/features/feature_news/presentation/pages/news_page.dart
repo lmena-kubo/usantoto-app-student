@@ -59,18 +59,21 @@ class _NewsPageState extends State<NewsPage> {
           pullRefresh: _pullToRefresh,
           enablePullUp: newsProvider.totalRows > newsProvider.news.length,
           pinned: true,
-          title: CustomTextField(
-            borderColor: AppColors.blueThird,
-            borderFocusColor: AppColors.blueThird,
-            hintText: "search".tr(),
-            onChange: _onSearch,
-            showUnderlineBorder: false,
-            borderRadius: 20,
-            cursorColor: AppColors.blueThird,
-            textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-            hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
-            controller: _searchController,
-            suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
+          title: Padding(
+            padding: const EdgeInsets.only(top: 5,bottom: 5),
+            child: CustomTextField(
+              borderColor: AppColors.blueThird,
+              borderFocusColor: AppColors.blueThird,
+              hintText: "search".tr(),
+              onChange: _onSearch,
+              showUnderlineBorder: false,
+              borderRadius: 20,
+              cursorColor: AppColors.blueThird,
+              textStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+              hintStyle: TextStyles.poppins(size: 16,color: AppColors.blueThird),
+              controller: _searchController,
+              suffixIcon: Icon(Ionicons.search_outline,size: 25,color:AppColors.blueThird),
+            ),
           ),
           boxAdapters: [
             SliverToBoxAdapter(

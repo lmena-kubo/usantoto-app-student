@@ -63,7 +63,14 @@ class _DetailNewPageState extends State<DetailNewPage> {
             Expanded(child: SingleChildScrollView(
               child: Column(
                 children: [
-                  const SizedBox(height: 8),
+                  Image.network(
+                    newsProvider.newDetail?.image??"",
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    height: 272,
+                    errorBuilder: (_,__,___)=>PlaceHolderImage( width: double.infinity, height: 272),
+                  ),
+                  const SizedBox(height: 20),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Text(
@@ -71,14 +78,6 @@ class _DetailNewPageState extends State<DetailNewPage> {
                       textAlign: TextAlign.center,
                       style: TextStyles.poppins(size: 20,color: AppColors.bluePrimary,fontWeight: AppFonts.semiBold),
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  Image.network(
-                    newsProvider.newDetail?.image??"",
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    height: 272,
-                    errorBuilder: (_,__,___)=>PlaceHolderImage( width: double.infinity, height: 272),
                   ),
                   const SizedBox(height: 20),
                   Padding(
