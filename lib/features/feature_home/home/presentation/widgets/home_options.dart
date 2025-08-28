@@ -8,16 +8,16 @@ import 'package:santoto/features/feature_home/feature_home.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../../../core/core.dart';
+import '../../../../other_services/campus/campus.dart';
 
 class HomeOptions extends StatefulWidget {
-   const HomeOptions({super.key});
+  const HomeOptions({super.key});
 
   @override
   State<HomeOptions> createState() => _HomeOptionsState();
 }
 
 class _HomeOptionsState extends State<HomeOptions> {
-
   late HomeProvider homeProvider;
   final ScrollController _scrollController = ScrollController();
   int pageCount = 0;
@@ -25,8 +25,7 @@ class _HomeOptionsState extends State<HomeOptions> {
 
   @override
   void initState() {
-
-    WidgetsBinding.instance.addPostFrameCallback((_){
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       _calculateNumPages();
     });
     _scrollController.addListener(_onScroll);
@@ -39,7 +38,6 @@ class _HomeOptionsState extends State<HomeOptions> {
     _scrollController.dispose();
     super.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -54,16 +52,23 @@ class _HomeOptionsState extends State<HomeOptions> {
             controller: _scrollController,
             scrollDirection: Axis.horizontal,
             children: [
-              CustomRoundButton(image: "ic_schedule.svg", action: ()=>_goToSchedule(context),
-                title: "directory".tr(),),
-              CustomRoundButton(image: "ic_library.svg", action: ()=>_goToCray(context),
-                title:"cray".tr()),
-              CustomRoundButton(image: "ic_cube.svg", action: ()=>_goToVirtualTrack(context),
-                title: "virtual_tracks".tr(),),
-              CustomRoundButton(image: "ic_persons.svg", action: ()=>_goToMyCampus(context),
-                title: "other_services".tr(),),
-              CustomRoundButton(image: "ic_calls.svg", action: ()=>_goToMyCampus(context),
-                title: "calls".tr(),)
+              CustomRoundButton(
+                image: "ic_schedule.svg",
+                action: () => _goToSchedule(context),
+                title: "directory".tr(),
+              ),
+              CustomRoundButton(image: "ic_library.svg", action: () => _goToCray(context), title: "cray".tr()),
+              CustomRoundButton(
+                image: "ic_cube.svg",
+                action: () => _goToVirtualTrack(context),
+                title: "virtual_tracks".tr(),
+              ),
+              CustomRoundButton(
+                image: "ic_persons.svg",
+                action: () => _goToMyCampus(context),
+                title: "other_services".tr(),
+              ),
+              CustomRoundButton(image: "ic_calls.svg", action: () => _goToMyCampus(context), title: "calls".tr()),
             ],
           ),
         ),
@@ -85,17 +90,19 @@ class _HomeOptionsState extends State<HomeOptions> {
     );
   }
 
-  _goToSchedule(BuildContext context){
+  _goToSchedule(BuildContext context) {
     context.pushNamed(DirectoryPage.routeName);
   }
 
-  _goToCray(BuildContext context){}
+  _goToCray(BuildContext context) {}
 
-  _goToVirtualTrack(BuildContext context){}
+  _goToVirtualTrack(BuildContext context) {}
 
-  _goToMyCampus(BuildContext context){}
+  _goToMyCampus(BuildContext context) {
+    context.pushNamed(CampusView.routeName);
+  }
 
-  _calculateNumPages(){
+  _calculateNumPages() {
     double itemWidth = 80.0;
     double itemSpacing = 10.0;
     double itemCount = 5;
@@ -120,5 +127,4 @@ class _HomeOptionsState extends State<HomeOptions> {
       homeProvider.currentPageOptions = page;
     }
   }
-
 }

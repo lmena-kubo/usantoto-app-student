@@ -1,6 +1,7 @@
 
 import 'package:santoto/features/feature_events/event.dart';
 import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
+import 'package:santoto/features/other_services/campus/data/mappers/campus_mapper.dart';
 
 class EventMapper {
 
@@ -21,7 +22,7 @@ class EventMapper {
       timeFinish: json["timeFinish"]??"",
       timeInit: json["timeInit"]??"",
       url: json["url"]??"",
-      campus: CampusMapper.listCampusJsonToEntityList(json),
+      campus: CampusMapper.fromMapList(json['items']),
     );
   }
 

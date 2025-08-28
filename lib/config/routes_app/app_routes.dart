@@ -17,6 +17,7 @@ import '../../features/feature_onboarding/feature_onboarding.dart';
 
 import '../../core/core.dart';
 
+import '../../features/other_services/campus/campus.dart';
 import '../config.dart';
 
 
@@ -36,6 +37,7 @@ class AppRoutes {
   static const String detailNew = '/detail_new';
   static const String contactPage = '/contact_page';
   static const String directoryDetail = '/detail_directory';
+  static const String campus = '/campus';
 }
 
 final GoRouter appRouter = GoRouter(
@@ -66,6 +68,11 @@ final GoRouter appRouter = GoRouter(
       path: AppRoutes.login,
       name: LoginPage.routeName,
       pageBuilder: (context, state) => _transitionSlide(context,state, LoginPage()),
+    ),
+    GoRoute(
+      path: AppRoutes.campus,
+      name: CampusView.routeName,
+      builder: (context, state) => const CampusView(),
     ),
 
     GoRoute(

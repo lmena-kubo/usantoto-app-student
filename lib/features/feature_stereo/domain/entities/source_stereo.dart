@@ -1,5 +1,6 @@
 
-import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
+
+import '../../../other_services/campus/domain/entities/campus.dart';
 
 class SourceStereo {
   int id;

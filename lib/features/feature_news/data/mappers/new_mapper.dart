@@ -2,6 +2,7 @@
 import 'package:santoto/features/feature_events/event.dart';
 import 'package:santoto/features/feature_news/data/data.dart';
 import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
+import 'package:santoto/features/other_services/campus/data/mappers/campus_mapper.dart';
 
 import '../../domain/domain.dart';
 
@@ -20,7 +21,7 @@ class NewMapper {
       notificationTime: json["notificationTime"]??"",
       subject: json["subject"]??"",
       text:  json["text"]??"",
-      campus: json["campus"] != null ? CampusMapper.campusJsonToEntity(json["campus"]): null,
+      campus: json["campus"] != null ? CampusMapper.fromMap(json["campus"]): null,
       programs: programsJsonToEntityList(json)
     );
   }

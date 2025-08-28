@@ -2,6 +2,8 @@
 import 'package:santoto/features/feature_directory/directory.dart';
 import 'package:santoto/features/feature_onboarding/login/domain/entities/entities.dart';
 
+import '../../../other_services/campus/campus.dart';
+
 class Directory {
 
   int id;

@@ -11,6 +11,7 @@ import 'package:santoto/features/feature_stereo/presentation/providers/source_pr
 
 import '../../../../core/core.dart';
 import '../../../../core/utils/strings_constants.dart';
+import '../../../other_services/campus/domain/entities/campus.dart';
 
 class PodcastPage extends StatefulWidget {
   final Campus? campus;

@@ -1,8 +1,7 @@
 
 import 'package:santoto/features/feature_stereo/data/data.dart';
 import 'package:santoto/features/feature_stereo/domain/entities/entities.dart';
-
-import '../../../feature_onboarding/feature_onboarding.dart';
+import '../../../other_services/campus/data/mappers/campus_mapper.dart';
 
 class SourceStereoMapper {
   static SourceStereo sourceStereoJsonToEntity(Map<String, dynamic> json) {
@@ -16,7 +15,7 @@ class SourceStereoMapper {
       duration: json["duration"]??0,
       recordDate: json["recordDate"]??"",
       type: json["type"]??"",
-      campus: json["campus"] != null ? CampusMapper.campusJsonToEntity(json["campus"]): null,
+      campus: json["campus"] != null ? CampusMapper.fromMap(json["campus"]): null,
     );
   }
 

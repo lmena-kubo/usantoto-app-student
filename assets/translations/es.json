@@ -87,7 +87,12 @@
   "calls": "Convocatorias",
   "other_services": "Otros servicios",
   "start_date": "Fecha inicio",
-  "finish_date": "Fecha fin"
+  "finish_date": "Fecha fin",
+
+  "campus": {
+    "title" : "Mi campus",
+    "available_campus" : "Campus disponibles"
+  }
 
 
 }

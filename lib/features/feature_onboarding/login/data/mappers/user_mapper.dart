@@ -1,4 +1,5 @@
 import '../../../../../core/core.dart';
+import '../../../../other_services/campus/data/mappers/campus_mapper.dart';
 import '../../../feature_onboarding.dart';
 
 class UserMapper {
@@ -17,7 +18,7 @@ class UserMapper {
         verificationCode: json["verificationCode"]??"",
         identification: json["identification"]??"",
         phoneNumber:  json["phoneNumber"]??"",
-        campus: json["campus"] != null ? CampusMapper.campusJsonToEntity(json["campus"]) : null
+        campus: json["campus"] != null ? CampusMapper.fromMap(json["campus"]) : null
     );
   }
 

@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
-import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
 import 'package:santoto/features/feature_stereo/presentation/widgets/item_program.dart';
 
 import '../../../../config/config.dart';
 import '../../../../core/core.dart';
 import '../../../../core/utils/strings_constants.dart';
+import '../../../other_services/campus/campus.dart';
 import '../../domain/domain.dart';
 import '../providers/source_provider.dart';
 

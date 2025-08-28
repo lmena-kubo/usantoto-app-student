@@ -1,6 +1,8 @@
 
 import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
 
+import '../../../other_services/campus/campus.dart';
+
 class Event {
   int id;
   String image;

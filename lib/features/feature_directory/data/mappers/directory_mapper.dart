@@ -1,6 +1,7 @@
 import 'package:santoto/features/feature_directory/domain/domain.dart';
 import 'package:santoto/features/feature_events/event.dart';
 import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
+import 'package:santoto/features/other_services/campus/data/mappers/campus_mapper.dart';
 
 import '../../directory.dart';
 
@@ -21,7 +22,7 @@ class DirectoryMapper {
       url: json["url"]??"",
       wppPhone: json["wppPhone"]??"",
       faculty: json["faculty"]!=null ? FacultyMapper.facultyJsonToEntity(json["faculty"]):null,
-      campus: json["campus"] != null ? CampusMapper.campusJsonToEntity(json["campus"]): null,
+      campus: json["campus"] != null ? CampusMapper.fromMap(json["campus"]): null,
     );
   }
 

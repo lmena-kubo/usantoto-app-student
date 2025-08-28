@@ -3,6 +3,8 @@ import 'package:santoto/features/feature_directory/directory.dart';
 import 'package:santoto/features/feature_news/domain/domain.dart';
 import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
 
+import '../../../other_services/campus/campus.dart';
+
 class Request {
   int id;
   String fullname;

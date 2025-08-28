@@ -4,10 +4,11 @@ import 'package:provider/provider.dart';
 import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
 import 'package:santoto/config/config.dart';
 import 'package:santoto/core/core.dart';
-import 'package:santoto/features/feature_onboarding/login/domain/entities/entities.dart';
 import 'package:santoto/features/feature_stereo/domain/entities/entities.dart';
 import 'package:santoto/features/feature_stereo/presentation/presentation.dart';
 import 'package:santoto/features/feature_stereo/presentation/providers/source_provider.dart';
+
+import '../../../other_services/campus/domain/entities/campus.dart';
 
 class DetailSourcePage extends StatefulWidget {
   static const String routeName = 'detail_podcast_page';

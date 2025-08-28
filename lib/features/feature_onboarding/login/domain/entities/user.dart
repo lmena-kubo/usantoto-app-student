@@ -1,5 +1,5 @@
 
-import '../../../feature_onboarding.dart';
+import '../../../../other_services/campus/campus.dart';
 
 class User {
   String id;

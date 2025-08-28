@@ -2,6 +2,8 @@
 import 'package:santoto/features/feature_news/new.dart';
 import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
 
+import '../../../other_services/campus/campus.dart';
+
 class New {
   int id;
   String name;

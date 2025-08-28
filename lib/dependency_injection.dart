@@ -16,6 +16,8 @@ import 'package:santoto/features/feature_stereo/domain/domain.dart';
 import 'package:santoto/features/feature_stereo/domain/use_cases/use_case_get_source_by_campus.dart';
 import 'package:santoto/features/feature_stereo/presentation/presentation.dart';
 import 'package:santoto/features/feature_stereo/presentation/providers/source_provider.dart';
+import 'package:santoto/features/other_services/campus/di/di.dart';
+import 'package:santoto/features/other_services/campus/presentation/providers/campus_providers.dart';
 
 import 'core/core.dart';
 import 'features/feature_onboarding/feature_onboarding.dart';
@@ -35,6 +37,9 @@ Future dependencyInjection() async {
   _setUpUseCaseNews();
   _setUpUseCaseDirectory();
   _setUpProviders();
+  
+  // Inicializar inyección de dependencias a nivel de feature
+  await initCampusInjection();
 }
 
 _setUpDataSources(){
@@ -203,6 +208,8 @@ _setUpProviders(){
     EventProvider(useCaseGetEvenDetail: locator(),
     useCaseGetEvents: locator()),
   );
+  
+  // El provider de Campus ahora se registra a nivel de feature en campus_injection.dart
 
   locator.registerSingleton<StereoProvider>(
     StereoProvider(useCaseGetSources: locator(),
