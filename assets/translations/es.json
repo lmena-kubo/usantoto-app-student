@@ -89,6 +89,11 @@
   "start_date": "Fecha inicio",
   "finish_date": "Fecha fin",
 
+  "virtual_tour": {
+    "title": "Recorridos virtuales"
+    	  
+  },
+
   "campus": {
     "title" : "Mi campus",
     "available_campus" : "Campus disponibles",

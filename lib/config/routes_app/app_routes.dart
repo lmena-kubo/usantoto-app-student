@@ -14,6 +14,7 @@ import 'package:santoto/features/feature_stereo/presentation/pages/detail_source
 import 'package:santoto/features/feature_stereo/presentation/pages/pages.dart';
 import 'package:santoto/features/feature_stereo/presentation/pages/podcast_page.dart';
 import '../../features/feature_onboarding/feature_onboarding.dart';
+import '../../features/virtual_tours/virtual_tours.dart';
 
 import '../../core/core.dart';
 
@@ -39,6 +40,7 @@ class AppRoutes {
   static const String directoryDetail = '/detail_directory';
   static const String campus = '/campus';
   static const String servicesOfCampus = '/services_of_campus';
+  static const String virtualTours = '/virtual_tours';
 }
 
 final GoRouter appRouter = GoRouter(
@@ -82,6 +84,11 @@ final GoRouter appRouter = GoRouter(
         final campus = state.extra as Campus;
         return ServicesOfCampusView(campus: campus);
       },
+    ),
+    GoRoute(
+      path: AppRoutes.virtualTours,
+      name: VirtualToursView.routeName,
+      builder: (context, state) => const VirtualToursView(),
     ),
 
     GoRoute(

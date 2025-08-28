@@ -18,6 +18,7 @@ import 'package:santoto/features/feature_stereo/presentation/presentation.dart';
 import 'package:santoto/features/feature_stereo/presentation/providers/source_provider.dart';
 import 'package:santoto/features/other_services/campus/di/di.dart';
 import 'package:santoto/features/other_services/campus/presentation/providers/campus_providers.dart';
+import 'package:santoto/features/virtual_tours/di/di.dart';
 
 import 'core/core.dart';
 import 'features/feature_onboarding/feature_onboarding.dart';
@@ -40,6 +41,7 @@ Future dependencyInjection() async {
   
   // Inicializar inyección de dependencias a nivel de feature
   await initCampusInjection();
+  await initVirtualToursDependencies();
 }
 
 _setUpDataSources(){

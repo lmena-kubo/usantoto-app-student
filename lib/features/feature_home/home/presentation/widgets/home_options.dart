@@ -9,6 +9,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../../../core/core.dart';
 import '../../../../other_services/campus/campus.dart';
+import '../../../../virtual_tours/virtual_tours.dart';
 
 class HomeOptions extends StatefulWidget {
   const HomeOptions({super.key});
@@ -96,7 +97,9 @@ class _HomeOptionsState extends State<HomeOptions> {
 
   _goToCray(BuildContext context) {}
 
-  _goToVirtualTrack(BuildContext context) {}
+  _goToVirtualTrack(BuildContext context) {
+    context.pushNamed(VirtualToursView.routeName);
+  }
 
   _goToMyCampus(BuildContext context) {
     context.pushNamed(CampusView.routeName);
