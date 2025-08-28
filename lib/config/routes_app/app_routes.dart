@@ -38,6 +38,7 @@ class AppRoutes {
   static const String contactPage = '/contact_page';
   static const String directoryDetail = '/detail_directory';
   static const String campus = '/campus';
+  static const String servicesOfCampus = '/services_of_campus';
 }
 
 final GoRouter appRouter = GoRouter(
@@ -73,6 +74,14 @@ final GoRouter appRouter = GoRouter(
       path: AppRoutes.campus,
       name: CampusView.routeName,
       builder: (context, state) => const CampusView(),
+    ),
+    GoRoute(
+      path: AppRoutes.servicesOfCampus,
+      name: ServicesOfCampusView.routeName,
+      builder: (context, state){
+        final campus = state.extra as Campus;
+        return ServicesOfCampusView(campus: campus);
+      },
     ),
 
     GoRoute(

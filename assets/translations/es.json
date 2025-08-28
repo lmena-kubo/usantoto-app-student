@@ -91,7 +91,9 @@
 
   "campus": {
     "title" : "Mi campus",
-    "available_campus" : "Campus disponibles"
+    "available_campus" : "Campus disponibles",
+    "available_services": "Servicios disponibles",
+    "no_services_found" : "No se encontraron servicios"
   }
 
 

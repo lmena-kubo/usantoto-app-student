@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:santoto/features/other_services/campus/presentation/providers/campus_providers.dart';
+import 'package:santoto/features/other_services/campus/presentation/providers/services_of_campus_provider.dart';
 
 final GetIt campusLocator = GetIt.instance;
 
@@ -8,6 +9,13 @@ Future<void> initCampusInjection() async {
   if (!campusLocator.isRegistered<CampusProvider>()) {
     campusLocator.registerFactory<CampusProvider>(
       () => CampusProvider(),
+    );
+  }
+  
+  // Registrar el provider de Servicios de Campus
+  if (!campusLocator.isRegistered<ServicesOfCampusProvider>()) {
+    campusLocator.registerFactory<ServicesOfCampusProvider>(
+      () => ServicesOfCampusProvider(),
     );
   }
   

@@ -1,2 +1,2 @@
-export 'presentation/views/campus_view.dart';
+export 'presentation/presentation.dart';
 export 'domain/domain.dart';
