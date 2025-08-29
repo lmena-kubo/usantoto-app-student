@@ -40,6 +40,7 @@ class AppRoutes {
   static const String directoryDetail = '/detail_directory';
   static const String campus = '/campus';
   static const String servicesOfCampus = '/services_of_campus';
+  static const String serviceDetail = '/service_detail/:id';
   static const String virtualTours = '/virtual_tours';
 }
 
@@ -83,6 +84,14 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state){
         final campus = state.extra as Campus;
         return ServicesOfCampusView(campus: campus);
+      },
+    ),
+    GoRoute(
+      path: AppRoutes.serviceDetail,
+      name: ServiceDetailView.routeName,
+      builder: (context, state){
+        final id = int.parse(state.pathParameters['id']!);
+        return ServiceDetailView(serviceId: id);
       },
     ),
     GoRoute(

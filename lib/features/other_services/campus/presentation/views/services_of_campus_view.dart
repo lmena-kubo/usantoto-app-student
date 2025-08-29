@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:provider/provider.dart';
 import 'package:pull_to_refresh_flutter3/pull_to_refresh_flutter3.dart';
@@ -12,6 +13,7 @@ import 'package:santoto/core/widgets/header_simple_back.dart';
 import 'package:santoto/features/other_services/campus/di/di.dart';
 import 'package:santoto/features/other_services/campus/presentation/providers/services_of_campus_provider.dart';
 import 'package:santoto/features/other_services/campus/presentation/widgets/item_service_of_campus.dart';
+import 'service_detail_view.dart';
 
 import '../../domain/entities/campus.dart';
 
@@ -118,10 +120,7 @@ class _ServicesOfCampusViewState extends State<ServicesOfCampusView> {
                                       return ItemServiceOfCampus(
                                         service: service,
                                         onTap: () {
-                                          // Navegar a detalles del servicio o acción deseada
-                                          ScaffoldMessenger.of(context).showSnackBar(
-                                            SnackBar(content: Text('Seleccionaste ${service.name}')),
-                                          );
+                                          _navigateToServiceDetail(service.id);
                                         },
                                       );
                                     },
@@ -166,5 +165,9 @@ class _ServicesOfCampusViewState extends State<ServicesOfCampusView> {
         ),
       ),
     );
+  }
+
+  void _navigateToServiceDetail(int serviceId) {
+    context.push('/service_detail/${serviceId.toString()}');
   }
 }
