@@ -1,27 +1,25 @@
-
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:santoto/features/feature_onboarding/feature_onboarding.dart';
 import 'package:santoto/features/feature_onboarding/login/domain/use_cases/use_case_get_roles.dart';
+import 'package:santoto/core/auth/user_provider.dart';
+import '../../../../../dependency_injection.dart';
 
 import '../../../../../config/api/api_exeption.dart';
 import '../../../../../core/core.dart';
 
 class LoginProvider with ChangeNotifier {
-
   UseCaseGenerateAccessToken useCaseGenerateAccessToken;
   UseCaseLogin useCaseLogin;
   UseCaseGetRoles useCaseGetRoles;
 
-  LoginProvider({required this.useCaseGenerateAccessToken,required this.useCaseLogin,
-  required this.useCaseGetRoles});
+  LoginProvider({required this.useCaseGenerateAccessToken, required this.useCaseLogin, required this.useCaseGetRoles});
 
   bool _isLoading = false;
   String? _typeProfileValue;
   bool _obscureTextPassword = true;
   List<String> _roles = [];
-
 
   List<String> get roles => _roles;
 
@@ -54,77 +52,76 @@ class LoginProvider with ChangeNotifier {
   Future<void> loginService({
     required Function(String message) showError,
     required Function(String message) after,
-    required ParamsLogin params
+    required ParamsLogin params,
   }) async {
     isLoading = true;
-    try{
+    try {
       String message = await useCaseLogin(params);
+      // Actualizar el UserProvider con los datos del usuario
+      await locator<UserProvider>().loadUserData();
       after(message);
-    }on DioException catch (e) {
+    } on DioException catch (e) {
       if (e.error is ApiException) {
         final apiError = e.error as ApiException;
         showError(apiError.message);
       }
-    }catch(e){
+    } catch (e) {
       debugPrint("error in app $e");
       showError(e.toString());
-    }finally{
+    } finally {
       isLoading = false;
     }
   }
 
-  Future<void>  generateAccessTokenService({
+  Future<void> generateAccessTokenService({
     required Function(String message) showError,
-    required Function after
+    required Function after,
   }) async {
     isLoading = true;
-    try{
+    try {
       await useCaseGenerateAccessToken(NoParams());
       after();
-    }on DioException catch (e) {
+    } on DioException catch (e) {
       if (e.error is ApiException) {
         final apiError = e.error as ApiException;
         showError(apiError.message);
       }
-    }catch(e){
+    } catch (e) {
       debugPrint("error in app $e");
       showError(e.toString());
-    }finally{
+    } finally {
       isLoading = false;
     }
   }
 
-  Future<void>  getRolesService({
-    required Function(String message) showError,
-  }) async {
+  Future<void> getRolesService({required Function(String message) showError}) async {
     isLoading = true;
-    try{
+    try {
       roles = await useCaseGetRoles(NoParams());
-    }on DioException catch (e) {
+    } on DioException catch (e) {
       if (e.error is ApiException) {
         final apiError = e.error as ApiException;
         showError(apiError.message);
       }
-    }catch(e){
+    } catch (e) {
       debugPrint("error in app $e");
       showError(e.toString());
-    }finally{
+    } finally {
       isLoading = false;
     }
   }
 
-  Map<String,dynamic> validateFields(ParamsLogin params){
+  Map<String, dynamic> validateFields(ParamsLogin params) {
     String? errorEmail = CommonValidators.email(params.email);
     String? errorPassword = CommonValidators.validatesPassword(params.password);
-    if(params.userRole == ""){
-      return {"success":false,"message":"select_type_profile".tr()};
-    }else if(errorEmail != null){
-      return {"success":false,"message":errorEmail};
-    }else if(errorPassword != null){
-      return {"success":false,"message":errorPassword};
+    if (params.userRole == "") {
+      return {"success": false, "message": "select_type_profile".tr()};
+    } else if (errorEmail != null) {
+      return {"success": false, "message": errorEmail};
+    } else if (errorPassword != null) {
+      return {"success": false, "message": errorPassword};
     }
 
-    return {"success":true};
+    return {"success": true};
   }
-
 }

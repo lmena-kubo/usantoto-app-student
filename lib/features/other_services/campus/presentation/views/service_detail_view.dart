@@ -14,16 +14,15 @@ import '../../../../../core/widgets/header_simple_back.dart';
 import '../providers/services_of_campus_provider.dart';
 import '../widgets/item_info_with_icon.dart';
 import '../../di/di.dart';
+import '../../../../../core/auth/user_provider.dart';
+import '../../../../../dependency_injection.dart';
 
 class ServiceDetailView extends StatefulWidget {
   static const String routeName = 'service_detail';
-  
+
   final int serviceId;
-  
-  const ServiceDetailView({
-    super.key,
-    required this.serviceId,
-  });
+
+  const ServiceDetailView({super.key, required this.serviceId});
 
   @override
   State<ServiceDetailView> createState() => _ServiceDetailViewState();
@@ -38,6 +37,7 @@ class _ServiceDetailViewState extends State<ServiceDetailView> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _provider.getServiceDetail(widget.serviceId);
+      locator<UserProvider>().loadUserData();
     });
   }
 
@@ -50,56 +50,58 @@ class _ServiceDetailViewState extends State<ServiceDetailView> {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<ServicesOfCampusProvider>.value(
-      value: _provider,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<ServicesOfCampusProvider>.value(value: _provider),
+        ChangeNotifierProvider<UserProvider>.value(value: locator<UserProvider>()),
+      ],
       child: Scaffold(
         backgroundColor: AppColors.backGround,
         body: SafeArea(
           top: false,
           child: Consumer<ServicesOfCampusProvider>(
             builder: (context, provider, child) {
-            return Stack(
-              children: [
-                CustomSliverAppbar(
-                  expandHeight: 270,
-                  header: HeaderSimpleBack(
-                    title: "${'welcome'.tr()},",
-                    subTitle: "Juan Felipe",
-                    nameModule: provider.selectedServiceDetail?.name ?? "Detalle del servicio",
-                  ),
-                  calculateCollapsed: (isCollapse) => true,
-                  controllerRefresh: _refreshController,
-                  onLoading: () {},
-                  pullRefresh: () {},
-                  enablePullUp: false,
-                  pinned: true,
-                  title: Container(
-                    padding: const EdgeInsets.only(top: 5, bottom: 5),
-                    child: Text(
-                      provider.selectedServiceDetail?.name ?? "Detalle del servicio",
-                      style: TextStyles.poppins(
-                        size: 18,
-                        color: AppColors.bluePrimary,
-                        fontWeight: FontWeight.w600,
+              return Stack(
+                children: [
+                  CustomSliverAppbar(
+                    expandHeight: 270,
+                    header: Consumer<UserProvider>(
+                      builder: (context, userProvider, child) {
+                        return HeaderSimpleBack(
+                          title: "${'welcome'.tr()},",
+                          subTitle: userProvider.userName,
+                          nameModule: provider.selectedServiceDetail?.name ?? "Detalle del servicio",
+                        );
+                      },
+                    ),
+                    calculateCollapsed: (isCollapse) => true,
+                    controllerRefresh: _refreshController,
+                    onLoading: () {},
+                    pullRefresh: () {},
+                    enablePullUp: false,
+                    pinned: true,
+                    title: Container(
+                      padding: const EdgeInsets.only(top: 5, bottom: 5),
+                      child: Text(
+                        provider.selectedServiceDetail?.name ?? "Detalle del servicio",
+                        style: TextStyles.poppins(size: 18, color: AppColors.bluePrimary, fontWeight: FontWeight.w600),
                       ),
                     ),
+                    boxAdapters: [
+                      SliverToBoxAdapter(
+                        child: provider.selectedServiceDetail != null
+                            ? _buildServiceDetail(provider.selectedServiceDetail!)
+                            : _buildEmptyState(),
+                      ),
+                    ],
                   ),
-                  boxAdapters: [
-                    SliverToBoxAdapter(
-                      child: provider.selectedServiceDetail != null
-                          ? _buildServiceDetail(provider.selectedServiceDetail!)
-                          : _buildEmptyState(),
-                    ),
-                  ],
-                ),
-                if (provider.isLoadingDetail)
-                 LoadingProgress(),
-              ],
-            );
-          },
+                  if (provider.isLoadingDetail) LoadingProgress(),
+                ],
+              );
+            },
+          ),
         ),
       ),
-      )   
     );
   }
 
@@ -109,20 +111,13 @@ class _ServiceDetailViewState extends State<ServiceDetailView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          
           // Imagen del servicio
           Container(
             width: double.infinity,
             height: 200,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
+              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 8, offset: const Offset(0, 2))],
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
@@ -133,29 +128,21 @@ class _ServiceDetailViewState extends State<ServiceDetailView> {
                   if (loadingProgress == null) return child;
                   return Container(
                     color: AppColors.gray3,
-                    child: const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.blueThird,
-                      ),
-                    ),
+                    child: const Center(child: CircularProgressIndicator(color: AppColors.blueThird)),
                   );
                 },
                 errorBuilder: (context, error, stackTrace) {
                   return Container(
                     color: AppColors.gray3,
-                    child: const Icon(
-                      Icons.image_not_supported,
-                      color: AppColors.blueThird,
-                      size: 50,
-                    ),
+                    child: const Icon(Icons.image_not_supported, color: AppColors.blueThird, size: 50),
                   );
                 },
               ),
             ),
           ),
-          
+
           const SizedBox(height: 24),
-          
+
           // Información principal
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -163,50 +150,33 @@ class _ServiceDetailViewState extends State<ServiceDetailView> {
               const SizedBox(height: 8),
               Text(
                 detail.description,
-                style: TextStyles.poppins(
-                  size: 14,
-                  color: AppColors.blueFour,
-                  fontWeight: FontWeight.w400,
-                ),
+                style: TextStyles.poppins(size: 14, color: AppColors.blueFour, fontWeight: FontWeight.w400),
                 textAlign: TextAlign.justify,
               ),
-              
+
               const SizedBox(height: 20),
-              
+
               // Información de contacto y ubicación
-              ItemInfoWithIcon(
-                title: 'Horario',
-                value: detail.schedule,
-              ),
-              
+              ItemInfoWithIcon(title: 'Horario', value: detail.schedule),
+
               const SizedBox(height: 16),
-              
-              ItemInfoWithIcon(
-                title: 'Ubicación',
-                value: detail.location,
-              ),
-              
+
+              ItemInfoWithIcon(title: 'Ubicación', value: detail.location),
+
               const SizedBox(height: 24),
-              
+
               // Contenedor inferior con la URL
               Container(
                 height: 100,
                 width: double.infinity,
-                decoration: BoxDecoration(
-                  color: AppColors.bluePrimary,
-                  borderRadius: BorderRadius.circular(12),
-                ),
+                decoration: BoxDecoration(color: AppColors.bluePrimary, borderRadius: BorderRadius.circular(12)),
                 child: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
                         'Conoce más ingresando a:',
-                        style: TextStyles.poppins(
-                          size: 14,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: TextStyles.poppins(size: 14, color: Colors.white, fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 4),
                       GestureDetector(
@@ -225,7 +195,7 @@ class _ServiceDetailViewState extends State<ServiceDetailView> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 20),
             ],
           ),
@@ -233,8 +203,6 @@ class _ServiceDetailViewState extends State<ServiceDetailView> {
       ),
     );
   }
-
-
 
   Widget _buildEmptyState() {
     return Center(
@@ -245,29 +213,18 @@ class _ServiceDetailViewState extends State<ServiceDetailView> {
             "assets/svg/ic_search_empty.svg",
             width: 80,
             height: 80,
-            colorFilter: const ColorFilter.mode(
-              AppColors.blueThird,
-              BlendMode.srcIn,
-            ),
+            colorFilter: const ColorFilter.mode(AppColors.blueThird, BlendMode.srcIn),
           ),
           const SizedBox(height: 16),
           Text(
             "No se pudo cargar la información del servicio",
-            style: TextStyles.poppins(
-              size: 16,
-              color: AppColors.bluePrimary,
-              fontWeight: FontWeight.w500,
-            ),
+            style: TextStyles.poppins(size: 16, color: AppColors.bluePrimary, fontWeight: FontWeight.w500),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
           Text(
             "Por favor, intenta nuevamente",
-            style: TextStyles.poppins(
-              size: 14,
-              color: AppColors.blueFour,
-              fontWeight: FontWeight.w400,
-            ),
+            style: TextStyles.poppins(size: 14, color: AppColors.blueFour, fontWeight: FontWeight.w400),
             textAlign: TextAlign.center,
           ),
         ],
@@ -289,11 +246,6 @@ class _ServiceDetailViewState extends State<ServiceDetailView> {
   }
 
   void _showErrorSnackBar(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: Colors.red,
-      ),
-    );
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message), backgroundColor: Colors.red));
   }
 }

@@ -276,13 +276,13 @@ class HeaderExamples extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Configuración 1: Bienvenido, Juan Felipe + Mi campus
+            // Configuración 1: Bienvenido, [Nombre del usuario] + Mi campus
             HeaderWidget(
               showAvatar: true,
               avatarWithBorder: true,
               avatarUrl: "assets/images/avatar.png",
               primaryText: "Bienvenido,",
-              secondaryText: "Juan Felipe",
+              secondaryText: "[Nombre del usuario]",
               showNotification: true,
               notificationCount: 1,
               bottomText: "Mi campus",
@@ -305,13 +305,13 @@ class HeaderExamples extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            // Configuración 3: Hola, Juan Felipe + Negocios internacionales (con back)
+            // Configuración 3: Hola, [Nombre del usuario] + Negocios internacionales (con back)
             HeaderWidget(
               showAvatar: true,
               avatarWithBorder: true,
               avatarUrl: "assets/images/avatar.png",
               primaryText: "Hola,",
-              secondaryText: "Juan Felipe",
+              secondaryText: "[Nombre del usuario]",
               showNotification: true,
               notificationCount: 1,
               showBackButton: true,
@@ -321,13 +321,13 @@ class HeaderExamples extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            // Configuración 4: Hola, Juan Felipe + Negocios internacionales + SAC
+            // Configuración 4: Hola, [Nombre del usuario] + Negocios internacionales + SAC
             HeaderWidget(
               showAvatar: true,
               avatarWithBorder: true,
               avatarUrl: "assets/images/avatar.png",
               primaryText: "Hola,",
-              secondaryText: "Juan Felipe",
+              secondaryText: "[Nombre del usuario]",
               showNotification: true,
               notificationCount: 1,
               showBackButton: true,

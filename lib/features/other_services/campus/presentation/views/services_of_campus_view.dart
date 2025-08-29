@@ -13,6 +13,8 @@ import 'package:santoto/core/widgets/header_simple_back.dart';
 import 'package:santoto/features/other_services/campus/di/di.dart';
 import 'package:santoto/features/other_services/campus/presentation/providers/services_of_campus_provider.dart';
 import 'package:santoto/features/other_services/campus/presentation/widgets/item_service_of_campus.dart';
+import 'package:santoto/core/auth/user_provider.dart';
+import '../../../../../dependency_injection.dart';
 import 'service_detail_view.dart';
 
 import '../../domain/entities/campus.dart';
@@ -20,11 +22,8 @@ import '../../domain/entities/campus.dart';
 class ServicesOfCampusView extends StatefulWidget {
   static const String routeName = 'services_of_campus';
   final Campus campus;
-  
-  const ServicesOfCampusView({
-    super.key,
-    required this.campus,
-  });
+
+  const ServicesOfCampusView({super.key, required this.campus});
 
   @override
   State<ServicesOfCampusView> createState() => _ServicesOfCampusViewState();
@@ -34,18 +33,25 @@ class _ServicesOfCampusViewState extends State<ServicesOfCampusView> {
   final RefreshController _refreshController = RefreshController();
   final TextEditingController _searchController = TextEditingController();
   final ServicesOfCampusProvider _servicesProvider = campusLocator<ServicesOfCampusProvider>();
-  
+
   @override
   void initState() {
     super.initState();
     // Inicializar el provider con el campus seleccionado
     _servicesProvider.setSelectedCampus(widget.campus.id);
+    // Cargar datos del usuario
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      locator<UserProvider>().loadUserData();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<ServicesOfCampusProvider>.value(
-      value: _servicesProvider,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<ServicesOfCampusProvider>.value(value: _servicesProvider),
+        ChangeNotifierProvider<UserProvider>.value(value: locator<UserProvider>()),
+      ],
       child: Scaffold(
         backgroundColor: AppColors.backGround,
         body: SafeArea(
@@ -54,10 +60,14 @@ class _ServicesOfCampusViewState extends State<ServicesOfCampusView> {
             children: [
               CustomSliverAppbar(
                 expandHeight: 270,
-                header: HeaderSimpleBack(
-                  title: "${'welcome'.tr()},",
-                  subTitle: "Juan Felipe",
-                  nameModule:widget.campus.name,
+                header: Consumer<UserProvider>(
+                  builder: (context, userProvider, child) {
+                    return HeaderSimpleBack(
+                      title: "${'welcome'.tr()},",
+                      subTitle: userProvider.userName,
+                      nameModule: widget.campus.name,
+                    );
+                  },
                 ),
                 calculateCollapsed: (isCollapse) => true,
                 controllerRefresh: _refreshController,
@@ -111,47 +121,44 @@ class _ServicesOfCampusViewState extends State<ServicesOfCampusView> {
                           Consumer<ServicesOfCampusProvider>(
                             builder: (context, provider, child) {
                               return provider.filteredServicesCount > 0
-                                ? ListView.builder(
-                                    shrinkWrap: true,
-                                    physics: const NeverScrollableScrollPhysics(),
-                                    itemCount: provider.filteredServicesCount,
-                                    itemBuilder: (context, index) {
-                                      final service = provider.getServiceByIndex(index);
-                                      return ItemServiceOfCampus(
-                                        service: service,
-                                        onTap: () {
-                                          _navigateToServiceDetail(service.id);
-                                        },
-                                      );
-                                    },
-                                  )
-                                : Center(
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        const SizedBox(height: 40),
-                                        SvgPicture.asset(
-                                          "assets/svg/ic_search_empty.svg",
-                                          width: 80,
-                                          height: 80,
-                                          colorFilter: const ColorFilter.mode(
-                                            AppColors.blueThird,
-                                            BlendMode.srcIn,
+                                  ? ListView.builder(
+                                      shrinkWrap: true,
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      itemCount: provider.filteredServicesCount,
+                                      itemBuilder: (context, index) {
+                                        final service = provider.getServiceByIndex(index);
+                                        return ItemServiceOfCampus(
+                                          service: service,
+                                          onTap: () {
+                                            _navigateToServiceDetail(service.id);
+                                          },
+                                        );
+                                      },
+                                    )
+                                  : Center(
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        children: [
+                                          const SizedBox(height: 40),
+                                          SvgPicture.asset(
+                                            "assets/svg/ic_search_empty.svg",
+                                            width: 80,
+                                            height: 80,
+                                            colorFilter: const ColorFilter.mode(AppColors.blueThird, BlendMode.srcIn),
                                           ),
-                                        ),
-                                        const SizedBox(height: 16),
-                                        Text(
-                                          "campus.no_services_found".tr(),
-                                          style: TextStyles.poppins(
-                                            size: 16,
-                                            color: AppColors.bluePrimary,
-                                            fontWeight: FontWeight.w500,
+                                          const SizedBox(height: 16),
+                                          Text(
+                                            "campus.no_services_found".tr(),
+                                            style: TextStyles.poppins(
+                                              size: 16,
+                                              color: AppColors.bluePrimary,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                            textAlign: TextAlign.center,
                                           ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                      ],
-                                    ),
-                                  );
+                                        ],
+                                      ),
+                                    );
                             },
                           ),
                         ],
